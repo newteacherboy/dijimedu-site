@@ -2,7 +2,7 @@
    Veri: /assets/blog-index.json (tools/build-blog-index.py üretir). */
 (function () {
   "use strict";
-  var DATA_URL = "/assets/blog-index.json?v=20261027";
+  var DATA_URL = "/assets/blog-index.json?v=20261215";
   var data = null, loading = null;
 
   function load() {
@@ -131,6 +131,15 @@
     }).catch(function () {});
   }
 
-  function init() { addToggle(); addHomeSearch(); }
+  function init() {
+    if(!document.querySelector('link[rel="icon"]')){
+      const icon=document.createElement('link');icon.rel='icon';icon.href='/papi-head.png';document.head.append(icon);
+    }
+    const nav=document.querySelector('.top nav');
+    if(nav&&!nav.querySelector('a[href*="/yardim/"]'))nav.insertAdjacentHTML('beforeend','<a href="https://app.dijimedu.com/yardim/">Yardım</a>');
+    if(location.pathname.startsWith('/blog/')&&document.querySelector('main.article article')){
+      document.querySelector('main.article article').insertAdjacentHTML('beforeend','<section class="study-example"><h2>Konuşma pratiğine devam et</h2><a href="/blog/ingilizce-konusma-pratigi-7-gun/">7 günlük konuşma planı</a> · <a href="/blog/ingilizce-havalimani-diyaloglari/">Havalimanı diyalogları</a> · <a href="https://app.dijimedu.com/#dm-goals">Papi ile dene</a></section>');
+    }
+    addToggle(); addHomeSearch(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

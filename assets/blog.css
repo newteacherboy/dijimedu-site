@@ -165,3 +165,7 @@
 .article blockquote{margin:18px 0;padding:14px 18px;border-left:4px solid #a53ee9;background:#fcfbff;border-radius:0 14px 14px 0}
 .article blockquote p{margin:0}
 .article ol{padding-left:22px}
+
+body{background:#f8f7ff;color:#17163b;font-family:system-ui,sans-serif}.top{background:white;border-bottom:1px solid #ece6ff}.top .brand{font-size:26px;letter-spacing:-1px;color:#7322db}.top nav{display:flex;flex-wrap:wrap;gap:14px;font-weight:700}.top nav a:hover{color:#6618da}
+main.article{max-width:900px;padding:clamp(16px,4vw,52px);background:white;border-radius:26px;box-shadow:0 10px 36px #28125c0c}main.article h1{color:#17153e}main.article h2{color:#4a218f;letter-spacing:-.03em}main.article p,main.article li{font-size:clamp(16px,1.8vw,18px);line-height:1.8;color:#383650}main.article a:not(.btn){color:#6021be;text-decoration:underline;text-underline-offset:3px}main.article img{max-width:100%;height:auto}main.article table{display:block;overflow-x:auto}main.article .study-example{background:#e5fcf6;border-radius:18px}
+@media(max-width:750px){.top .nav{flex-wrap:wrap;padding:12px 0}.top nav{font-size:13px;gap:8px}.article h1{overflow-wrap:anywhere}}
