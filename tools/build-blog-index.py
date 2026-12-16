@@ -23,6 +23,7 @@ CATEGORIES = [
     ("yontem", "Çalışma Yöntemleri"),
     ("veli", "Veliler ve Öğretmenler"),
     ("unite", "Sınıf ve Ünite Rehberleri"),
+    ("akilli-tahta", "Akıllı Tahta Sunumları"),
 ]
 GRAMMAR = ("tense", "fiiller", "comparatives", "there-is", "edatlari", "much-many", "can-cant", "soru-kelimeleri",
            "a-an-the", "was-were", "and-but", "sayilabilen", "will-going", "simple-present")
@@ -48,8 +49,14 @@ def text(s):
 
 def main():
     posts = []
+    generated = os.path.join(ROOT, "assets", "public-board-generated.json")
+    managed = set(json.load(open(generated, encoding="utf-8"))["urls"]) if os.path.exists(generated) else set()
+    old_index = os.path.join(ROOT,"assets","blog-index.json")
+    if managed and os.path.exists(old_index):
+        posts.extend(p for p in json.load(open(old_index,encoding="utf-8"))["posts"] if p["u"] in managed)
     for path in sorted(glob.glob(os.path.join(ROOT, "blog", "*", "index.html"))):
         slug = os.path.basename(os.path.dirname(path))
+        if "/blog/%s/" % slug in managed: continue
         s = open(path, encoding="utf-8").read()
         if 'name="robots" content="noindex,follow"' in s: continue
         h1 = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
@@ -75,3 +82,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

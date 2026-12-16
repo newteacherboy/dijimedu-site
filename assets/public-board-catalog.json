@@ -1,0 +1,4076 @@
+{
+  "schema": 1,
+  "revision": "2026-12-16",
+  "decks": [
+    {
+      "book": "2",
+      "grade": 2,
+      "unit": 1,
+      "title": "School Life",
+      "emoji": "🏫",
+      "topic": "okuldaki kişiler ve yerler",
+      "words": [
+        [
+          "teacher",
+          "öğretmen"
+        ],
+        [
+          "school",
+          "okul"
+        ],
+        [
+          "classroom",
+          "sınıf"
+        ],
+        [
+          "friend",
+          "arkadaş"
+        ],
+        [
+          "canteen",
+          "kantin"
+        ],
+        [
+          "library",
+          "kütüphane"
+        ]
+      ],
+      "example": "This is my school.",
+      "translation": "Bu benim okulum.",
+      "prompt": "Show me your classroom."
+    },
+    {
+      "book": "2",
+      "grade": 2,
+      "unit": 2,
+      "title": "Classroom Life",
+      "emoji": "📚",
+      "topic": "sınıf eşyaları, renkler ve yönergeler",
+      "words": [
+        [
+          "pencil",
+          "kalem"
+        ],
+        [
+          "book",
+          "kitap"
+        ],
+        [
+          "desk",
+          "sıra"
+        ],
+        [
+          "eraser",
+          "silgi"
+        ],
+        [
+          "red",
+          "kırmızı"
+        ],
+        [
+          "chair",
+          "sandalye"
+        ]
+      ],
+      "example": "My pencil is red.",
+      "translation": "Kalemim kırmızı.",
+      "prompt": "Point to a book."
+    },
+    {
+      "book": "2",
+      "grade": 2,
+      "unit": 3,
+      "title": "Personal Life",
+      "emoji": "👕",
+      "topic": "vücut bölümleri ve kişisel eşyalar",
+      "words": [
+        [
+          "hand",
+          "el"
+        ],
+        [
+          "arm",
+          "kol"
+        ],
+        [
+          "head",
+          "baş"
+        ],
+        [
+          "shoe",
+          "ayakkabı"
+        ],
+        [
+          "bag",
+          "çanta"
+        ],
+        [
+          "shirt",
+          "gömlek"
+        ]
+      ],
+      "example": "These are my hands.",
+      "translation": "Bunlar benim ellerim.",
+      "prompt": "Touch your head."
+    },
+    {
+      "book": "2",
+      "grade": 2,
+      "unit": 4,
+      "title": "Family Life",
+      "emoji": "🏡",
+      "topic": "aile üyelerini tanıtma",
+      "words": [
+        [
+          "mother",
+          "anne"
+        ],
+        [
+          "father",
+          "baba"
+        ],
+        [
+          "sister",
+          "kız kardeş"
+        ],
+        [
+          "brother",
+          "erkek kardeş"
+        ],
+        [
+          "grandma",
+          "büyükanne"
+        ],
+        [
+          "grandpa",
+          "büyükbaba"
+        ]
+      ],
+      "example": "This is my sister.",
+      "translation": "Bu benim kız kardeşim.",
+      "prompt": "Introduce one family member."
+    },
+    {
+      "book": "2",
+      "grade": 2,
+      "unit": 5,
+      "title": "Homes & Houses & Neighbourhoods",
+      "emoji": "🏠",
+      "topic": "evin bölümleri, eşyaları ve evcil hayvanlar",
+      "words": [
+        [
+          "kitchen",
+          "mutfak"
+        ],
+        [
+          "bedroom",
+          "yatak odası"
+        ],
+        [
+          "balcony",
+          "balkon"
+        ],
+        [
+          "cat",
+          "kedi"
+        ],
+        [
+          "dog",
+          "köpek"
+        ],
+        [
+          "garden",
+          "bahçe"
+        ]
+      ],
+      "example": "The cat is in the garden.",
+      "translation": "Kedi bahçede.",
+      "prompt": "Describe a room in your home."
+    },
+    {
+      "book": "2",
+      "grade": 2,
+      "unit": 6,
+      "title": "Life in the City & the World",
+      "emoji": "🍎",
+      "topic": "şehirde yiyecekler ve alışveriş",
+      "words": [
+        [
+          "apple",
+          "elma"
+        ],
+        [
+          "bread",
+          "ekmek"
+        ],
+        [
+          "milk",
+          "süt"
+        ],
+        [
+          "tomato",
+          "domates"
+        ],
+        [
+          "market",
+          "market"
+        ],
+        [
+          "water",
+          "su"
+        ]
+      ],
+      "example": "I like apples.",
+      "translation": "Elmaları severim.",
+      "prompt": "Name three foods you like."
+    },
+    {
+      "book": "3",
+      "grade": 3,
+      "unit": 1,
+      "title": "School Life",
+      "emoji": "🏫",
+      "topic": "okuldaki odalar ve aylar",
+      "words": [
+        [
+          "art room",
+          "resim odası"
+        ],
+        [
+          "library",
+          "kütüphane"
+        ],
+        [
+          "playground",
+          "oyun alanı"
+        ],
+        [
+          "April",
+          "nisan"
+        ],
+        [
+          "May",
+          "mayıs"
+        ],
+        [
+          "school",
+          "okul"
+        ]
+      ],
+      "example": "We meet in the art room.",
+      "translation": "Resim odasında buluşuruz.",
+      "prompt": "What is your favourite place at school?"
+    },
+    {
+      "book": "3",
+      "grade": 3,
+      "unit": 2,
+      "title": "Classroom Life",
+      "emoji": "✏️",
+      "topic": "sınıfın bölümleri ve eşyaları",
+      "words": [
+        [
+          "blackboard",
+          "kara tahta"
+        ],
+        [
+          "bookshelf",
+          "kitaplık"
+        ],
+        [
+          "basket",
+          "sepet"
+        ],
+        [
+          "bin",
+          "çöp kutusu"
+        ],
+        [
+          "notebook",
+          "defter"
+        ],
+        [
+          "ruler",
+          "cetvel"
+        ]
+      ],
+      "example": "The notebook is on the desk.",
+      "translation": "Defter sıranın üzerinde.",
+      "prompt": "Where is your notebook?"
+    },
+    {
+      "book": "3",
+      "grade": 3,
+      "unit": 3,
+      "title": "Personal Life",
+      "emoji": "🧒",
+      "topic": "kişisel özellikler ve vücudu tanıtma",
+      "words": [
+        [
+          "back",
+          "sırt"
+        ],
+        [
+          "face",
+          "yüz"
+        ],
+        [
+          "hair",
+          "saç"
+        ],
+        [
+          "happy",
+          "mutlu"
+        ],
+        [
+          "beautiful",
+          "güzel"
+        ],
+        [
+          "bag",
+          "çanta"
+        ]
+      ],
+      "example": "I have brown hair.",
+      "translation": "Kahverengi saçlarım var.",
+      "prompt": "Describe your hair."
+    },
+    {
+      "book": "3",
+      "grade": 3,
+      "unit": 4,
+      "title": "Family Life",
+      "emoji": "🪥",
+      "topic": "aile üyeleri ve günlük rutinler",
+      "words": [
+        [
+          "aunt",
+          "teyze"
+        ],
+        [
+          "uncle",
+          "amca"
+        ],
+        [
+          "child",
+          "çocuk"
+        ],
+        [
+          "brush teeth",
+          "dişlerini fırçalamak"
+        ],
+        [
+          "always",
+          "her zaman"
+        ],
+        [
+          "breakfast",
+          "kahvaltı"
+        ]
+      ],
+      "example": "I have breakfast with my family.",
+      "translation": "Ailemle kahvaltı yaparım.",
+      "prompt": "What do you do in the morning?"
+    },
+    {
+      "book": "3",
+      "grade": 3,
+      "unit": 5,
+      "title": "Homes & Houses & The Neighbourhood",
+      "emoji": "🐔",
+      "topic": "çiftlik, ev çevresi ve işler",
+      "words": [
+        [
+          "barn",
+          "ahır"
+        ],
+        [
+          "chicken",
+          "tavuk"
+        ],
+        [
+          "cow",
+          "inek"
+        ],
+        [
+          "garden",
+          "bahçe"
+        ],
+        [
+          "egg",
+          "yumurta"
+        ],
+        [
+          "bake",
+          "fırında pişirmek"
+        ]
+      ],
+      "example": "The chickens are near the barn.",
+      "translation": "Tavuklar ahırın yakınında.",
+      "prompt": "Name two animals on a farm."
+    },
+    {
+      "book": "3",
+      "grade": 3,
+      "unit": 6,
+      "title": "Life in the City & The World",
+      "emoji": "🥪",
+      "topic": "yiyecek ve içecek siparişi",
+      "words": [
+        [
+          "bread",
+          "ekmek"
+        ],
+        [
+          "breakfast",
+          "kahvaltı"
+        ],
+        [
+          "bill",
+          "hesap"
+        ],
+        [
+          "juice",
+          "meyve suyu"
+        ],
+        [
+          "sandwich",
+          "sandviç"
+        ],
+        [
+          "menu",
+          "menü"
+        ]
+      ],
+      "example": "Can I have some juice, please?",
+      "translation": "Biraz meyve suyu alabilir miyim, lütfen?",
+      "prompt": "Order a snack politely."
+    },
+    {
+      "book": "4",
+      "grade": 4,
+      "unit": 1,
+      "title": "Classroom Rules",
+      "emoji": "📏",
+      "topic": "sınıf kuralları ve rica ifadeleri",
+      "words": [
+        [
+          "listen",
+          "dinlemek"
+        ],
+        [
+          "answer",
+          "cevaplamak"
+        ],
+        [
+          "quiet",
+          "sessiz"
+        ],
+        [
+          "board",
+          "tahta"
+        ],
+        [
+          "book",
+          "kitap"
+        ],
+        [
+          "raise your hand",
+          "elini kaldır"
+        ]
+      ],
+      "example": "Please raise your hand.",
+      "translation": "Lütfen elini kaldır.",
+      "prompt": "Give a classroom instruction."
+    },
+    {
+      "book": "4",
+      "grade": 4,
+      "unit": 2,
+      "title": "Nationality",
+      "emoji": "🌍",
+      "topic": "ülkeler ve milliyetler",
+      "words": [
+        [
+          "Türkiye",
+          "Türkiye"
+        ],
+        [
+          "Turkish",
+          "Türk"
+        ],
+        [
+          "Germany",
+          "Almanya"
+        ],
+        [
+          "German",
+          "Alman"
+        ],
+        [
+          "Japan",
+          "Japonya"
+        ],
+        [
+          "Japanese",
+          "Japon"
+        ]
+      ],
+      "example": "I am from Türkiye.",
+      "translation": "Türkiye'den geliyorum.",
+      "prompt": "Where are you from?"
+    },
+    {
+      "book": "4",
+      "grade": 4,
+      "unit": 3,
+      "title": "Cartoon Characters",
+      "emoji": "🦸",
+      "topic": "yetenekler ve can/can't",
+      "words": [
+        [
+          "fly",
+          "uçmak"
+        ],
+        [
+          "swim",
+          "yüzmek"
+        ],
+        [
+          "run",
+          "koşmak"
+        ],
+        [
+          "jump",
+          "zıplamak"
+        ],
+        [
+          "ride a bike",
+          "bisiklete binmek"
+        ],
+        [
+          "draw",
+          "çizmek"
+        ]
+      ],
+      "example": "My hero can jump very high.",
+      "translation": "Kahramanım çok yükseğe zıplayabilir.",
+      "prompt": "What can your hero do?"
+    },
+    {
+      "book": "4",
+      "grade": 4,
+      "unit": 4,
+      "title": "Free Time",
+      "emoji": "🎨",
+      "topic": "hobiler ve sevilen etkinlikler",
+      "words": [
+        [
+          "drawing",
+          "resim çizme"
+        ],
+        [
+          "dancing",
+          "dans etme"
+        ],
+        [
+          "cooking",
+          "yemek pişirme"
+        ],
+        [
+          "reading",
+          "okuma"
+        ],
+        [
+          "swimming",
+          "yüzme"
+        ],
+        [
+          "like",
+          "sevmek"
+        ]
+      ],
+      "example": "I like drawing after school.",
+      "translation": "Okuldan sonra resim çizmeyi severim.",
+      "prompt": "What do you like doing?"
+    },
+    {
+      "book": "4",
+      "grade": 4,
+      "unit": 5,
+      "title": "My Day",
+      "emoji": "⏰",
+      "topic": "günlük rutinler ve saatler",
+      "words": [
+        [
+          "wake up",
+          "uyanmak"
+        ],
+        [
+          "breakfast",
+          "kahvaltı"
+        ],
+        [
+          "go to school",
+          "okula gitmek"
+        ],
+        [
+          "at noon",
+          "öğle vakti"
+        ],
+        [
+          "homework",
+          "ödev"
+        ],
+        [
+          "go to bed",
+          "yatmak"
+        ]
+      ],
+      "example": "I go to school at eight.",
+      "translation": "Saat sekizde okula giderim.",
+      "prompt": "What time do you wake up?"
+    },
+    {
+      "book": "4",
+      "grade": 4,
+      "unit": 6,
+      "title": "Fun with Science",
+      "emoji": "🔬",
+      "topic": "basit deneyler, eylemler ve konum",
+      "words": [
+        [
+          "bottle",
+          "şişe"
+        ],
+        [
+          "water",
+          "su"
+        ],
+        [
+          "add",
+          "eklemek"
+        ],
+        [
+          "mix",
+          "karıştırmak"
+        ],
+        [
+          "behind",
+          "arkasında"
+        ],
+        [
+          "experiment",
+          "deney"
+        ]
+      ],
+      "example": "Add water to the bottle.",
+      "translation": "Şişeye su ekle.",
+      "prompt": "Describe the first step of a simple experiment."
+    },
+    {
+      "book": "4",
+      "grade": 4,
+      "unit": 7,
+      "title": "Jobs",
+      "emoji": "👩‍⚕️",
+      "topic": "meslekler ve iş yerleri",
+      "words": [
+        [
+          "doctor",
+          "doktor"
+        ],
+        [
+          "teacher",
+          "öğretmen"
+        ],
+        [
+          "baker",
+          "fırıncı"
+        ],
+        [
+          "farmer",
+          "çiftçi"
+        ],
+        [
+          "pilot",
+          "pilot"
+        ],
+        [
+          "dentist",
+          "diş hekimi"
+        ]
+      ],
+      "example": "A baker makes bread.",
+      "translation": "Fırıncı ekmek yapar.",
+      "prompt": "What does a doctor do?"
+    },
+    {
+      "book": "4",
+      "grade": 4,
+      "unit": 8,
+      "title": "My Clothes",
+      "emoji": "🧥",
+      "topic": "giysiler ve hava durumu",
+      "words": [
+        [
+          "coat",
+          "palto"
+        ],
+        [
+          "boots",
+          "bot"
+        ],
+        [
+          "shirt",
+          "gömlek"
+        ],
+        [
+          "skirt",
+          "etek"
+        ],
+        [
+          "rainy",
+          "yağmurlu"
+        ],
+        [
+          "sunny",
+          "güneşli"
+        ]
+      ],
+      "example": "I wear boots on rainy days.",
+      "translation": "Yağmurlu günlerde bot giyerim.",
+      "prompt": "What do you wear in winter?"
+    },
+    {
+      "book": "4",
+      "grade": 4,
+      "unit": 9,
+      "title": "My Friends",
+      "emoji": "🤝",
+      "topic": "arkadaşların fiziksel özellikleri",
+      "words": [
+        [
+          "tall",
+          "uzun boylu"
+        ],
+        [
+          "short",
+          "kısa boylu"
+        ],
+        [
+          "curly hair",
+          "kıvırcık saç"
+        ],
+        [
+          "beard",
+          "sakal"
+        ],
+        [
+          "kind",
+          "nazik"
+        ],
+        [
+          "friendly",
+          "arkadaş canlısı"
+        ]
+      ],
+      "example": "My friend has curly hair.",
+      "translation": "Arkadaşımın kıvırcık saçları var.",
+      "prompt": "Describe a friend without saying their name."
+    },
+    {
+      "book": "4",
+      "grade": 4,
+      "unit": 10,
+      "title": "Food and Drinks",
+      "emoji": "🥛",
+      "topic": "yiyecek, içecek ve istekler",
+      "words": [
+        [
+          "apple",
+          "elma"
+        ],
+        [
+          "rice",
+          "pirinç"
+        ],
+        [
+          "milk",
+          "süt"
+        ],
+        [
+          "water",
+          "su"
+        ],
+        [
+          "orange",
+          "portakal"
+        ],
+        [
+          "cheese",
+          "peynir"
+        ]
+      ],
+      "example": "Would you like some milk?",
+      "translation": "Biraz süt ister misin?",
+      "prompt": "Offer a drink to a friend."
+    },
+    {
+      "book": "5",
+      "grade": 5,
+      "unit": 1,
+      "title": "School Life",
+      "emoji": "🎒",
+      "topic": "okul kulüpleri, kişiler ve kurallar",
+      "words": [
+        [
+          "art club",
+          "resim kulübü"
+        ],
+        [
+          "school rules",
+          "okul kuralları"
+        ],
+        [
+          "principal",
+          "okul müdürü"
+        ],
+        [
+          "library",
+          "kütüphane"
+        ],
+        [
+          "country",
+          "ülke"
+        ],
+        [
+          "student",
+          "öğrenci"
+        ]
+      ],
+      "example": "I want to join the art club.",
+      "translation": "Resim kulübüne katılmak istiyorum.",
+      "prompt": "Which school club would you join?"
+    },
+    {
+      "book": "5",
+      "grade": 5,
+      "unit": 2,
+      "title": "Classroom Life",
+      "emoji": "📝",
+      "topic": "dersler, saatler ve sınıf içi iletişim",
+      "words": [
+        [
+          "board marker",
+          "tahta kalemi"
+        ],
+        [
+          "attention",
+          "dikkat"
+        ],
+        [
+          "science",
+          "fen"
+        ],
+        [
+          "timetable",
+          "ders programı"
+        ],
+        [
+          "afternoon",
+          "öğleden sonra"
+        ],
+        [
+          "lesson",
+          "ders"
+        ]
+      ],
+      "example": "We have science on Tuesday.",
+      "translation": "Salı günü fen dersimiz var.",
+      "prompt": "Tell us about your timetable."
+    },
+    {
+      "book": "5",
+      "grade": 5,
+      "unit": 3,
+      "title": "Personal Life",
+      "emoji": "🚴",
+      "topic": "kişisel yaşam, alışkanlıklar ve ilgi alanları",
+      "words": [
+        [
+          "adventure",
+          "macera"
+        ],
+        [
+          "always",
+          "her zaman"
+        ],
+        [
+          "hobby",
+          "hobi"
+        ],
+        [
+          "exercise",
+          "egzersiz"
+        ],
+        [
+          "arm",
+          "kol"
+        ],
+        [
+          "healthy",
+          "sağlıklı"
+        ]
+      ],
+      "example": "I usually ride my bike after school.",
+      "translation": "Genellikle okuldan sonra bisiklete binerim.",
+      "prompt": "Describe one daily habit."
+    },
+    {
+      "book": "5",
+      "grade": 5,
+      "unit": 4,
+      "title": "Family Life",
+      "emoji": "👨‍👩‍👧",
+      "topic": "aile ile yapılan etkinlikler",
+      "words": [
+        [
+          "active",
+          "aktif"
+        ],
+        [
+          "barbecue",
+          "mangal"
+        ],
+        [
+          "beach",
+          "plaj"
+        ],
+        [
+          "bicycle",
+          "bisiklet"
+        ],
+        [
+          "picnic",
+          "piknik"
+        ],
+        [
+          "relative",
+          "akraba"
+        ]
+      ],
+      "example": "We often have a picnic on Sundays.",
+      "translation": "Pazar günleri sık sık piknik yaparız.",
+      "prompt": "What do you do with your family?"
+    },
+    {
+      "book": "5",
+      "grade": 5,
+      "unit": 5,
+      "title": "Life in the Neighbourhood & City",
+      "emoji": "🏙️",
+      "topic": "şehirdeki yerler ve yol tarifleri",
+      "words": [
+        [
+          "art gallery",
+          "sanat galerisi"
+        ],
+        [
+          "armchair",
+          "koltuk"
+        ],
+        [
+          "museum",
+          "müze"
+        ],
+        [
+          "street",
+          "sokak"
+        ],
+        [
+          "park",
+          "park"
+        ],
+        [
+          "ancient",
+          "antik"
+        ]
+      ],
+      "example": "The museum is next to the park.",
+      "translation": "Müze parkın yanındadır.",
+      "prompt": "Give directions to a place."
+    },
+    {
+      "book": "5",
+      "grade": 5,
+      "unit": 6,
+      "title": "Life in the World",
+      "emoji": "🥗",
+      "topic": "yiyecekler, içecekler ve miktarlar",
+      "words": [
+        [
+          "beans",
+          "fasulyeler"
+        ],
+        [
+          "beef",
+          "dana eti"
+        ],
+        [
+          "biscuit",
+          "bisküvi"
+        ],
+        [
+          "amount",
+          "miktar"
+        ],
+        [
+          "rice",
+          "pirinç"
+        ],
+        [
+          "plate",
+          "tabak"
+        ]
+      ],
+      "example": "We need some rice and beans.",
+      "translation": "Biraz pirince ve fasulyeye ihtiyacımız var.",
+      "prompt": "Describe a meal from your country."
+    },
+    {
+      "book": "5",
+      "grade": 5,
+      "unit": 7,
+      "title": "Life in Nature",
+      "emoji": "🦁",
+      "topic": "hayvanlar, yaşam alanları ve karşılaştırmalar",
+      "words": [
+        [
+          "bear",
+          "ayı"
+        ],
+        [
+          "bird",
+          "kuş"
+        ],
+        [
+          "tiger",
+          "kaplan"
+        ],
+        [
+          "monkey",
+          "maymun"
+        ],
+        [
+          "forest",
+          "orman"
+        ],
+        [
+          "wild",
+          "yabani"
+        ]
+      ],
+      "example": "A giraffe is taller than a zebra.",
+      "translation": "Zürafa zebradan daha uzundur.",
+      "prompt": "Compare two animals."
+    },
+    {
+      "book": "5",
+      "grade": 5,
+      "unit": 8,
+      "title": "Life in the Universe & Future",
+      "emoji": "🚀",
+      "topic": "gelecek planları ve yolculuk",
+      "words": [
+        [
+          "amazing",
+          "şaşırtıcı"
+        ],
+        [
+          "amusement park",
+          "eğlence parkı"
+        ],
+        [
+          "beach",
+          "plaj"
+        ],
+        [
+          "book",
+          "rezervasyon yapmak"
+        ],
+        [
+          "trip",
+          "gezi"
+        ],
+        [
+          "future",
+          "gelecek"
+        ]
+      ],
+      "example": "We are going to visit a science museum.",
+      "translation": "Bir bilim müzesini ziyaret edeceğiz.",
+      "prompt": "Tell us one future plan."
+    },
+    {
+      "book": "6",
+      "grade": 6,
+      "unit": 1,
+      "title": "School Life",
+      "emoji": "🏫",
+      "topic": "okul yaşamı, sorumluluk ve iletişim",
+      "words": [
+        [
+          "assembly",
+          "toplantı"
+        ],
+        [
+          "carefully",
+          "dikkatlice"
+        ],
+        [
+          "before",
+          "önce"
+        ],
+        [
+          "rule",
+          "kural"
+        ],
+        [
+          "club",
+          "kulüp"
+        ],
+        [
+          "school",
+          "okul"
+        ]
+      ],
+      "example": "We listen carefully during the assembly.",
+      "translation": "Toplantı sırasında dikkatle dinleriz.",
+      "prompt": "Suggest a rule for a better school."
+    },
+    {
+      "book": "6",
+      "grade": 6,
+      "unit": 2,
+      "title": "Classroom Life",
+      "emoji": "📅",
+      "topic": "sınıf, ders programı ve sıra sayıları",
+      "words": [
+        [
+          "first",
+          "birinci"
+        ],
+        [
+          "tenth",
+          "onuncu"
+        ],
+        [
+          "eleventh",
+          "on birinci"
+        ],
+        [
+          "assignment",
+          "ödev"
+        ],
+        [
+          "subject",
+          "ders"
+        ],
+        [
+          "classroom",
+          "sınıf"
+        ]
+      ],
+      "example": "Our English lesson is the third lesson today.",
+      "translation": "İngilizce dersimiz bugün üçüncü ders.",
+      "prompt": "Tell us the order of your lessons."
+    },
+    {
+      "book": "6",
+      "grade": 6,
+      "unit": 3,
+      "title": "Personal Life",
+      "emoji": "👟",
+      "topic": "kişilik, görünüş ve iyi davranış",
+      "words": [
+        [
+          "ankle",
+          "ayak bileği"
+        ],
+        [
+          "back",
+          "sırt"
+        ],
+        [
+          "attractive",
+          "çekici"
+        ],
+        [
+          "polite",
+          "kibar"
+        ],
+        [
+          "patient",
+          "sabırlı"
+        ],
+        [
+          "kind",
+          "nazik"
+        ]
+      ],
+      "example": "A polite friend listens to others.",
+      "translation": "Kibar bir arkadaş başkalarını dinler.",
+      "prompt": "Describe a positive personality trait."
+    },
+    {
+      "book": "6",
+      "grade": 6,
+      "unit": 4,
+      "title": "Family Life",
+      "emoji": "🏘️",
+      "topic": "aile üyeleri, meslek ve yaşam alanları",
+      "words": [
+        [
+          "address",
+          "adres"
+        ],
+        [
+          "ambitious",
+          "hırslı"
+        ],
+        [
+          "apartment",
+          "daire"
+        ],
+        [
+          "assistant",
+          "asistan"
+        ],
+        [
+          "family",
+          "aile"
+        ],
+        [
+          "neighbour",
+          "komşu"
+        ]
+      ],
+      "example": "My cousin lives in a small apartment.",
+      "translation": "Kuzenim küçük bir dairede yaşıyor.",
+      "prompt": "Describe a relative's home or job."
+    },
+    {
+      "book": "6",
+      "grade": 6,
+      "unit": 5,
+      "title": "Life in the Neighbourhood & City",
+      "emoji": "🚌",
+      "topic": "şehir, ulaşım ve etkinlikler",
+      "words": [
+        [
+          "along",
+          "boyunca"
+        ],
+        [
+          "audience",
+          "seyirci"
+        ],
+        [
+          "station",
+          "istasyon"
+        ],
+        [
+          "street",
+          "sokak"
+        ],
+        [
+          "bus",
+          "otobüs"
+        ],
+        [
+          "theatre",
+          "tiyatro"
+        ]
+      ],
+      "example": "Walk along this street to the station.",
+      "translation": "İstasyona ulaşmak için bu sokak boyunca yürü.",
+      "prompt": "Explain how to get to a public place."
+    },
+    {
+      "book": "6",
+      "grade": 6,
+      "unit": 6,
+      "title": "Life in the World & Culture",
+      "emoji": "🌐",
+      "topic": "ülkeler, mutfak ve kültür",
+      "words": [
+        [
+          "appetiser",
+          "başlangıç yemeği"
+        ],
+        [
+          "Austria",
+          "Avusturya"
+        ],
+        [
+          "Austrian",
+          "Avusturyalı"
+        ],
+        [
+          "culture",
+          "kültür"
+        ],
+        [
+          "tradition",
+          "gelenek"
+        ],
+        [
+          "dish",
+          "yemek"
+        ]
+      ],
+      "example": "Different countries have different traditions.",
+      "translation": "Farklı ülkelerin farklı gelenekleri vardır.",
+      "prompt": "Describe a tradition you know."
+    },
+    {
+      "book": "6",
+      "grade": 6,
+      "unit": 7,
+      "title": "Life in Nature & Global Problems",
+      "emoji": "🌳",
+      "topic": "doğada etkinlik ve çevreyi koruma",
+      "words": [
+        [
+          "adventure",
+          "macera"
+        ],
+        [
+          "camp",
+          "kamp yapmak"
+        ],
+        [
+          "climbing",
+          "tırmanma"
+        ],
+        [
+          "litter",
+          "çöp"
+        ],
+        [
+          "forest",
+          "orman"
+        ],
+        [
+          "recycle",
+          "geri dönüştürmek"
+        ]
+      ],
+      "example": "We should leave the forest clean.",
+      "translation": "Ormanı temiz bırakmalıyız.",
+      "prompt": "Suggest one way to protect nature."
+    },
+    {
+      "book": "6",
+      "grade": 6,
+      "unit": 8,
+      "title": "Life in the Universe & Future",
+      "emoji": "🪐",
+      "topic": "atmosfer, uzay ve gelecek",
+      "words": [
+        [
+          "atmosphere",
+          "atmosfer"
+        ],
+        [
+          "alive",
+          "hayatta"
+        ],
+        [
+          "blizzard",
+          "kar fırtınası"
+        ],
+        [
+          "planet",
+          "gezegen"
+        ],
+        [
+          "orbit",
+          "yörünge"
+        ],
+        [
+          "future",
+          "gelecek"
+        ]
+      ],
+      "example": "Earth has an atmosphere that protects us.",
+      "translation": "Dünya'nın bizi koruyan bir atmosferi vardır.",
+      "prompt": "Describe a planet in one sentence."
+    },
+    {
+      "book": "7",
+      "grade": 7,
+      "unit": 1,
+      "title": "Appearance and Personality",
+      "emoji": "🙂",
+      "topic": "dış görünüş ve kişilik özellikleri",
+      "words": [
+        [
+          "appearance",
+          "dış görünüş"
+        ],
+        [
+          "attractive",
+          "çekici"
+        ],
+        [
+          "generous",
+          "cömert"
+        ],
+        [
+          "honest",
+          "dürüst"
+        ],
+        [
+          "curly",
+          "kıvırcık"
+        ],
+        [
+          "outgoing",
+          "dışa dönük"
+        ]
+      ],
+      "example": "My cousin is generous and hardworking.",
+      "translation": "Kuzenim cömert ve çalışkandır.",
+      "prompt": "Describe someone's personality."
+    },
+    {
+      "book": "7",
+      "grade": 7,
+      "unit": 2,
+      "title": "Sports",
+      "emoji": "🏀",
+      "topic": "spor dalları ve alışkanlıklar",
+      "words": [
+        [
+          "athlete",
+          "sporcu"
+        ],
+        [
+          "ball",
+          "top"
+        ],
+        [
+          "training",
+          "antrenman"
+        ],
+        [
+          "team",
+          "takım"
+        ],
+        [
+          "competition",
+          "yarışma"
+        ],
+        [
+          "score",
+          "skor"
+        ]
+      ],
+      "example": "Our team practises twice a week.",
+      "translation": "Takımımız haftada iki kez antrenman yapar.",
+      "prompt": "How often do you do sports?"
+    },
+    {
+      "book": "7",
+      "grade": 7,
+      "unit": 3,
+      "title": "Biographies",
+      "emoji": "📖",
+      "topic": "geçmiş zaman ve yaşam öyküsü",
+      "words": [
+        [
+          "achievement",
+          "başarı"
+        ],
+        [
+          "artist",
+          "sanatçı"
+        ],
+        [
+          "be born",
+          "doğmak"
+        ],
+        [
+          "graduate",
+          "mezun olmak"
+        ],
+        [
+          "invent",
+          "icat etmek"
+        ],
+        [
+          "award",
+          "ödül"
+        ]
+      ],
+      "example": "She graduated from university in 2020.",
+      "translation": "2020 yılında üniversiteden mezun oldu.",
+      "prompt": "Tell two facts from a person's biography."
+    },
+    {
+      "book": "7",
+      "grade": 7,
+      "unit": 4,
+      "title": "Wild Animals",
+      "emoji": "🐘",
+      "topic": "vahşi hayvanlar, özellikleri ve yaşam alanları",
+      "words": [
+        [
+          "giraffe",
+          "zürafa"
+        ],
+        [
+          "shark",
+          "köpek balığı"
+        ],
+        [
+          "eagle",
+          "kartal"
+        ],
+        [
+          "habitat",
+          "yaşam alanı"
+        ],
+        [
+          "predator",
+          "yırtıcı"
+        ],
+        [
+          "endangered",
+          "nesli tehlikede"
+        ]
+      ],
+      "example": "An eagle uses its wings to fly.",
+      "translation": "Kartal uçmak için kanatlarını kullanır.",
+      "prompt": "Describe a wild animal."
+    },
+    {
+      "book": "7",
+      "grade": 7,
+      "unit": 5,
+      "title": "Television",
+      "emoji": "📺",
+      "topic": "televizyon programları ve tercihler",
+      "words": [
+        [
+          "advertisement",
+          "reklam"
+        ],
+        [
+          "audience",
+          "seyirci"
+        ],
+        [
+          "documentary",
+          "belgesel"
+        ],
+        [
+          "news",
+          "haberler"
+        ],
+        [
+          "series",
+          "dizi"
+        ],
+        [
+          "remote control",
+          "kumanda"
+        ]
+      ],
+      "example": "I prefer documentaries to game shows.",
+      "translation": "Belgeselleri yarışma programlarına tercih ederim.",
+      "prompt": "What kind of TV programmes do you prefer?"
+    },
+    {
+      "book": "7",
+      "grade": 7,
+      "unit": 6,
+      "title": "Celebrations",
+      "emoji": "🎈",
+      "topic": "davetler, kutlamalar ve hazırlıklar",
+      "words": [
+        [
+          "accept",
+          "kabul etmek"
+        ],
+        [
+          "attend",
+          "katılmak"
+        ],
+        [
+          "balloon",
+          "balon"
+        ],
+        [
+          "invitation",
+          "davet"
+        ],
+        [
+          "guest",
+          "misafir"
+        ],
+        [
+          "decorate",
+          "süslemek"
+        ]
+      ],
+      "example": "Would you like to attend our party?",
+      "translation": "Partimize katılmak ister misin?",
+      "prompt": "Invite a friend to a celebration."
+    },
+    {
+      "book": "7",
+      "grade": 7,
+      "unit": 7,
+      "title": "Dreams",
+      "emoji": "💭",
+      "topic": "gelecek hayalleri ve tahminler",
+      "words": [
+        [
+          "believe",
+          "inanmak"
+        ],
+        [
+          "career",
+          "kariyer"
+        ],
+        [
+          "dream",
+          "hayal"
+        ],
+        [
+          "hope",
+          "umut etmek"
+        ],
+        [
+          "future",
+          "gelecek"
+        ],
+        [
+          "travel",
+          "seyahat etmek"
+        ]
+      ],
+      "example": "I hope I will travel around the world.",
+      "translation": "Umarım dünyayı dolaşırım.",
+      "prompt": "Make one prediction about your future."
+    },
+    {
+      "book": "7",
+      "grade": 7,
+      "unit": 8,
+      "title": "Public Buildings",
+      "emoji": "🏛️",
+      "topic": "kamusal binalar ve kullanım amaçları",
+      "words": [
+        [
+          "bakery",
+          "fırın"
+        ],
+        [
+          "bank",
+          "banka"
+        ],
+        [
+          "bookshop",
+          "kitapçı"
+        ],
+        [
+          "hospital",
+          "hastane"
+        ],
+        [
+          "library",
+          "kütüphane"
+        ],
+        [
+          "post office",
+          "postane"
+        ]
+      ],
+      "example": "You can borrow books from the library.",
+      "translation": "Kütüphaneden kitap ödünç alabilirsin.",
+      "prompt": "Where can you send a letter?"
+    },
+    {
+      "book": "7",
+      "grade": 7,
+      "unit": 9,
+      "title": "Environment",
+      "emoji": "♻️",
+      "topic": "çevre sorunları ve çözüm önerileri",
+      "words": [
+        [
+          "air pollution",
+          "hava kirliliği"
+        ],
+        [
+          "clean",
+          "temiz"
+        ],
+        [
+          "recycle",
+          "geri dönüştürmek"
+        ],
+        [
+          "waste",
+          "atık"
+        ],
+        [
+          "protect",
+          "korumak"
+        ],
+        [
+          "energy",
+          "enerji"
+        ]
+      ],
+      "example": "We should recycle paper and glass.",
+      "translation": "Kâğıt ve camı geri dönüştürmeliyiz.",
+      "prompt": "Suggest a way to reduce waste."
+    },
+    {
+      "book": "7",
+      "grade": 7,
+      "unit": 10,
+      "title": "Planets",
+      "emoji": "🪐",
+      "topic": "gezegenler ve uzay araştırmaları",
+      "words": [
+        [
+          "astronaut",
+          "astronot"
+        ],
+        [
+          "telescope",
+          "teleskop"
+        ],
+        [
+          "planet",
+          "gezegen"
+        ],
+        [
+          "orbit",
+          "yörünge"
+        ],
+        [
+          "solar system",
+          "güneş sistemi"
+        ],
+        [
+          "satellite",
+          "uydu"
+        ]
+      ],
+      "example": "A telescope helps us observe the sky.",
+      "translation": "Teleskop gökyüzünü gözlemlememize yardım eder.",
+      "prompt": "Compare Earth and another planet."
+    },
+    {
+      "book": "8",
+      "grade": 8,
+      "unit": 1,
+      "title": "Friendship",
+      "emoji": "🤝",
+      "topic": "davetleri kabul etme, reddetme ve dostluk",
+      "words": [
+        [
+          "accept",
+          "kabul etmek"
+        ],
+        [
+          "apologize",
+          "özür dilemek"
+        ],
+        [
+          "attend",
+          "katılmak"
+        ],
+        [
+          "back up",
+          "destek olmak"
+        ],
+        [
+          "honest",
+          "dürüst"
+        ],
+        [
+          "excuse",
+          "mazeret"
+        ]
+      ],
+      "example": "I'd love to come, but I have a project to finish.",
+      "translation": "Gelmek isterim ama bitirmem gereken bir projem var.",
+      "prompt": "Accept or politely refuse an invitation."
+    },
+    {
+      "book": "8",
+      "grade": 8,
+      "unit": 2,
+      "title": "Teen Life",
+      "emoji": "🎧",
+      "topic": "gençlerin günlük yaşamı ve tercihleri",
+      "words": [
+        [
+          "activity",
+          "etkinlik"
+        ],
+        [
+          "be fond of",
+          "düşkün olmak"
+        ],
+        [
+          "be keen on",
+          "meraklı olmak"
+        ],
+        [
+          "prefer",
+          "tercih etmek"
+        ],
+        [
+          "routine",
+          "rutin"
+        ],
+        [
+          "music",
+          "müzik"
+        ]
+      ],
+      "example": "I'm keen on listening to music in my free time.",
+      "translation": "Boş zamanlarımda müzik dinlemeye meraklıyım.",
+      "prompt": "Describe your favourite free-time activity."
+    },
+    {
+      "book": "8",
+      "grade": 8,
+      "unit": 3,
+      "title": "In the Kitchen",
+      "emoji": "🍳",
+      "topic": "yemek tarifleri ve sıralı yönergeler",
+      "words": [
+        [
+          "add",
+          "eklemek"
+        ],
+        [
+          "bake",
+          "fırında pişirmek"
+        ],
+        [
+          "boil",
+          "haşlamak"
+        ],
+        [
+          "bowl",
+          "kâse"
+        ],
+        [
+          "chop",
+          "doğramak"
+        ],
+        [
+          "stir",
+          "karıştırmak"
+        ]
+      ],
+      "example": "First chop the vegetables, then put them in a bowl.",
+      "translation": "Önce sebzeleri doğra, sonra bir kâseye koy.",
+      "prompt": "Explain two steps of a recipe."
+    },
+    {
+      "book": "8",
+      "grade": 8,
+      "unit": 4,
+      "title": "On the Phone",
+      "emoji": "☎️",
+      "topic": "telefon konuşmaları ve mesaj bırakma",
+      "words": [
+        [
+          "answer",
+          "yanıtlamak"
+        ],
+        [
+          "appointment",
+          "randevu"
+        ],
+        [
+          "available",
+          "müsait"
+        ],
+        [
+          "busy",
+          "meşgul"
+        ],
+        [
+          "hold on",
+          "beklemek"
+        ],
+        [
+          "message",
+          "mesaj"
+        ]
+      ],
+      "example": "Could I leave a message, please?",
+      "translation": "Bir mesaj bırakabilir miyim, lütfen?",
+      "prompt": "Role-play a short phone call."
+    },
+    {
+      "book": "8",
+      "grade": 8,
+      "unit": 5,
+      "title": "The Internet",
+      "emoji": "💻",
+      "topic": "internet kullanımı ve çevrim içi güvenlik",
+      "words": [
+        [
+          "access",
+          "erişmek"
+        ],
+        [
+          "account",
+          "hesap"
+        ],
+        [
+          "attachment",
+          "ek"
+        ],
+        [
+          "password",
+          "şifre"
+        ],
+        [
+          "upload",
+          "yüklemek"
+        ],
+        [
+          "download",
+          "indirmek"
+        ]
+      ],
+      "example": "Never share your password with strangers.",
+      "translation": "Şifreni yabancılarla asla paylaşma.",
+      "prompt": "Give one rule for safe internet use."
+    },
+    {
+      "book": "8",
+      "grade": 8,
+      "unit": 6,
+      "title": "Adventures",
+      "emoji": "🧗",
+      "topic": "macera sporları ve riskleri karşılaştırma",
+      "words": [
+        [
+          "adventure",
+          "macera"
+        ],
+        [
+          "adventurous",
+          "maceracı"
+        ],
+        [
+          "amazing",
+          "şaşırtıcı"
+        ],
+        [
+          "brave",
+          "cesur"
+        ],
+        [
+          "climbing",
+          "tırmanma"
+        ],
+        [
+          "rafting",
+          "rafting"
+        ]
+      ],
+      "example": "I think climbing is more challenging than hiking.",
+      "translation": "Bence tırmanış doğa yürüyüşünden daha zorludur.",
+      "prompt": "Compare two adventure activities."
+    },
+    {
+      "book": "8",
+      "grade": 8,
+      "unit": 7,
+      "title": "Tourism",
+      "emoji": "🗺️",
+      "topic": "seyahat, tarihî yerler ve konaklama",
+      "words": [
+        [
+          "accommodation",
+          "konaklama"
+        ],
+        [
+          "ancient",
+          "antik"
+        ],
+        [
+          "attraction",
+          "turistik yer"
+        ],
+        [
+          "book",
+          "rezervasyon yapmak"
+        ],
+        [
+          "museum",
+          "müze"
+        ],
+        [
+          "sightseeing",
+          "gezi"
+        ]
+      ],
+      "example": "We booked a room near the old castle.",
+      "translation": "Eski kalenin yakınında bir oda ayırttık.",
+      "prompt": "Recommend a tourist attraction."
+    },
+    {
+      "book": "8",
+      "grade": 8,
+      "unit": 8,
+      "title": "Chores",
+      "emoji": "🧹",
+      "topic": "ev işleri ve sorumluluklar",
+      "words": [
+        [
+          "chore",
+          "ev işi"
+        ],
+        [
+          "clean",
+          "temizlemek"
+        ],
+        [
+          "clear the table",
+          "sofrayı toplamak"
+        ],
+        [
+          "set the table",
+          "sofrayı kurmak"
+        ],
+        [
+          "responsibility",
+          "sorumluluk"
+        ],
+        [
+          "tidy",
+          "toparlamak"
+        ]
+      ],
+      "example": "I am responsible for setting the table.",
+      "translation": "Sofrayı kurmaktan ben sorumluyum.",
+      "prompt": "Which chores do you do at home?"
+    },
+    {
+      "book": "8",
+      "grade": 8,
+      "unit": 9,
+      "title": "Science",
+      "emoji": "🔬",
+      "topic": "buluşlar, deney ve bilimsel gelişmeler",
+      "words": [
+        [
+          "achievement",
+          "başarı"
+        ],
+        [
+          "cell",
+          "hücre"
+        ],
+        [
+          "design",
+          "tasarlamak"
+        ],
+        [
+          "develop",
+          "geliştirmek"
+        ],
+        [
+          "invent",
+          "icat etmek"
+        ],
+        [
+          "experiment",
+          "deney"
+        ]
+      ],
+      "example": "Scientists test their ideas with experiments.",
+      "translation": "Bilim insanları fikirlerini deneylerle sınar.",
+      "prompt": "Describe an invention and its use."
+    },
+    {
+      "book": "8",
+      "grade": 8,
+      "unit": 10,
+      "title": "Natural Forces",
+      "emoji": "🌋",
+      "topic": "doğal afetler ve hazırlık",
+      "words": [
+        [
+          "avalanche",
+          "çığ"
+        ],
+        [
+          "awareness",
+          "farkındalık"
+        ],
+        [
+          "earthquake",
+          "deprem"
+        ],
+        [
+          "flood",
+          "sel"
+        ],
+        [
+          "climate change",
+          "iklim değişikliği"
+        ],
+        [
+          "drought",
+          "kuraklık"
+        ]
+      ],
+      "example": "Families can prepare an emergency kit.",
+      "translation": "Aileler acil durum çantası hazırlayabilir.",
+      "prompt": "Name a natural hazard and a safety preparation."
+    },
+    {
+      "book": "9",
+      "grade": 9,
+      "unit": 1,
+      "title": "School Life",
+      "emoji": "🏫",
+      "topic": "okul, sosyal yaşam ve tanışma",
+      "words": [
+        [
+          "ancient ruin",
+          "antik kalıntı"
+        ],
+        [
+          "art museum",
+          "sanat müzesi"
+        ],
+        [
+          "school club",
+          "okul kulübü"
+        ],
+        [
+          "student",
+          "öğrenci"
+        ],
+        [
+          "country",
+          "ülke"
+        ],
+        [
+          "introduce",
+          "tanıtmak"
+        ]
+      ],
+      "example": "Our exchange students are visiting an art museum.",
+      "translation": "Değişim öğrencilerimiz bir sanat müzesini ziyaret ediyor.",
+      "prompt": "Introduce your school to an exchange student."
+    },
+    {
+      "book": "9",
+      "grade": 9,
+      "unit": 2,
+      "title": "Classroom Life",
+      "emoji": "📝",
+      "topic": "okul rutinleri ve öğrenme becerileri",
+      "words": [
+        [
+          "academic skills",
+          "akademik beceriler"
+        ],
+        [
+          "always",
+          "her zaman"
+        ],
+        [
+          "arrive home",
+          "eve varmak"
+        ],
+        [
+          "assignment",
+          "ödev"
+        ],
+        [
+          "study",
+          "çalışmak"
+        ],
+        [
+          "routine",
+          "rutin"
+        ]
+      ],
+      "example": "I review my notes before I start an assignment.",
+      "translation": "Bir ödeve başlamadan önce notlarımı gözden geçiririm.",
+      "prompt": "Explain your study routine."
+    },
+    {
+      "book": "9",
+      "grade": 9,
+      "unit": 3,
+      "title": "Personal Life: Physical Appearance & Personality",
+      "emoji": "👥",
+      "topic": "fiziksel görünüş ve kişilik",
+      "words": [
+        [
+          "attractive",
+          "çekici"
+        ],
+        [
+          "blond",
+          "sarışın"
+        ],
+        [
+          "patient",
+          "sabırlı"
+        ],
+        [
+          "reliable",
+          "güvenilir"
+        ],
+        [
+          "outgoing",
+          "dışa dönük"
+        ],
+        [
+          "confident",
+          "kendine güvenen"
+        ]
+      ],
+      "example": "A reliable person keeps their promises.",
+      "translation": "Güvenilir bir kişi sözünü tutar.",
+      "prompt": "Describe someone using two personality adjectives."
+    },
+    {
+      "book": "9",
+      "grade": 9,
+      "unit": 4,
+      "title": "Family Life",
+      "emoji": "👨‍👩‍👧",
+      "topic": "aile, meslekler ve iş yaşamı",
+      "words": [
+        [
+          "accountant",
+          "muhasebeci"
+        ],
+        [
+          "accounting firm",
+          "muhasebe şirketi"
+        ],
+        [
+          "advise",
+          "tavsiye vermek"
+        ],
+        [
+          "relative",
+          "akraba"
+        ],
+        [
+          "profession",
+          "meslek"
+        ],
+        [
+          "support",
+          "desteklemek"
+        ]
+      ],
+      "example": "My aunt works at an accounting firm.",
+      "translation": "Teyzem bir muhasebe şirketinde çalışıyor.",
+      "prompt": "Describe a relative's profession."
+    },
+    {
+      "book": "9",
+      "grade": 9,
+      "unit": 5,
+      "title": "Life in the House & Neighbourhood",
+      "emoji": "🏠",
+      "topic": "ev eşyaları ve mahalle yaşamı",
+      "words": [
+        [
+          "appliance",
+          "ev aleti"
+        ],
+        [
+          "armchair",
+          "koltuk"
+        ],
+        [
+          "basin",
+          "lavabo"
+        ],
+        [
+          "neighbourhood",
+          "mahalle"
+        ],
+        [
+          "balcony",
+          "balkon"
+        ],
+        [
+          "furniture",
+          "mobilya"
+        ]
+      ],
+      "example": "There is a comfortable armchair near the window.",
+      "translation": "Pencerenin yakınında rahat bir koltuk var.",
+      "prompt": "Describe a room and its furniture."
+    },
+    {
+      "book": "9",
+      "grade": 9,
+      "unit": 6,
+      "title": "Life in the City & Country",
+      "emoji": "🍲",
+      "topic": "şehir, kırsal hayat ve mutfak",
+      "words": [
+        [
+          "abundance",
+          "bolluk"
+        ],
+        [
+          "aromatic herbs",
+          "aromatik otlar"
+        ],
+        [
+          "aubergine",
+          "patlıcan"
+        ],
+        [
+          "ingredient",
+          "malzeme"
+        ],
+        [
+          "countryside",
+          "kırsal bölge"
+        ],
+        [
+          "traditional",
+          "geleneksel"
+        ]
+      ],
+      "example": "Local markets sell fresh vegetables and aromatic herbs.",
+      "translation": "Yerel pazarlar taze sebzeler ve aromatik otlar satar.",
+      "prompt": "Compare food in a city and rural area."
+    },
+    {
+      "book": "9",
+      "grade": 9,
+      "unit": 7,
+      "title": "Life in the World & Nature",
+      "emoji": "🌱",
+      "topic": "çevre, hayvanlar ve doğayı koruma",
+      "words": [
+        [
+          "affect",
+          "etkilemek"
+        ],
+        [
+          "air pollution",
+          "hava kirliliği"
+        ],
+        [
+          "Asian elephant",
+          "Asya fili"
+        ],
+        [
+          "be at risk",
+          "risk altında olmak"
+        ],
+        [
+          "habitat",
+          "yaşam alanı"
+        ],
+        [
+          "conservation",
+          "koruma"
+        ]
+      ],
+      "example": "Pollution can affect wildlife habitats.",
+      "translation": "Kirlilik vahşi hayvanların yaşam alanlarını etkileyebilir.",
+      "prompt": "Explain why habitats matter."
+    },
+    {
+      "book": "9",
+      "grade": 9,
+      "unit": 8,
+      "title": "Life in the Universe & Future",
+      "emoji": "🎬",
+      "topic": "gelecek, teknoloji ve medya",
+      "words": [
+        [
+          "accuracy",
+          "doğruluk"
+        ],
+        [
+          "action scene",
+          "aksiyon sahnesi"
+        ],
+        [
+          "actor",
+          "oyuncu"
+        ],
+        [
+          "technology",
+          "teknoloji"
+        ],
+        [
+          "prediction",
+          "tahmin"
+        ],
+        [
+          "innovation",
+          "yenilik"
+        ]
+      ],
+      "example": "Future films may use new interactive technologies.",
+      "translation": "Gelecekteki filmler yeni etkileşimli teknolojiler kullanabilir.",
+      "prompt": "Make a prediction about technology."
+    },
+    {
+      "book": "10",
+      "grade": 10,
+      "unit": 1,
+      "title": "School Life & Education",
+      "emoji": "🎓",
+      "topic": "eğitim, okul türleri ve kulüpler",
+      "words": [
+        [
+          "academic studies",
+          "akademik çalışmalar"
+        ],
+        [
+          "after-school club",
+          "ders sonrası kulüp"
+        ],
+        [
+          "agricultural school",
+          "tarım okulu"
+        ],
+        [
+          "anxiety",
+          "kaygı"
+        ],
+        [
+          "curriculum",
+          "öğretim programı"
+        ],
+        [
+          "education",
+          "eğitim"
+        ]
+      ],
+      "example": "After-school clubs help students develop new skills.",
+      "translation": "Ders sonrası kulüpler öğrencilerin yeni beceriler geliştirmesine yardımcı olur.",
+      "prompt": "Design a useful school club."
+    },
+    {
+      "book": "10",
+      "grade": 10,
+      "unit": 2,
+      "title": "Classroom Life & Learning",
+      "emoji": "🧠",
+      "topic": "öğrenme yöntemleri ve teknoloji",
+      "words": [
+        [
+          "access",
+          "erişmek"
+        ],
+        [
+          "analyse",
+          "analiz etmek"
+        ],
+        [
+          "artificial intelligence",
+          "yapay zekâ"
+        ],
+        [
+          "auditory learners",
+          "işitsel öğrenenler"
+        ],
+        [
+          "feedback",
+          "geri bildirim"
+        ],
+        [
+          "collaborate",
+          "iş birliği yapmak"
+        ]
+      ],
+      "example": "Students can collaborate to analyse an argument.",
+      "translation": "Öğrenciler bir argümanı analiz etmek için iş birliği yapabilir.",
+      "prompt": "Explain one effective learning strategy."
+    },
+    {
+      "book": "10",
+      "grade": 10,
+      "unit": 3,
+      "title": "Personal Life & Well-Being",
+      "emoji": "🏃",
+      "topic": "iyi oluş ve sağlıklı alışkanlıklar",
+      "words": [
+        [
+          "allergy",
+          "alerji"
+        ],
+        [
+          "mood",
+          "ruh hali"
+        ],
+        [
+          "balanced diet",
+          "dengeli beslenme"
+        ],
+        [
+          "appointment",
+          "randevu"
+        ],
+        [
+          "relax",
+          "rahatlamak"
+        ],
+        [
+          "well-being",
+          "iyi oluş"
+        ]
+      ],
+      "example": "Taking breaks can help us concentrate.",
+      "translation": "Mola vermek odaklanmamıza yardımcı olabilir.",
+      "prompt": "Describe a habit that supports your well-being."
+    },
+    {
+      "book": "10",
+      "grade": 10,
+      "unit": 4,
+      "title": "Family Life & Home",
+      "emoji": "🏡",
+      "topic": "aile, yaşam alanı ve ev tasarımı",
+      "words": [
+        [
+          "aesthetics",
+          "estetik"
+        ],
+        [
+          "archery",
+          "okçuluk"
+        ],
+        [
+          "attached house",
+          "bitişik ev"
+        ],
+        [
+          "apartment",
+          "daire"
+        ],
+        [
+          "household",
+          "ev halkı"
+        ],
+        [
+          "interior",
+          "iç mekân"
+        ]
+      ],
+      "example": "Our ideal home would have a shared garden.",
+      "translation": "Hayalimizdeki evin ortak bir bahçesi olurdu.",
+      "prompt": "Describe your ideal home."
+    },
+    {
+      "book": "10",
+      "grade": 10,
+      "unit": 5,
+      "title": "Life in the Neighbourhood, City & Social Life",
+      "emoji": "🚆",
+      "topic": "şehir, ulaşım ve sosyal yaşam",
+      "words": [
+        [
+          "advice",
+          "tavsiye"
+        ],
+        [
+          "aeroplane",
+          "uçak"
+        ],
+        [
+          "affordable",
+          "uygun fiyatlı"
+        ],
+        [
+          "airport",
+          "havaalanı"
+        ],
+        [
+          "public transport",
+          "toplu taşıma"
+        ],
+        [
+          "community",
+          "topluluk"
+        ]
+      ],
+      "example": "Affordable public transport connects neighbourhoods.",
+      "translation": "Uygun fiyatlı toplu taşıma mahalleleri birbirine bağlar.",
+      "prompt": "Suggest an improvement for your city."
+    },
+    {
+      "book": "10",
+      "grade": 10,
+      "unit": 6,
+      "title": "Life in the World & Culture",
+      "emoji": "🌍",
+      "topic": "kültürler, kıtalar ve farklılıklar",
+      "words": [
+        [
+          "Africa",
+          "Afrika"
+        ],
+        [
+          "Antarctica",
+          "Antarktika"
+        ],
+        [
+          "Argentinian",
+          "Arjantinli"
+        ],
+        [
+          "Asia",
+          "Asya"
+        ],
+        [
+          "custom",
+          "gelenek"
+        ],
+        [
+          "cultural heritage",
+          "kültürel miras"
+        ]
+      ],
+      "example": "Cultural heritage connects generations.",
+      "translation": "Kültürel miras kuşakları birbirine bağlar.",
+      "prompt": "Compare two cultural traditions."
+    },
+    {
+      "book": "10",
+      "grade": 10,
+      "unit": 7,
+      "title": "Life in Nature & Global Problems",
+      "emoji": "🌿",
+      "topic": "küresel çevre sorunları ve sürdürülebilirlik",
+      "words": [
+        [
+          "drought",
+          "kuraklık"
+        ],
+        [
+          "air pollution",
+          "hava kirliliği"
+        ],
+        [
+          "carbon footprint",
+          "karbon ayak izi"
+        ],
+        [
+          "conservation",
+          "koruma"
+        ],
+        [
+          "renewable energy",
+          "yenilenebilir enerji"
+        ],
+        [
+          "biodiversity",
+          "biyoçeşitlilik"
+        ]
+      ],
+      "example": "Renewable energy can reduce dependence on fossil fuels.",
+      "translation": "Yenilenebilir enerji fosil yakıtlara bağımlılığı azaltabilir.",
+      "prompt": "Suggest a practical environmental solution."
+    },
+    {
+      "book": "10",
+      "grade": 10,
+      "unit": 8,
+      "title": "Life in the Universe & the Future",
+      "emoji": "🛰️",
+      "topic": "uzay araştırmaları ve bilimsel gelecek",
+      "words": [
+        [
+          "satellite",
+          "uydu"
+        ],
+        [
+          "orbit",
+          "yörünge"
+        ],
+        [
+          "asteroid",
+          "asteroit"
+        ],
+        [
+          "astronomy",
+          "astronomi"
+        ],
+        [
+          "exploration",
+          "keşif"
+        ],
+        [
+          "spacecraft",
+          "uzay aracı"
+        ]
+      ],
+      "example": "Satellites help us study changes on Earth.",
+      "translation": "Uydular Dünya'daki değişiklikleri incelememize yardımcı olur.",
+      "prompt": "Explain one benefit of space research."
+    },
+    {
+      "book": "11",
+      "grade": 11,
+      "unit": 1,
+      "title": "Future Jobs",
+      "emoji": "💼",
+      "topic": "geleceğin meslekleri, planlar ve beceriler",
+      "words": [
+        [
+          "career",
+          "kariyer"
+        ],
+        [
+          "qualification",
+          "nitelik"
+        ],
+        [
+          "interview",
+          "mülakat"
+        ],
+        [
+          "engineer",
+          "mühendis"
+        ],
+        [
+          "profession",
+          "meslek"
+        ],
+        [
+          "skill",
+          "beceri"
+        ]
+      ],
+      "example": "I am going to develop the skills needed for my future career.",
+      "translation": "Gelecekteki kariyerim için gereken becerileri geliştireceğim.",
+      "prompt": "What skills will your future job require?"
+    },
+    {
+      "book": "11",
+      "grade": 11,
+      "unit": 2,
+      "title": "Hobbies and Skills",
+      "emoji": "🎸",
+      "topic": "hobiler, yetenek ve kişisel gelişim",
+      "words": [
+        [
+          "ability",
+          "yetenek"
+        ],
+        [
+          "practice",
+          "pratik"
+        ],
+        [
+          "creative",
+          "yaratıcı"
+        ],
+        [
+          "equipment",
+          "ekipman"
+        ],
+        [
+          "improve",
+          "geliştirmek"
+        ],
+        [
+          "concentration",
+          "odaklanma"
+        ]
+      ],
+      "example": "She has improved her guitar skills by practising regularly.",
+      "translation": "Düzenli çalışarak gitar becerilerini geliştirdi.",
+      "prompt": "Describe a hobby you would like to learn."
+    },
+    {
+      "book": "11",
+      "grade": 11,
+      "unit": 3,
+      "title": "Hard Times",
+      "emoji": "🫂",
+      "topic": "zorluklar, duygular ve dayanışma",
+      "words": [
+        [
+          "challenge",
+          "zorluk"
+        ],
+        [
+          "overcome",
+          "üstesinden gelmek"
+        ],
+        [
+          "support",
+          "destek"
+        ],
+        [
+          "resilience",
+          "dayanıklılık"
+        ],
+        [
+          "failure",
+          "başarısızlık"
+        ],
+        [
+          "hope",
+          "umut"
+        ]
+      ],
+      "example": "Asking for support helped him overcome a difficult situation.",
+      "translation": "Destek istemek zor bir durumun üstesinden gelmesine yardımcı oldu.",
+      "prompt": "Describe a constructive response to a challenge."
+    },
+    {
+      "book": "11",
+      "grade": 11,
+      "unit": 4,
+      "title": "What a Life",
+      "emoji": "📚",
+      "topic": "yaşam deneyimleri ve geçmiş olaylar",
+      "words": [
+        [
+          "experience",
+          "deneyim"
+        ],
+        [
+          "achievement",
+          "başarı"
+        ],
+        [
+          "milestone",
+          "önemli dönüm noktası"
+        ],
+        [
+          "memory",
+          "anı"
+        ],
+        [
+          "journey",
+          "yolculuk"
+        ],
+        [
+          "inspire",
+          "ilham vermek"
+        ]
+      ],
+      "example": "Her first exhibition was an important milestone in her life.",
+      "translation": "İlk sergisi hayatında önemli bir dönüm noktasıydı.",
+      "prompt": "Tell a short story about a milestone."
+    },
+    {
+      "book": "11",
+      "grade": 11,
+      "unit": 5,
+      "title": "Back to the Past",
+      "emoji": "🕰️",
+      "topic": "geçmiş alışkanlıklar ve değişim",
+      "words": [
+        [
+          "childhood",
+          "çocukluk"
+        ],
+        [
+          "tradition",
+          "gelenek"
+        ],
+        [
+          "remember",
+          "hatırlamak"
+        ],
+        [
+          "habit",
+          "alışkanlık"
+        ],
+        [
+          "generation",
+          "kuşak"
+        ],
+        [
+          "used to",
+          "eskiden yapmak"
+        ]
+      ],
+      "example": "People used to write more letters before smartphones.",
+      "translation": "Akıllı telefonlardan önce insanlar daha çok mektup yazardı.",
+      "prompt": "Compare a past habit with life today."
+    },
+    {
+      "book": "11",
+      "grade": 11,
+      "unit": 6,
+      "title": "Open Your Heart",
+      "emoji": "💬",
+      "topic": "duyguları ifade etme ve empati",
+      "words": [
+        [
+          "empathy",
+          "empati"
+        ],
+        [
+          "trust",
+          "güven"
+        ],
+        [
+          "confide",
+          "içini açmak"
+        ],
+        [
+          "emotion",
+          "duygu"
+        ],
+        [
+          "advice",
+          "tavsiye"
+        ],
+        [
+          "apologise",
+          "özür dilemek"
+        ]
+      ],
+      "example": "A good listener tries to understand how others feel.",
+      "translation": "İyi bir dinleyici başkalarının nasıl hissettiğini anlamaya çalışır.",
+      "prompt": "Offer respectful advice to a friend."
+    },
+    {
+      "book": "11",
+      "grade": 11,
+      "unit": 7,
+      "title": "Facts About Türkiye",
+      "emoji": "🇹🇷",
+      "topic": "Türkiye'nin coğrafyası, kültürü ve mirası",
+      "words": [
+        [
+          "heritage",
+          "miras"
+        ],
+        [
+          "region",
+          "bölge"
+        ],
+        [
+          "landmark",
+          "simge yapı"
+        ],
+        [
+          "tradition",
+          "gelenek"
+        ],
+        [
+          "historical",
+          "tarihî"
+        ],
+        [
+          "diversity",
+          "çeşitlilik"
+        ]
+      ],
+      "example": "Türkiye has a rich cultural and geographical diversity.",
+      "translation": "Türkiye zengin kültürel ve coğrafi çeşitliliğe sahiptir.",
+      "prompt": "Introduce a landmark in Türkiye."
+    },
+    {
+      "book": "11",
+      "grade": 11,
+      "unit": 8,
+      "title": "Sports",
+      "emoji": "🏅",
+      "topic": "spor, fair play ve başarı",
+      "words": [
+        [
+          "athlete",
+          "sporcu"
+        ],
+        [
+          "competition",
+          "yarışma"
+        ],
+        [
+          "teamwork",
+          "takım çalışması"
+        ],
+        [
+          "endurance",
+          "dayanıklılık"
+        ],
+        [
+          "coach",
+          "antrenör"
+        ],
+        [
+          "fair play",
+          "sportmence davranış"
+        ]
+      ],
+      "example": "Fair play is as important as winning.",
+      "translation": "Sportmence davranmak kazanmak kadar önemlidir.",
+      "prompt": "Explain why teamwork matters in sports."
+    },
+    {
+      "book": "11",
+      "grade": 11,
+      "unit": 9,
+      "title": "My Friends",
+      "emoji": "🤝",
+      "topic": "arkadaşlık, kişilik ve ilişkiler",
+      "words": [
+        [
+          "loyal",
+          "sadık"
+        ],
+        [
+          "reliable",
+          "güvenilir"
+        ],
+        [
+          "honest",
+          "dürüst"
+        ],
+        [
+          "considerate",
+          "düşünceli"
+        ],
+        [
+          "respect",
+          "saygı"
+        ],
+        [
+          "conflict",
+          "anlaşmazlık"
+        ]
+      ],
+      "example": "Reliable friends respect each other's boundaries.",
+      "translation": "Güvenilir arkadaşlar birbirlerinin sınırlarına saygı gösterir.",
+      "prompt": "Describe qualities of a good friend."
+    },
+    {
+      "book": "11",
+      "grade": 11,
+      "unit": 10,
+      "title": "Values and Norms",
+      "emoji": "⚖️",
+      "topic": "toplumsal değerler, kurallar ve sorumluluk",
+      "words": [
+        [
+          "value",
+          "değer"
+        ],
+        [
+          "norm",
+          "norm"
+        ],
+        [
+          "responsibility",
+          "sorumluluk"
+        ],
+        [
+          "equality",
+          "eşitlik"
+        ],
+        [
+          "respect",
+          "saygı"
+        ],
+        [
+          "justice",
+          "adalet"
+        ]
+      ],
+      "example": "Respecting different opinions is an important social value.",
+      "translation": "Farklı görüşlere saygı duymak önemli bir toplumsal değerdir.",
+      "prompt": "Discuss a value that matters in your community."
+    },
+    {
+      "book": "12",
+      "grade": 12,
+      "unit": 1,
+      "title": "Music",
+      "emoji": "🎵",
+      "topic": "müzik türleri, tercihler ve görüşler",
+      "words": [
+        [
+          "melody",
+          "melodi"
+        ],
+        [
+          "rhythm",
+          "ritim"
+        ],
+        [
+          "lyrics",
+          "şarkı sözleri"
+        ],
+        [
+          "genre",
+          "tür"
+        ],
+        [
+          "instrument",
+          "enstrüman"
+        ],
+        [
+          "performance",
+          "performans"
+        ]
+      ],
+      "example": "The melody creates a calm atmosphere.",
+      "translation": "Melodi sakin bir atmosfer oluşturuyor.",
+      "prompt": "Explain why you prefer a musical genre."
+    },
+    {
+      "book": "12",
+      "grade": 12,
+      "unit": 2,
+      "title": "Friendship",
+      "emoji": "🤝",
+      "topic": "arkadaşlık ve ilişkilerde iletişim",
+      "words": [
+        [
+          "loyalty",
+          "sadakat"
+        ],
+        [
+          "trust",
+          "güven"
+        ],
+        [
+          "support",
+          "destek"
+        ],
+        [
+          "empathy",
+          "empati"
+        ],
+        [
+          "understanding",
+          "anlayış"
+        ],
+        [
+          "compromise",
+          "uzlaşma"
+        ]
+      ],
+      "example": "Healthy friendships depend on trust and mutual respect.",
+      "translation": "Sağlıklı arkadaşlıklar güvene ve karşılıklı saygıya dayanır.",
+      "prompt": "Discuss how friends can resolve disagreements."
+    },
+    {
+      "book": "12",
+      "grade": 12,
+      "unit": 3,
+      "title": "Human Rights",
+      "emoji": "⚖️",
+      "topic": "insan hakları, eşitlik ve sorumluluk",
+      "words": [
+        [
+          "equality",
+          "eşitlik"
+        ],
+        [
+          "freedom",
+          "özgürlük"
+        ],
+        [
+          "dignity",
+          "onur"
+        ],
+        [
+          "rights",
+          "haklar"
+        ],
+        [
+          "discrimination",
+          "ayrımcılık"
+        ],
+        [
+          "justice",
+          "adalet"
+        ]
+      ],
+      "example": "Everyone deserves to be treated with dignity.",
+      "translation": "Herkes onurlu bir muamele görmeyi hak eder.",
+      "prompt": "Explain why equality matters."
+    },
+    {
+      "book": "12",
+      "grade": 12,
+      "unit": 4,
+      "title": "Coming Soon",
+      "emoji": "🎬",
+      "topic": "gelecek planları, duyurular ve tahminler",
+      "words": [
+        [
+          "announcement",
+          "duyuru"
+        ],
+        [
+          "premiere",
+          "ilk gösterim"
+        ],
+        [
+          "upcoming",
+          "yaklaşan"
+        ],
+        [
+          "release",
+          "yayımlamak"
+        ],
+        [
+          "expect",
+          "beklemek"
+        ],
+        [
+          "schedule",
+          "program"
+        ]
+      ],
+      "example": "The new exhibition is scheduled to open next month.",
+      "translation": "Yeni serginin gelecek ay açılması planlanıyor.",
+      "prompt": "Write a short announcement for an upcoming event."
+    },
+    {
+      "book": "12",
+      "grade": 12,
+      "unit": 5,
+      "title": "Psychology",
+      "emoji": "🧠",
+      "topic": "duygular, davranış ve düşünme süreçleri",
+      "words": [
+        [
+          "emotion",
+          "duygu"
+        ],
+        [
+          "behaviour",
+          "davranış"
+        ],
+        [
+          "perception",
+          "algı"
+        ],
+        [
+          "motivation",
+          "motivasyon"
+        ],
+        [
+          "stress",
+          "stres"
+        ],
+        [
+          "attention",
+          "dikkat"
+        ]
+      ],
+      "example": "Our experiences can influence our perceptions.",
+      "translation": "Deneyimlerimiz algılarımızı etkileyebilir.",
+      "prompt": "Describe a situation that requires careful attention."
+    },
+    {
+      "book": "12",
+      "grade": 12,
+      "unit": 6,
+      "title": "Favors",
+      "emoji": "🙋",
+      "topic": "rica, yardım isteme ve nazik cevaplar",
+      "words": [
+        [
+          "favor",
+          "iyilik"
+        ],
+        [
+          "request",
+          "rica"
+        ],
+        [
+          "assist",
+          "yardım etmek"
+        ],
+        [
+          "permission",
+          "izin"
+        ],
+        [
+          "borrow",
+          "ödünç almak"
+        ],
+        [
+          "appreciate",
+          "takdir etmek"
+        ]
+      ],
+      "example": "Would you mind helping me organise these papers?",
+      "translation": "Bu kâğıtları düzenlememe yardım eder misin?",
+      "prompt": "Ask for a favour politely."
+    },
+    {
+      "book": "12",
+      "grade": 12,
+      "unit": 7,
+      "title": "News Stories",
+      "emoji": "📰",
+      "topic": "haber metinleri, kaynaklar ve doğrulama",
+      "words": [
+        [
+          "headline",
+          "manşet"
+        ],
+        [
+          "report",
+          "haber"
+        ],
+        [
+          "source",
+          "kaynak"
+        ],
+        [
+          "witness",
+          "tanık"
+        ],
+        [
+          "verify",
+          "doğrulamak"
+        ],
+        [
+          "editor",
+          "editör"
+        ]
+      ],
+      "example": "Reliable reports explain where information comes from.",
+      "translation": "Güvenilir haberler bilginin nereden geldiğini açıklar.",
+      "prompt": "Discuss how to verify a news story."
+    },
+    {
+      "book": "12",
+      "grade": 12,
+      "unit": 8,
+      "title": "Alternative Energy",
+      "emoji": "☀️",
+      "topic": "enerji kaynakları, çevre ve çözüm önerileri",
+      "words": [
+        [
+          "solar energy",
+          "güneş enerjisi"
+        ],
+        [
+          "wind power",
+          "rüzgâr enerjisi"
+        ],
+        [
+          "renewable",
+          "yenilenebilir"
+        ],
+        [
+          "efficiency",
+          "verimlilik"
+        ],
+        [
+          "emission",
+          "salım"
+        ],
+        [
+          "sustainable",
+          "sürdürülebilir"
+        ]
+      ],
+      "example": "Solar panels convert sunlight into electricity.",
+      "translation": "Güneş panelleri gün ışığını elektriğe dönüştürür.",
+      "prompt": "Compare two alternative energy sources."
+    },
+    {
+      "book": "12",
+      "grade": 12,
+      "unit": 9,
+      "title": "Technology",
+      "emoji": "💻",
+      "topic": "teknolojik gelişmeler ve etkileri",
+      "words": [
+        [
+          "innovation",
+          "yenilik"
+        ],
+        [
+          "device",
+          "cihaz"
+        ],
+        [
+          "artificial intelligence",
+          "yapay zekâ"
+        ],
+        [
+          "automation",
+          "otomasyon"
+        ],
+        [
+          "privacy",
+          "gizlilik"
+        ],
+        [
+          "accessibility",
+          "erişilebilirlik"
+        ]
+      ],
+      "example": "Technology should be designed with accessibility in mind.",
+      "translation": "Teknoloji erişilebilirlik gözetilerek tasarlanmalıdır.",
+      "prompt": "Discuss one benefit and one limitation of technology."
+    },
+    {
+      "book": "12",
+      "grade": 12,
+      "unit": 10,
+      "title": "Manners",
+      "emoji": "🍽️",
+      "topic": "görgü kuralları ve kültürlerarası iletişim",
+      "words": [
+        [
+          "etiquette",
+          "görgü kuralları"
+        ],
+        [
+          "polite",
+          "kibar"
+        ],
+        [
+          "custom",
+          "gelenek"
+        ],
+        [
+          "gesture",
+          "jest"
+        ],
+        [
+          "respect",
+          "saygı"
+        ],
+        [
+          "courteous",
+          "nazik"
+        ]
+      ],
+      "example": "Table manners can vary across cultures.",
+      "translation": "Sofra adabı kültürlere göre değişebilir.",
+      "prompt": "Compare a polite behaviour in two settings."
+    },
+    {
+      "book": "7c",
+      "grade": 7,
+      "unit": 1,
+      "title": "School Life & Education",
+      "emoji": "🏫",
+      "topic": "okul etkinlikleri ve eğitim",
+      "words": [
+        [
+          "act",
+          "rol yapmak"
+        ],
+        [
+          "attend",
+          "katılmak"
+        ],
+        [
+          "audience",
+          "seyirci"
+        ],
+        [
+          "award",
+          "ödül"
+        ],
+        [
+          "education",
+          "eğitim"
+        ],
+        [
+          "student",
+          "öğrenci"
+        ]
+      ],
+      "example": "Students can attend different school activities.",
+      "translation": "Öğrenciler farklı okul etkinliklerine katılabilir.",
+      "prompt": "Describe a school activity."
+    },
+    {
+      "book": "7c",
+      "grade": 7,
+      "unit": 2,
+      "title": "Classroom Life & Learning",
+      "emoji": "📱",
+      "topic": "öğrenme teknolojileri ve iş birliği",
+      "words": [
+        [
+          "application",
+          "uygulama"
+        ],
+        [
+          "assignment",
+          "ödev"
+        ],
+        [
+          "click",
+          "tıklamak"
+        ],
+        [
+          "collaborate",
+          "iş birliği yapmak"
+        ],
+        [
+          "project",
+          "proje"
+        ],
+        [
+          "feedback",
+          "geri bildirim"
+        ]
+      ],
+      "example": "We collaborate on classroom projects.",
+      "translation": "Sınıf projelerinde iş birliği yaparız.",
+      "prompt": "Describe a useful learning app."
+    },
+    {
+      "book": "7c",
+      "grade": 7,
+      "unit": 3,
+      "title": "Personal Life & Well-Being",
+      "emoji": "🏃",
+      "topic": "kişisel yaşam ve iyi oluş",
+      "words": [
+        [
+          "appointment",
+          "randevu"
+        ],
+        [
+          "balanced diet",
+          "dengeli beslenme"
+        ],
+        [
+          "cough",
+          "öksürük"
+        ],
+        [
+          "habit",
+          "alışkanlık"
+        ],
+        [
+          "sleep",
+          "uyku"
+        ],
+        [
+          "exercise",
+          "egzersiz"
+        ]
+      ],
+      "example": "Regular breaks can help students feel refreshed.",
+      "translation": "Düzenli molalar öğrencilerin yenilenmiş hissetmesine yardımcı olabilir.",
+      "prompt": "Suggest a helpful daily habit."
+    },
+    {
+      "book": "7c",
+      "grade": 7,
+      "unit": 4,
+      "title": "Family Life & Home",
+      "emoji": "🏠",
+      "topic": "aile ilişkileri ve evde iletişim",
+      "words": [
+        [
+          "advice",
+          "tavsiye"
+        ],
+        [
+          "agree",
+          "aynı fikirde olmak"
+        ],
+        [
+          "argument",
+          "tartışma"
+        ],
+        [
+          "board game",
+          "kutu oyunu"
+        ],
+        [
+          "household",
+          "ev halkı"
+        ],
+        [
+          "support",
+          "destek"
+        ]
+      ],
+      "example": "We can solve disagreements by listening to each other.",
+      "translation": "Birbirimizi dinleyerek anlaşmazlıkları çözebiliriz.",
+      "prompt": "Suggest a family activity."
+    },
+    {
+      "book": "7c",
+      "grade": 7,
+      "unit": 5,
+      "title": "Life in the Neighbourhood & City and Social Life",
+      "emoji": "🚌",
+      "topic": "mahalle, kent ve toplumsal yaşam",
+      "words": [
+        [
+          "between",
+          "arasında"
+        ],
+        [
+          "bus stop",
+          "otobüs durağı"
+        ],
+        [
+          "charity",
+          "yardım kuruluşu"
+        ],
+        [
+          "citizen",
+          "vatandaş"
+        ],
+        [
+          "community",
+          "topluluk"
+        ],
+        [
+          "volunteer",
+          "gönüllü"
+        ]
+      ],
+      "example": "Volunteers help their local community.",
+      "translation": "Gönüllüler yerel topluluklarına yardımcı olur.",
+      "prompt": "Describe how to help your neighbourhood."
+    },
+    {
+      "book": "7c",
+      "grade": 7,
+      "unit": 6,
+      "title": "Life in the World & Culture",
+      "emoji": "🌍",
+      "topic": "ülkeler, kültür ve özel günler",
+      "words": [
+        [
+          "athlete",
+          "sporcu"
+        ],
+        [
+          "capital city",
+          "başkent"
+        ],
+        [
+          "ceremony",
+          "tören"
+        ],
+        [
+          "culture",
+          "kültür"
+        ],
+        [
+          "tradition",
+          "gelenek"
+        ],
+        [
+          "festival",
+          "festival"
+        ]
+      ],
+      "example": "People celebrate different traditions around the world.",
+      "translation": "İnsanlar dünyada farklı gelenekleri kutlar.",
+      "prompt": "Describe a local celebration."
+    },
+    {
+      "book": "7c",
+      "grade": 7,
+      "unit": 7,
+      "title": "Life in Nature",
+      "emoji": "🌳",
+      "topic": "doğayı koruma ve çevre sorunları",
+      "words": [
+        [
+          "carbon footprint",
+          "karbon ayak izi"
+        ],
+        [
+          "climate",
+          "iklim"
+        ],
+        [
+          "conservation",
+          "koruma"
+        ],
+        [
+          "deforestation",
+          "ormansızlaşma"
+        ],
+        [
+          "habitat",
+          "yaşam alanı"
+        ],
+        [
+          "recycle",
+          "geri dönüştürmek"
+        ]
+      ],
+      "example": "Protecting forests helps wildlife survive.",
+      "translation": "Ormanları korumak yaban hayatının hayatta kalmasına yardımcı olur.",
+      "prompt": "Suggest a way to protect forests."
+    },
+    {
+      "book": "7c",
+      "grade": 7,
+      "unit": 8,
+      "title": "Life in the Universe & Future",
+      "emoji": "🚀",
+      "topic": "uzay, gelecek ve keşifler",
+      "words": [
+        [
+          "artificial intelligence",
+          "yapay zekâ"
+        ],
+        [
+          "astronaut",
+          "astronot"
+        ],
+        [
+          "discover",
+          "keşfetmek"
+        ],
+        [
+          "exploration",
+          "keşif"
+        ],
+        [
+          "planet",
+          "gezegen"
+        ],
+        [
+          "robot",
+          "robot"
+        ]
+      ],
+      "example": "Astronauts explore space with advanced technology.",
+      "translation": "Astronotlar gelişmiş teknolojiyle uzayı keşfeder.",
+      "prompt": "Predict a future invention."
+    },
+    {
+      "book": "6c",
+      "grade": 6,
+      "unit": 1,
+      "title": "School Life & Education",
+      "emoji": "🏫",
+      "topic": "okul yaşamı, sorumluluk ve iletişim",
+      "words": [
+        [
+          "assembly",
+          "toplantı"
+        ],
+        [
+          "carefully",
+          "dikkatlice"
+        ],
+        [
+          "before",
+          "önce"
+        ],
+        [
+          "rule",
+          "kural"
+        ],
+        [
+          "club",
+          "kulüp"
+        ],
+        [
+          "school",
+          "okul"
+        ]
+      ],
+      "example": "We listen carefully during the assembly.",
+      "translation": "Toplantı sırasında dikkatle dinleriz.",
+      "prompt": "Suggest a rule for a better school."
+    },
+    {
+      "book": "6c",
+      "grade": 6,
+      "unit": 2,
+      "title": "Classroom Life & Learning",
+      "emoji": "📅",
+      "topic": "sınıf, ders programı ve sıra sayıları",
+      "words": [
+        [
+          "first",
+          "birinci"
+        ],
+        [
+          "tenth",
+          "onuncu"
+        ],
+        [
+          "eleventh",
+          "on birinci"
+        ],
+        [
+          "assignment",
+          "ödev"
+        ],
+        [
+          "subject",
+          "ders"
+        ],
+        [
+          "classroom",
+          "sınıf"
+        ]
+      ],
+      "example": "Our English lesson is the third lesson today.",
+      "translation": "İngilizce dersimiz bugün üçüncü ders.",
+      "prompt": "Tell us the order of your lessons."
+    },
+    {
+      "book": "6c",
+      "grade": 6,
+      "unit": 3,
+      "title": "Personal Life & Well-Being",
+      "emoji": "👟",
+      "topic": "kişilik, görünüş ve iyi davranış",
+      "words": [
+        [
+          "ankle",
+          "ayak bileği"
+        ],
+        [
+          "back",
+          "sırt"
+        ],
+        [
+          "attractive",
+          "çekici"
+        ],
+        [
+          "polite",
+          "kibar"
+        ],
+        [
+          "patient",
+          "sabırlı"
+        ],
+        [
+          "kind",
+          "nazik"
+        ]
+      ],
+      "example": "A polite friend listens to others.",
+      "translation": "Kibar bir arkadaş başkalarını dinler.",
+      "prompt": "Describe a positive personality trait."
+    },
+    {
+      "book": "6c",
+      "grade": 6,
+      "unit": 4,
+      "title": "Family Life & Home",
+      "emoji": "🏘️",
+      "topic": "aile üyeleri, meslek ve yaşam alanları",
+      "words": [
+        [
+          "address",
+          "adres"
+        ],
+        [
+          "ambitious",
+          "hırslı"
+        ],
+        [
+          "apartment",
+          "daire"
+        ],
+        [
+          "assistant",
+          "asistan"
+        ],
+        [
+          "family",
+          "aile"
+        ],
+        [
+          "neighbour",
+          "komşu"
+        ]
+      ],
+      "example": "My cousin lives in a small apartment.",
+      "translation": "Kuzenim küçük bir dairede yaşıyor.",
+      "prompt": "Describe a relative's home or job."
+    },
+    {
+      "book": "6c",
+      "grade": 6,
+      "unit": 5,
+      "title": "Life in the Neighbourhood, City & Social Life",
+      "emoji": "🚌",
+      "topic": "şehir, ulaşım ve etkinlikler",
+      "words": [
+        [
+          "along",
+          "boyunca"
+        ],
+        [
+          "audience",
+          "seyirci"
+        ],
+        [
+          "station",
+          "istasyon"
+        ],
+        [
+          "street",
+          "sokak"
+        ],
+        [
+          "bus",
+          "otobüs"
+        ],
+        [
+          "theatre",
+          "tiyatro"
+        ]
+      ],
+      "example": "Walk along this street to the station.",
+      "translation": "İstasyona ulaşmak için bu sokak boyunca yürü.",
+      "prompt": "Explain how to get to a public place."
+    },
+    {
+      "book": "6c",
+      "grade": 6,
+      "unit": 6,
+      "title": "Life in the World & Culture",
+      "emoji": "🌐",
+      "topic": "ülkeler, mutfak ve kültür",
+      "words": [
+        [
+          "appetiser",
+          "başlangıç yemeği"
+        ],
+        [
+          "Austria",
+          "Avusturya"
+        ],
+        [
+          "Austrian",
+          "Avusturyalı"
+        ],
+        [
+          "culture",
+          "kültür"
+        ],
+        [
+          "tradition",
+          "gelenek"
+        ],
+        [
+          "dish",
+          "yemek"
+        ]
+      ],
+      "example": "Different countries have different traditions.",
+      "translation": "Farklı ülkelerin farklı gelenekleri vardır.",
+      "prompt": "Describe a tradition you know."
+    },
+    {
+      "book": "6c",
+      "grade": 6,
+      "unit": 7,
+      "title": "Life in Nature & Global Problems",
+      "emoji": "🌳",
+      "topic": "doğada etkinlik ve çevreyi koruma",
+      "words": [
+        [
+          "adventure",
+          "macera"
+        ],
+        [
+          "camp",
+          "kamp yapmak"
+        ],
+        [
+          "climbing",
+          "tırmanma"
+        ],
+        [
+          "litter",
+          "çöp"
+        ],
+        [
+          "forest",
+          "orman"
+        ],
+        [
+          "recycle",
+          "geri dönüştürmek"
+        ]
+      ],
+      "example": "We should leave the forest clean.",
+      "translation": "Ormanı temiz bırakmalıyız.",
+      "prompt": "Suggest one way to protect nature."
+    },
+    {
+      "book": "6c",
+      "grade": 6,
+      "unit": 8,
+      "title": "Life in the Universe & Future",
+      "emoji": "🪐",
+      "topic": "atmosfer, uzay ve gelecek",
+      "words": [
+        [
+          "atmosphere",
+          "atmosfer"
+        ],
+        [
+          "alive",
+          "hayatta"
+        ],
+        [
+          "blizzard",
+          "kar fırtınası"
+        ],
+        [
+          "planet",
+          "gezegen"
+        ],
+        [
+          "orbit",
+          "yörünge"
+        ],
+        [
+          "future",
+          "gelecek"
+        ]
+      ],
+      "example": "Earth has an atmosphere that protects us.",
+      "translation": "Dünya'nın bizi koruyan bir atmosferi vardır.",
+      "prompt": "Describe a planet in one sentence."
+    }
+  ]
+}
