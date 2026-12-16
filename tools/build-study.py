@@ -88,7 +88,7 @@ nav='<nav class="study-menu">'+''.join(f'<a href="{levelurl(l)}">{l} · {v}</a>'
 for l in [None,*levels]:
     ds=[d for d in rows if not l or d['level']==l]
     title=(l or 'A1–B2')+' İngilizce Konu Anlatımları ve Testleri'
-    desc=f'{len(ds)} İngilizce dersini dil bilgisi, kelimeler, iletişim ve telaffuz başlıklarında keşfet. Türkçe açıklamalar, örnek cümleler ve cevaplı testlerle çalış.'
+    desc=f"{l or 'A1–B2'} düzeyinde {len(ds)} İngilizce dersini dil bilgisi, kelimeler, iletişim ve telaffuz başlıklarında keşfet. Türkçe açıklamalar, örnek cümleler ve cevaplı testlerle çalış."
     h=f'<div class="dm-section"><h1>{title}</h1><p>{desc}</p>{nav}<input data-query class="dm-search" type="search" aria-label="Konu ara" placeholder="İngilizce veya Türkçe konu ara"><p role="status" data-results></p></div>'
     for lvl in levels:
         for cat,label in cats.items():
