@@ -6,7 +6,7 @@ from pathlib import Path
 from html import escape
 import json, re, textwrap, unicodedata, hashlib
 from urllib.parse import urlencode
-from PIL import Image, ImageDraw, ImageFont
+from board_pdf import pdf
 import xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 ASSETS=ROOT/'assets'; BLOG=ROOT/'blog'; INDEX=BLOG/'akilli-tahta-sunumlari'
@@ -35,44 +35,44 @@ def shell(title,desc,url,content,kind='CollectionPage',image='/papi-head.png',cr
     schema={"@context":"https://schema.org","@type":kind,"name":title,"description":desc,"url":BASE+url,"inLanguage":"tr-TR","image":BASE+image}
     if schema_extra:schema.update(schema_extra)
     breadcrumbs={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":name,"item":BASE+(href or url)} for i,(name,href) in enumerate(crumbs)]}
-    return f'''<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | DijiMedu</title><meta name="description" content="{e(desc)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{BASE+url}"><link rel="icon" href="/papi-head.png"><meta property="og:type" content="{'article' if kind=='Article' else 'website'}"><meta property="og:site_name" content="DijiMedu"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{BASE+url}"><meta property="og:image" content="{BASE+image}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{BASE+image}"><link rel="stylesheet" href="/assets/public-board.css?v=1"><script defer src="/assets/public-board.js?v=1"></script><script type="application/ld+json">{jsontext(schema)}</script><script type="application/ld+json">{jsontext(breadcrumbs)}</script></head><body><header class="dm-top"><div class="dm-wrap dm-nav"><a class="dm-brand" href="/"><img src="/papi-head.png" alt="" width="36" height="36">DijiMedu</a><a href="/blog/">Blog</a><a href="/blog/akilli-tahta-sunumlari/">Akıllı Tahta Sunumları</a><a href="/etkinlikler/">PDF Etkinlikler</a><a href="/yillik-planlar/">Yıllık Planlar</a><a href="{APP}?ogretmenGiris=1">Öğretmen paneli</a></div></header><main class="dm-wrap dm-main">{bread(crumbs)}{content}</main><footer class="dm-wrap dm-foot"><a href="/hakkimizda/">Hakkımızda</a><a href="/yayin-ilkeleri/">Yayın ilkeleri</a><a href="/gizlilik/">Gizlilik</a><a href="/iletisim/">İletişim</a><p>© DijiMedu · Özgün İngilizce ders materyalleri</p></footer></body></html>'''
-def font(size,bold=False):
-    names=['/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf' if bold else '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf','/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf' if bold else '/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf']
-    return ImageFont.truetype(next(x for x in names if Path(x).exists()),size)
-def wrap(draw,s,f,width):
-    result=[];line=''
-    for word in s.split():
-        trial=(line+' '+word).strip()
-        if draw.textlength(trial,font=f)>width and line:result.append(line);line=word
-        else:line=trial
-    return result+[line]
-def makecover(d):
-    p=ROOT/coverpath(d).lstrip('/');p.parent.mkdir(parents=True,exist_ok=True)
-    # Deterministic custom editorial cover: title + relevant pictogram + original Papi head.
-    img=Image.new('RGB',(1200,630),'#fdf1ed'); a=ImageDraw.Draw(img)
-    shades=['#ecf2ff','#ffede9','#e9f9f4','#f3edff','#fff4da']; color=shades[(d['grade']+d['unit'])%len(shades)]
-    a.rectangle((0,0,1200,630),fill=color);a.ellipse((790,-135,1400,470),fill='#ffffff');a.rounded_rectangle((795,158,1150,534),radius=46,fill='#fff')
-    a.rounded_rectangle((48,40,1152,113),radius=27,fill='#fff');a.text((80,58),'DijiMedu  ·  AKILLI TAHTA',font=font(29,True),fill='#d44751')
-    a.text((79,155),f"{d['grade']}. SINIF  /  {d['unit']}. {unitkind(d).upper()}",font=font(31,True),fill='#6a3941')
-    f=font(58,True)
-    lines=wrap(a,d['title'],f,695)
-    while len(lines)>3:
-        f=font(f.size-4,True);lines=wrap(a,d['title'],f,695)
-    y=220
-    for line in lines:a.text((77,y),line,font=f,fill='#172337');y+=f.size+12
-    a.text((80,500),'İngilizce ders sunumu',font=font(31,True),fill='#34435d')
-    a.text((80,548),'Kelime • örnek cümle • etkinlik',font=font(26),fill='#415269')
-    try:
-        emoji_font=ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf',109)
-        symbol=Image.new('RGBA',(170,160),(0,0,0,0)); dr=ImageDraw.Draw(symbol);dr.text((10,5),d['emoji'],font=emoji_font,embedded_color=True)
-        box=symbol.getbbox()
-        if box:symbol=symbol.crop(box);symbol.thumbnail((230,230));symbol=symbol.resize((int(symbol.width*1.65),int(symbol.height*1.65)),Image.Resampling.LANCZOS);img.paste(symbol,(973-symbol.width//2,318-symbol.height//2),symbol)
-    except (OSError,ValueError):
-        a.text((846,276),f"{d['grade']}.{d['unit']}",font=font(70,True),fill='#e74750')
-    try:
-        papi=Image.open(ROOT/'papi-head.png').convert('RGBA');papi.thumbnail((115,115));img.paste(papi,(1025,425),papi)
-    except OSError:pass
-    img.save(p,'WEBP',quality=83,method=5)
+    return f'''<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | DijiMedu</title><meta name="description" content="{e(desc)}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{BASE+url}"><link rel="icon" href="/papi-head.png"><meta property="og:type" content="{'article' if kind=='Article' else 'website'}"><meta property="og:site_name" content="DijiMedu"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{BASE+url}"><meta property="og:image" content="{BASE+image}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{BASE+image}"><link rel="stylesheet" href="/assets/public-board.css?v=20261216b"><script defer src="/assets/public-board.js?v=20261216b"></script><script type="application/ld+json">{jsontext(schema)}</script><script type="application/ld+json">{jsontext(breadcrumbs)}</script></head><body><header class="dm-top"><div class="dm-wrap dm-nav"><a class="dm-brand" href="/"><img src="/papi-head.png" alt="" width="36" height="36">DijiMedu</a><a href="/blog/">Blog</a><a href="/blog/akilli-tahta-sunumlari/">Akıllı Tahta Sunumları</a><a href="/etkinlikler/">PDF Etkinlikler</a><a href="/yillik-planlar/">Yıllık Planlar</a><a href="{APP}?ogretmenGiris=1">Öğretmen paneli</a></div></header><main class="dm-wrap dm-main">{bread(crumbs)}{content}</main><footer class="dm-wrap dm-foot"><a href="/hakkimizda/">Hakkımızda</a><a href="/yayin-ilkeleri/">Yayın ilkeleri</a><a href="/gizlilik/">Gizlilik</a><a href="/iletisim/">İletişim</a><p>© DijiMedu · Özgün İngilizce ders materyalleri</p></footer></body></html>'''
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 # Same content with a closely related alternative edition is not a separate indexable URL.
 aliases={}
@@ -87,11 +87,14 @@ entries=[];urls={}
 def card(d):
     return f'<a class="dm-card" data-board-card href="{path(d)}"><img src="{coverpath(d)}" width="1200" height="630" loading="lazy" alt="{e(full(d))} sunum kapağı"><small>{d["grade"]}. sınıf · {d["unit"]}. {unitkind(d)}{" · ÇYD" if d["book"]=="7c" else ""}</small><strong>{e(d["title"])}</strong><span>{e(d["topic"])}</span></a>'
 def teacherlink(book,unit):return APP+'?'+urlencode({'ogretmenGiris':1,'board':book,'boardUnit':unit})
+bank=json.loads((ASSETS/'board-words.json').read_text())
 for d in active:
     grade,unit,title=d['grade'],d['unit'],d['title'];label=unitkind(d);heading=full(d)+' Akıllı Tahta Sunumu';url=path(d);img=coverpath(d)
-    makecover(d);urls[url]=date
-    desc=f"{full(d)}: {d['topic']}. Ücretsiz etkileşimli ders sunusu, sesli kelime kartları, örnek cümle ve cevaplı mini test."
-    pairs=''.join(f'<tr><td lang="en">{e(en)}</td><td>{e(tr)}</td></tr>' for en,tr in d['words'])
+    urls[url]=date
+    words=bank[key(d)]+(d['words'] if grade>=11 else [])
+    source='DijiMedu İngilizce kelime havuzu' if grade<11 else 'DijiMedu ek çalışma listesi'
+    pdfurl='/assets/board-pdf/'+key(d)+'.pdf'
+    pdf(ROOT/pdfurl[1:],full(d),words,source,BASE+url)
     links=[(d['book'],'Öğretmen panelinde ders kitabı sunumu')]
     if d['book']=='4':links=[('4m','MEB kitabı'),('4','Pasifik Yayınları')]
     if d['book']=='7':links=[('7','Bilim ve Kültür Yayınları'),('7m','MEB kitabı')]
@@ -102,14 +105,26 @@ for d in active:
     protected=''.join(f'<a class="dm-btn secondary" href="{e(teacherlink(b,unit))}">{e(name)} →</a>' for b,name in links)
     related=[x for x in active if x['grade']==grade and x['book']==d['book'] and x['unit']!=unit]
     related=sorted(related,key=lambda x:abs(x['unit']-unit))[:3]
-    intro=f"{full(d)} için hazırlanan bu ücretsiz akıllı tahta sunusu; {d['topic']} konusunu sınıfta uygulamak isteyen öğretmenlere özgün kelime, örnek cümle ve anlam seçme etkinlikleri sunar."
-    deck={'title':title,'words':d['words'],'example':d['example'],'translation':d['translation'],'prompt':d['prompt']}
-    h=f'''<article><div class="dm-hero"><div><div class="dm-eyebrow">{grade}. Sınıf · {unit}. {label}{" · ÇYD" if d["book"]=="7c" else ""} · Ücretsiz</div><h1>{e(heading)}</h1><p>{e(intro)}</p><a class="dm-btn" data-start href="#sunum">Akıllı tahta sunumunu aç ↓</a><p style="margin-top:10px;font-size:14px">Üyelik gerektirmez · Tarayıcıda çalışır</p></div><figure><img class="cover" src="{img}" width="1200" height="630" alt="{e(full(d))} için {e(d['topic'])} konulu DijiMedu kapak görseli" fetchpriority="high"></figure></div>
-<section id="sunum" class="dm-section"><h2>{e(title)} İngilizce etkileşimli ders sunusu</h2><p>Öğrenciler önce İngilizce ifadeyi görsün veya dinlesin, sonra anlamı tahmin etsin. Cevabı göster düğmesiyle anlamı sırayla açın. Sağ ve sol oklarla sayfaları değiştirin.</p>
-<div class="dm-player" data-board-player tabindex="0" aria-label="{e(title)} sunum oynatıcısı"><div class="dm-toolbar"><span class="dm-progress" data-counter aria-live="polite">1</span><span>{e(str(grade)+'. Sınıf · '+title)}</span><button type="button" data-full>Tam ekran ⛶</button></div><div class="dm-stage"><span class="dm-slide-kicker" data-kicker>Hazırlık</span><h3 class="dm-slide-title" data-slide-title lang="en">{e(title)}</h3><p class="dm-slide-body" data-slide-body lang="en">Let’s learn together!</p><div data-options class="dm-options"></div><p class="dm-answer" data-answer hidden></p><p class="dm-status" data-status aria-live="polite"></p></div><div class="dm-controls"><button class="dm-control secondary" data-prev type="button">← Önceki</button><button class="dm-control secondary" data-listen type="button">🔊 Dinle</button><button class="dm-control secondary" data-reveal type="button" hidden>Cevabı göster</button><button class="dm-control" data-next type="button">Sonraki →</button></div></div><script type="application/json" id="dm-deck-data">{jsontext(deck)}</script><noscript><p>Sunum kontrolleri için JavaScript'i etkinleştirin. Aşağıdaki kelime tablosu ve örnek cümle çevrim içi oynatıcı olmadan da okunabilir.</p></noscript></section>
-<section class="dm-section"><h2>{e(full(d))} kelimeleri</h2><p>Bu çalışmada odaklanılan konu: {e(d["topic"])}. Kelimeleri önce resim veya bağlam üzerinden düşündürüp anlamlarını aşağıdaki tabloyla kontrol edebilirsiniz.</p><table class="dm-word-table"><thead><tr><th scope="col">English</th><th scope="col">Türkçe</th></tr></thead><tbody>{pairs}</tbody></table><h3>{e(title)} örnek cümle</h3><p lang="en"><strong>{e(d["example"])}</strong></p><p>{e(d["translation"])}</p><h3>Konuşma etkinliği</h3><p lang="en"><strong>{e(d["prompt"])}</strong></p><p>Öğrenciler örnek cümleyi model alıp kendi cevaplarını oluşturabilir. Bir doğru cevapla sınırlı olmayan bu görev için farklı uygun cevapları kabul edin.</p></section>
-<section class="dm-section"><h2>{e(title)} için sınıfta kısa ders akışı</h2><ol class="dm-lesson-list"><li>Giriş (3 dk): Kapak görselinden ve başlıktan hareketle öğrencilerin konuyu tahmin etmesini isteyin.</li><li>Kelime çalışması (6 dk): İngilizce kelimeyi sesli okuyun, anlamını öğrencilerden alın ve sonra cevabı açın.</li><li>Örnek cümle (4 dk): “{e(d["example"])}” ifadesini birlikte okuyun ve uygun bir kelimeyi değiştirerek yeni cümle kurun.</li><li>Konuşma (5 dk): “{e(d["prompt"])}” sorusu veya yönergesiyle eşli çalışma yaptırın.</li><li>Değerlendirme (5 dk): Sunudaki çoktan seçmeli anlam sorularını çözün. Ders sonunda her öğrenci yeni bir ifade kullansın.</li></ol><p>Özgün bu ders akışı bir ders kitabının cevap anahtarı veya birebir sayfa kopyası değildir. Cihazın yerleşik seslendirmesini kullanır; ses desteği tarayıcıya göre değişebilir.</p><div class="dm-actions"><button class="dm-btn secondary" type="button" onclick="window.print()">Kelime tablosunu yazdır</button><a class="dm-btn secondary" href="/etkinlikler/">Diğer PDF etkinlikleri →</a></div></section>
-<section class="dm-section"><h2>{e(full(d))} ders kitabı sunumları</h2><p>Kitap sayfaları, uygun dinleme kayıtları ve kitap etkinliği cevapları öğretmen panelinin mevcut erişim kurallarına tabidir. Yukarıdaki özgün sunu ise ücretsizdir.</p><div class="dm-actions">{protected}</div>{'<p class="dm-muted">ÇYD kitabının teması farklı bir ad taşıyabilir; kitap seçimini panelde kontrol edin.</p>' if d['book']=='6' else ''}</section>
+    intro=f"{full(d)} akıllı tahta sunumu ile {d['topic']} üzerine çalışabilirsiniz. Bu sayfada ders öncesi hazırlık için {len(words)} İngilizce kelime ve ifade, Türkçe karşılıkları ve sınıfta uygulayabileceğiniz bir konuşma görevi bulacaksınız."
+    desc=f"{full(d)} akıllı tahta sunumuna ücretsiz öğretmen hesabınızla ulaşın. {len(words)} kelime ve ifade, yazdırılabilir PDF ve örnek ders etkinliği."
+    focus=[w for w in words if w[0].casefold() in {v[0].casefold() for v in d['words']}]
+    short=[w for w in words if len(w[0])>3 and len(w[0])<24 and not w[0].endswith(('.','?','!'))]
+    chosen=list(dict.fromkeys(x[0] for x in focus+short+words))[:4]
+    a,b,c,f=map(e,chosen)
+    task=('Bir öğrenci kelimeyi söylesin, diğeri onu bir çizim ya da hareketle anlatsın. Sınıf doğru tahmini yaptıktan sonra roller değişsin.' if grade<=4 else 'İkili gruplarda bir öğrenci seçtiği ifadeyi adını söylemeden anlatsın. Arkadaşı doğru ifadeyi bulup yeni bir cümlede kullansın.' if grade<=8 else 'Öğrencilerden önce bireysel cevap yazmalarını, sonra bir arkadaşlarının cevabıyla karşılaştırmalarını isteyin. Ortak bir fikir ve bir görüş ayrılığı bulup İngilizce açıklasınlar.')
+    chunks=''.join('<div class="pair"><b lang="en">'+e(x)+'</b><span>'+e(y)+'</span></div>' for x,y in words)
+    sample=next(((x,y) for x,y in words if x.endswith(('.','?','!')) and len(x)>14 and x!=d['example']),None)
+    more=f'<blockquote lang="en">{e(sample[0])}<small lang="tr">{e(sample[1])}</small></blockquote>' if sample else ''
+    register=APP+'?rol=ogretmen'
+    h=f'''<article><div class="dm-hero"><div><div class="dm-eyebrow">{grade}. Sınıf · {unit}. {label}{" · ÇYD" if d['book']=="7c" else ""}</div><h1>{e(heading)}</h1><p>{e(intro)}</p><a href="#kelimeler">Kelime listesi ve PDF ↓</a></div>
+    <div class="board" id="sunum"><div class="bar">DijiMedu <span>Akıllı Tahta</span><span>⛶</span></div><div class="screen"><img class="cover" width="1200" height="630" src="{img}" alt="{e(full(d))} akıllı tahta sunumu kapağı"><button class="dm-btn start" data-join>▶ &nbsp; Başla</button></div><div class="tools">✎ Kalem　 ▰ Vurgu　 ◇ Silgi　 ↶ Geri al</div></div></div>
+    <dialog aria-labelledby="join-title"><button aria-label="Kapat" class="close">×</button><img src="/papi-head.png" width="92" height="92" alt="Papi"><h2 id="join-title">Derse hazır mısın öğretmenim?</h2><p>Hemen ücretsiz üye ol, tüm akıllı tahta sunumlarını yıl boyunca ücretsiz kullan!</p><strong>{grade}. sınıf · {e(title)}</strong><a class="dm-btn" href="{register}">Ücretsiz öğretmen hesabı aç →</a><small>E-postanı doğrulayıp öğretmen erişimin onaylandığında sunumları açabilirsin.</small><hr><b>Hesabın var mı? Kodunla giriş yap</b><div class="choices">{protected}</div></dialog>
+    <noscript><a href="{register}">Ücretsiz öğretmen kaydı</a> {protected}</noscript>
+    <section class="dm-section"><h2>{e(title)} konusuna nasıl giriş yapılır?</h2><p>Tahtaya <b>{a}</b> ve <b>{b}</b> yazın. Öğrencilerden bu iki ifadenin “{e(title)}” başlığıyla ilişkisini tahmin etmelerini isteyin. Ardından şu örneği okuyun ve öğrencilerin tanıdığı ifadeleri işaretleyin.</p><div class="quotes"><blockquote lang="en">{e(d['example'])}<small lang="tr">{e(d['translation'])}</small></blockquote>{more}</div>
+    <h3>{e(title)} konuşma etkinliği</h3><p class="prompt" lang="en">{e(d['prompt'])}</p><p>{task}</p><p><b>Çıkış sorusu</b> · “{c}” ve “{f}” ifadelerinden birini seç. Türkçe anlamını yaz ve {e(d['topic'])} konusuyla ilgili bir İngilizce cümlede kullan.</p></section>
+    <section class="dm-section" id="kelimeler"><div class="dm-eyebrow">{e(source)} · {len(words)} kelime ve ifade</div><h2>{e(full(d))} kelimeleri ve Türkçe anlamları</h2><div class="dm-actions"><a class="dm-btn" href="{pdfurl}" target="_blank" rel="noopener">PDF aç ve yazdır ↗</a><a class="dm-btn secondary" href="{pdfurl}" download="DijiMedu-{slug(full(d))}.pdf">PDF indir ↓</a><button class="toggle dm-btn secondary" aria-pressed="false">Türkçeleri gizle</button></div>
+    <p>İlk turda Türkçe karşılıkları gizleyin. Öğrenciler anlamını hatırlayamadıkları kelimeleri PDF üzerinde işaretlesin. İkinci turda sadece işaretli kelimeleri tekrar edin.</p><div class="pairs">{chunks}</div></section>
+    <section class="dm-section"><h2>{e(full(d))} ders kitabı sunumuna nasıl ulaşırım?</h2><p>Başla düğmesiyle ücretsiz öğretmen kaydını açın. Hesabınız varsa öğretmen kodunuzla giriş yapın. Öğretmen panelinde <b>Akıllı Tahta Sunumları</b> bölümünden {grade}. sınıf kitabınızı ve {unit}. {label.lower()} olan <b>{e(title)}</b> bölümünü seçin.</p><p>Kitap sayfası üzerinde kalemle not alın, önemli ifadeleri vurgulayın. Dinleme kaydı veya cevap desteği olan etkinliklerde ilgili aracı açın. PDF kelime listesini üyelik gerekmeden indirebilirsiniz.</p><button class="dm-btn" data-join>Sunuma başla →</button></section>
 <section class="dm-section"><h2>Diğer {grade}. sınıf İngilizce akıllı tahta sunumları</h2><div class="dm-grid">{''.join(card(x) for x in related)}</div><p><a href="{gradeurl(grade)}">{grade}. sınıf tüm İngilizce tema ve ünite sunuları →</a></p></section></article>'''
     save(url,shell(heading,desc,url,h,'Article',img,basecrumb+[(f'{grade}. Sınıf',gradeurl(grade)),(title,None)],{'headline':heading,'datePublished':date,'dateModified':date,'author':{'@type':'Organization','name':'DijiMedu'},'publisher':{'@type':'Organization','name':'DijiMedu'},'mainEntityOfPage':BASE+url}))
     entries.append({'u':url,'t':heading,'d':desc,'c':'akilli-tahta','g':grade,'n':unit})
@@ -122,17 +137,17 @@ for grade in grades:
     groups={}
     for d in data:groups.setdefault('ÇYD / farklı program' if d['book']=='7c' else 'Tema ve üniteler',[]).append(d)
     sections=''.join(f'<section class="dm-section"><h2>{e(group)}</h2><div class="dm-grid">{"".join(card(d) for d in ds)}</div></section>' for group,ds in groups.items())
-    html=f'<div class="dm-hero"><div><span class="dm-eyebrow">İngilizce öğretmen materyalleri</span><h1>{title}</h1><p>{e(desc)} Sınıfa göre hazırlanmış gerçek etkileşimli sunuları açın.</p><a href="/blog/akilli-tahta-sunumlari/" class="dm-btn secondary">Tüm sınıflar</a></div><figure><img class="cover" src="{coverpath(data[0])}" width="1200" height="630" alt="{title}"></figure></div><label for="grade-search" class="dm-heading" style="display:block;margin-top:24px">Ünite veya tema ara</label><input class="dm-search" id="grade-search" data-board-search placeholder="Örnek: {e(data[0]["title"])}"><p data-search-status role="status"></p>{sections}'
-    if grade==5:html+='<section class="dm-section"><h2>5. Sınıf ÇYD kitapları</h2><p>ÇYD kitaplarının tam tema listesi öğretmen panelinde bulunur. Özgün web sunuları yukarıdaki tema serisine göre hazırlanmıştır.</p><a class="dm-btn secondary" href="'+e(APP+'?ogretmenGiris=1')+'">Öğretmen panelinde ÇYD kitaplarını aç →</a></section>'
+    html=f'<div class="dm-hero"><div><span class="dm-eyebrow">İngilizce öğretmen materyalleri</span><h1>{title}</h1><p>{e(desc)} Kelime PDF’lerini indirin veya ücretsiz öğretmen hesabınızla sunumlara erişin.</p><a href="/blog/akilli-tahta-sunumlari/" class="dm-btn secondary">Tüm sınıflar</a></div><figure><img class="cover" src="{coverpath(data[0])}" width="1200" height="630" alt="{title}"></figure></div><label for="grade-search" class="dm-heading" style="display:block;margin-top:24px">Ünite veya tema ara</label><input class="dm-search" id="grade-search" data-board-search placeholder="Örnek: {e(data[0]["title"])}"><p data-search-status role="status"></p>{sections}'
+    if grade==5:html+='<section class="dm-section"><h2>5. Sınıf ÇYD kitapları</h2><p>ÇYD kitaplarının tam tema listesi öğretmen panelinde bulunur. </p><a class="dm-btn secondary" href="'+e(APP+'?ogretmenGiris=1')+'">Öğretmen panelinde ÇYD kitaplarını aç →</a></section>'
     save(url,shell(title,desc,url,html,image=coverpath(data[0]),crumbs=basecrumb+[(f'{grade}. Sınıf',None)]))
     entries.append({'u':url,'t':title,'d':desc,'c':'akilli-tahta','g':grade})
 hub='/blog/akilli-tahta-sunumlari/';urls[hub]=date
 title='İngilizce Akıllı Tahta Sunumları – 2–12. Sınıf İngilizce Sunuları'
 desc='2–12. sınıf İngilizce dersleri için ücretsiz interaktif akıllı tahta sunumları. Sınıf, tema, ünite ve uygun ders kitabı seçenekleri; kelimeler, örnek cümleler ve cevaplı etkinlikler.'
-gradecards=''.join(f'<a class="dm-card" href="{gradeurl(g)}"><span class="n">{g}. sınıf</span><strong>İngilizce sunumları</strong><small>{sum(x["grade"]==g for x in active)} özgün tema / ünite sunusu</small></a>' for g in grades)
+gradecards=''.join(f'<a class="dm-card" href="{gradeurl(g)}"><span class="n">{g}. sınıf</span><strong>İngilizce sunumları</strong><small>{sum(x["grade"]==g for x in active)} tema / ünite rehberi</small></a>' for g in grades)
 allcards=''.join(card(d) for d in active)
 hero=f'<div class="dm-hero"><div><span class="dm-eyebrow">İngilizce öğretmenleri için</span><h1>{title}</h1><p>{desc}</p><a class="dm-btn" href="#siniflar">Sınıfını seç ↓</a></div><figure><img class="cover" src="{coverpath(active[0])}" width="1200" height="630" alt="DijiMedu İngilizce akıllı tahta ders sunumu kapağı"></figure></div>'
-save(hub,shell(title,desc,hub,hero+f'<section class="dm-section" id="siniflar"><h2>Sınıfına göre İngilizce ders sunuları</h2><div class="dm-grid dm-grades">{gradecards}</div></section><section class="dm-section"><h2>Tüm İngilizce tema ve ünite akıllı tahta sunumları</h2><label for="board-search">Sınıf, ünite, tema veya konu ara</label><input id="board-search" class="dm-search" data-board-search placeholder="Örnek: 8. sınıf Friendship"><p role="status" data-search-status></p><div class="dm-grid">{allcards}</div></section><section class="dm-section"><h2>Akıllı tahta sunusunu nasıl kullanırım?</h2><p>Sınıf ve üniteyi seçin, açılan sayfada sunumu başlatın. Tam ekran, kelime seslendirme ve aşamalı cevap gösterme araçlarını kullanın. Kitap temelli öğretmen sunumları için ilgili sayfanın öğretmen paneli bağlantısını izleyin.</p></section>',image=coverpath(active[0]),crumbs=basecrumb))
+save(hub,shell(title,desc,hub,hero+f'<section class="dm-section" id="siniflar"><h2>Sınıfına göre İngilizce ders sunuları</h2><div class="dm-grid dm-grades">{gradecards}</div></section><section class="dm-section"><h2>Tüm İngilizce tema ve ünite akıllı tahta sunumları</h2><label for="board-search">Sınıf, ünite, tema veya konu ara</label><input id="board-search" class="dm-search" data-board-search placeholder="Örnek: 8. sınıf Friendship"><p role="status" data-search-status></p><div class="dm-grid">{allcards}</div></section><section class="dm-section"><h2>Akıllı tahta sunusunu nasıl kullanırım?</h2><p>Sınıf ve üniteyi seçin. Başla düğmesiyle ücretsiz öğretmen kaydına veya kodla girişe geçin. Kitap sunumları DijiMedu öğretmen panelinde açılır. Kelime PDF’lerini doğrudan indirebilirsiniz.</p></section>',image=coverpath(active[0]),crumbs=basecrumb))
 entries.append({'u':hub,'t':title,'d':desc,'c':'akilli-tahta'})
 # Preserve existing articles and sitemap entries; remove only paths previously managed by this generator.
 managed=ASSETS/'public-board-generated.json'
@@ -158,4 +173,4 @@ for prefix,base in [('4m','4'),('6c','6'),('7m','7'),('8m','8'),('11y','11')]:
 managed.write_text(json.dumps({'urls':sorted(urls),'decks':len(active),'grades':grades,'paths':public_paths},ensure_ascii=False,indent=2),encoding='utf-8')
 print(f'{len(active)} unit pages, {len(grades)} grade pages, {len(urls)} total SEO URLs.')
 
-save('/blog/akilli-tahta-sunumlari/ac/', '''<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>DijiMedu özgün akıllı tahta sunusu</title><link rel="stylesheet" href="/assets/public-board.css"><script defer src="/assets/public-board-open.js"></script></head><body><main class="dm-wrap"><section class="dm-section"><h1>Özgün akıllı tahta sunusu</h1><p id="dm-open-status" role="status">Sunum aranıyor…</p><a class="dm-btn" href="/blog/akilli-tahta-sunumlari/">Tüm sunumları aç</a></section></main></body></html>''')
+save('/blog/akilli-tahta-sunumlari/ac/', '''<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>DijiMedu akıllı tahta rehberi</title><link rel="stylesheet" href="/assets/public-board.css"><script defer src="/assets/public-board-open.js"></script></head><body><main class="dm-wrap"><section class="dm-section"><h1>Akıllı tahta rehberi</h1><p id="dm-open-status" role="status">Sunum aranıyor…</p><a class="dm-btn" href="/blog/akilli-tahta-sunumlari/">Tüm sunumları aç</a></section></main></body></html>''')
