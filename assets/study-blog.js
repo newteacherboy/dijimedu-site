@@ -7,7 +7,7 @@ if(input){
  input.oninput=()=>{
  const keys=norm(input.value).trim().split(/\s+/);let n=0;
  for(const item of document.querySelectorAll('[data-topic]')){
- item.hidden=!keys.every(k=>norm(item.innerText+' '+item.textContent+' '+item.dataset.topic).includes(k));if(!item.hidden)n++;
+ item.hidden=!keys.every(k=>norm(Array.from(item.children,x=>x.textContent).join(' ')+' '+item.dataset.topic).includes(k));if(!item.hidden)n++;
  }
  for(const group of document.querySelectorAll('[data-group]'))group.hidden=!group.querySelector('[data-topic]:not([hidden])');
  $('[data-results]').textContent=n+' konu bulundu';
