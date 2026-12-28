@@ -106,7 +106,7 @@ async function main(){
  const {book,units,type}=$('sheet').dataset;
  const res=await fetch('/assets/sheets-'+book+'.json');if(!res.ok)throw Error();
  const ds=await res.json(),check=(n,v,t,on)=>'<label><input type="checkbox" name="'+n+'" value="'+v+'" '+(on?'checked':'')+'>'+esc(t)+'</label>';
- $('options').innerHTML='<h3>Konular</h3>'+ds.map(d=>check('unit',d.unit,d.unit+'. '+d.title,units.split(',').includes(String(d.unit)))).join('')+'<h3>Soru türleri</h3>'+Object.entries(kinds).map(([id,[t]])=>check('kind',id,t,type===id)).join('')+'<p><label>Soru sayısı <input type="number" id="count" min="1" max="60" value="'+(type==='mixed'?50:10)+'"></label><button id="make">Ön izlemeyi yenile</button></p>';
+ $('options').innerHTML='<h3>Konular</h3>'+ds.map(d=>check('unit',d.unit,d.unit+'. '+d.title,units.split(',').includes(String(d.unit)))).join('')+'<h3>Soru türleri</h3>'+Object.entries(kinds).map(([id,[t]])=>check('kind',id,t,id==='mixed')).join('')+'<p><label>Soru sayısı <input type="number" id="count" min="1" max="60" value="50"></label><button id="make">Ön izlemeyi yenile</button></p>';
  const values=n=>Array.from(document.querySelectorAll('input[name='+n+']:checked'),i=>i.value);
  let run=0,resources;
  async function loadMixed(){

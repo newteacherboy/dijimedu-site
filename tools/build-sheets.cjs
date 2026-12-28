@@ -1,3 +1,4 @@
+const lessons=require('./sheet-lessons.cjs');
 const fs=require('node:fs'),{kinds,pool,choose,esc:e,card}=require('../assets/sheets.js');
 const read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p)),save=(p,v)=>fs.writeFileSync(p,v);
 const base='/blog/ingilizce-calisma-kagitlari/',host='https://dijimedu.com',cat='calisma-kagitlari';
@@ -13,7 +14,7 @@ function publish(u,t,d,img,body,article=false){
  if(urls.has(u))throw Error(u);urls.add(u);
  const meta={'@context':'https://schema.org','@type':article?'LearningResource':'CollectionPage',name:t,description:d,inLanguage:'tr-TR',url:host+u,image:host+img,isAccessibleForFree:true};
  fs.mkdirSync('.'+u,{recursive:true});
- save('.'+u+'index.html',`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(t)} | PDF ve Word</title><link rel="canonical" href="${host+u}"><meta name="description" content="${e(d)}"><meta property="og:image" content="${host+img}"><meta property="og:title" content="${e(t)}"><meta property="og:url" content="${host+u}"><script type="application/ld+json">${JSON.stringify(meta).replaceAll('<','\\u003c')}</script><link rel="stylesheet" href="/assets/sheets.css"></head><body><nav><a href="/"><img src="/papi-head.png" alt="">DijiMedu</a><a href="/blog/">Blog</a>${link(base,'Çalışma kâğıtları')}</nav><main><header><div><small>İNGİLİZCE · ÜCRETSİZ MATERYAL</small><h1>${e(t)}</h1><p>${e(d)}</p></div><img src="${img}" alt="${e(t)} kapak görseli"></header>${body}</main></body></html>`);
+ save('.'+u+'index.html',`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(t)} | PDF ve Word</title><link rel="canonical" href="${host+u}"><meta name="description" content="${e(d)}"><meta property="og:image" content="${host+img}"><meta property="og:title" content="${e(t)}"><meta property="og:url" content="${host+u}"><script type="application/ld+json">${JSON.stringify(meta).replaceAll('<','\\u003c')}</script><link rel="stylesheet" href="/assets/sheets.css?v=50-article-2"></head><body><nav><a href="/"><img src="/papi-head.png" alt="">DijiMedu</a><a href="/blog/">Blog</a>${link(base,'Çalışma kâğıtları')}</nav><main><header><div><small>İNGİLİZCE · ÜCRETSİZ MATERYAL</small><h1>${e(t)}</h1><p>${e(d)}</p></div><img src="${img}" alt="${e(t)} kapak görseli"></header>${body}</main></body></html>`);
  index.posts.push({u,t,c:cat,d});
 }
 let home='';
@@ -44,7 +45,7 @@ for(const book of new Set(decks.map(d=>d.book))){
   grid+=tile(entries[0].u,label,cover(a));
   for(const {id,t,u,name,tip,qs} of entries){
    const words=group.flatMap(d=>d.words.filter(w=>w[2]&&!/[.!?]$/.test(w[0])).slice(0,single?5:2)).slice(0,6);
-   const desc=t+' için '+(id==='mixed'?'50':qs.length)+' soruluk cevap anahtarlı örneği inceleyin. '+(single?'Odak noktası: '+a.topic+'.':group.map(d=>d.title).join(' • ')+'.')+' PDF veya düzenlenebilir Word dosyasını ücretsiz indirin.';
+   const desc=t+' için '+'50'+' soruluk cevap anahtarlı örneği inceleyin. '+(single?'Odak noktası: '+a.topic+'.':group.map(d=>d.title).join(' • ')+'.')+' PDF veya düzenlenebilir Word dosyasını ücretsiz indirin.';
    const q=qs[0],wrong=q.choices.find(x=>x!==q.answer);
    const lesson={
     enTr:'“'+q.en+'” sözcüğünü bir kartın önüne yaz. Arkasına “'+q.tr+'” yazıp kartı ters çevir. Bir dakika sonra İngilizcesini hatırlıyor musun?',
@@ -65,9 +66,10 @@ for(const book of new Set(decks.map(d=>d.book))){
    <h2>Kelime kartları</h2><div class="grid">${(words.length?words:a.words.slice(0,4)).map(([en,tr,src])=>`<figure>${src?'<img loading="lazy" src="'+src+'" alt="'+e(en+' – '+tr)+'">':''}<b>${e(en)}</b><span>${e(tr)}</span></figure>`).join('')}</div>
    <h2>${e(name)} nasıl çözülür?</h2><p>${id==="mixed"?"12 bölümde görsel eşleştirme, kelime, yazım, boşluk doldurma, test, çeviri, diyalog, okuma, doğru-yanlış, tablo ve yazma etkinlikleri. Aşağıdaki üç alıştırma ısınma içindir.":tip}</p><div class="grid">${qs.slice(0,3).map(card).join('')}</div>
    <details class="example"><summary>İlk sorunun çözümü ve kısa sınıf etkinliği</summary><p>${e(lesson)}</p></details>
-   <section id="sheet" data-book="${book}" data-units="${nums}" data-type="${id}"><h2>Çalışma kâğıdını incele ve indir</h2><details><summary>Konuları ve soru türlerini değiştir</summary><div id="options"></div></details><p id="state" role="status">Ön izleme hazırlanıyor…</p><div id="proof"></div><div class="actions"><button id="pdf" disabled>PDF indir</button><button id="doc" disabled>Word indir</button></div></section>
+   ${lessons.lessonText(group,id,qs,e)}
+   <section id="sheet" data-book="${book}" data-units="${nums}" data-type="${id}"><h2>50 soruluk karma çalışma kâğıdı</h2><details><summary>Konuları ve soru türlerini değiştir</summary><div id="options"></div></details><p id="state" role="status">Ön izleme hazırlanıyor…</p><div id="proof"></div><div class="actions"><button id="pdf" disabled>PDF indir</button><button id="doc" disabled>Word indir</button></div></section>
    <aside><img src="/papi-head.png" alt="Papi"><h2>Kendi çalışma kâğıdını hazırla</h2><p>DijiMedu öğretmen panelinde İçerik Oluştur bölümünden temaları birleştir, soru türlerini seç ve yeni bir ödev hazırla.</p><a id="app" href="https://app.dijimedu.com/ingilizce/">Öğretmen panelini aç →</a></aside>
-   <script defer src="/assets/sheet-engine.js"></script><script defer src="/assets/sheets.js"></script><script defer src="/assets/sheet-export.js"></script>`;
+   <script defer src="/assets/sheet-engine.js"></script><script defer src="/assets/sheets.js"></script><script defer src="/assets/sheet-export.js?v=50-article-2"></script>`;
    publish(u,t,desc,cover(a),body,true);
   }
  }
@@ -89,4 +91,4 @@ const sm=read('sitemap.xml').replace(/<url>\s*<loc>https:\/\/dijimedu\.com\/blog
 save('sitemap.xml',sm.replace('</urlset>',[...urls].map(u=>'<url><loc>'+host+u+'</loc></url>').join('')+'</urlset>'));
 const blog=read('blog/index.html');
 if(!blog.includes(base))save('blog/index.html',blog.replace('</h1>','</h1><a class="start" style="display:inline-block" href="'+base+'">Görselli çalışma kâğıtları · PDF ve Word →</a>'));
-console.log(urls.size,stats);
+console.log(urls.size,stats,lessons.minimum());
