@@ -47,9 +47,6 @@ aside>a:nth-child(1) i{--y:11.3%}aside>a:nth-child(2) i{--y:20.8%}#exams summary
 .folder b{position:absolute;left:3%;right:2%;bottom:0;height:28%;display:flex;justify-content:center;align-items:center;padding:0 14% 2% 3%;font-size:9cqw;line-height:1.03;letter-spacing:-.05em;text-align:center;background:linear-gradient(transparent,var(--color) 12%,var(--color) 85%,#0001),linear-gradient(var(--color),var(--color));border-radius:0 0 7cqw 7cqw;box-shadow:inset 0 -1.2cqw 1.4cqw #0002}
 .folder b:after{content:'➜';position:absolute;right:3%;border-radius:50%;background:white;color:#5314ae;width:12cqw;line-height:12cqw;font-size:8cqw;box-shadow:0 2px 5px #31135055}
 .folder b.long{font-size:6cqw}.folder b.xl{font-size:4.7cqw}
-.symbol{background:linear-gradient(155deg,#fff,var(--color));border:1.7cqw solid var(--color);border-radius:6cqw;clip-path:none;text-align:center;font-size:32cqw;line-height:52cqw;top:10%}
-.symbol:before{content:'';position:absolute;top:-10%;left:-1.6%;width:35%;height:11%;background:var(--color);border-radius:4cqw 4cqw 0 0}
-.symbol+b{left:0;right:0;border-radius:2cqw 2cqw 6cqw 6cqw}
 .links a,#explore summary,.back{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px;background:white;border-radius:16px;box-shadow:0 4px 9px #37237215;font-weight:750}
 .links a:after{content:'➜';color:#7120da}.back{width:fit-content;margin:12px 0;padding:10px 16px}#explore summary{cursor:pointer;margin:10px 0}#explore summary:after{content:'＋'}#explore details[open] summary:after{content:'−'}
 [hidden]{display:none!important}
@@ -57,7 +54,17 @@ aside>a:nth-child(1) i{--y:11.3%}aside>a:nth-child(2) i{--y:20.8%}#exams summary
 @media(max-width:620px){.folders{grid-template-columns:1fr 1fr}.links{grid-template-columns:1fr}.open{font-size:12px}.folder b.long{font-size:6.6cqw}.folder b.xl{font-size:5.2cqw}.bar>*:not(strong){min-height:40px}#explore h2{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.folder{transition:none}}
 .brand{font-size:0}.brand b,.brand small{display:none}#explore:focus{outline:none}@media(max-width:950px){.banner{background-position:66% 7%}}
-</style></head><body><header><button id="menu" aria-expanded="false" aria-label="Menü">☰</button><a href="/blog/" class="brand">🎓 DijiMedu <b>Blog</b><small>İngilizce Öğretmenleri İçin<br>Kaynak ve Etkinlik Blogu</small></a><form role="search"><input type="search" placeholder="⌕  Kaynak ara" aria-label="Kaynak ara"></form><a class="open" href="https://app.dijimedu.com/">🚀 Uygulamayı aç</a></header>
+
+.illustrated{position:absolute;inset:8% 0 0;background:linear-gradient(145deg,#fff9,transparent 40%),var(--color);border-radius:5cqw;box-shadow:inset 0 1cqw 1cqw #fff8,inset 0 -1cqw 2cqw #25165544}
+.illustrated:before{content:'';position:absolute;top:-8%;width:36%;height:12%;left:4%;border-radius:4cqw 4cqw 0 0;background:var(--color);box-shadow:inset 0 .7cqw 1cqw #fff8;transform:skew(20deg)}
+.illustrated:after{content:'';position:absolute;inset:3% 3.5% auto;aspect-ratio:16/9;border:1.2cqw solid white;border-radius:4cqw;background-image:var(--sheet);background-size:424% 424%;background-position:calc(0.926% + var(--col)*32.716%) calc(0.926% + var(--row)*32.716%);box-shadow:0 -1cqw 0 #e7e3f6,0 -2cqw 0 white,0 1cqw 3cqw #21195044}
+.illustrated+b{left:0;right:0;border-radius:3cqw 3cqw 5cqw 5cqw}
+.folder b{height:30%;font-size:8.4cqw;padding:0 15% 0 2%;font-weight:850;line-height:1.04;text-wrap:balance}
+.folder b.medium{font-size:7.1cqw}.folder b.long{font-size:6cqw}.folder b.xl{font-size:5.1cqw}
+.folder b span{overflow-wrap:anywhere}
+@media(max-width:540px){.folder:has(.long,.xl){margin-bottom:3.5cqw}.folder b.long,.folder b.xl{height:39%;bottom:-9%;font-size:6.3cqw}.folder b.xl{font-size:5.7cqw}.folders{row-gap:13px}#explore{container-type:inline-size}}
+@media(max-width:365px){.folders{grid-template-columns:1fr}.folder b.xl{font-size:5.2cqw}}
+</style><link rel="stylesheet" href="/blog/tema-resimleri-0.css"><link rel="stylesheet" href="/blog/tema-resimleri-1.css"><link rel="stylesheet" href="/blog/tema-resimleri-2.css"><link rel="stylesheet" href="/blog/tema-resimleri-3.css"></head><body><header><button id="menu" aria-expanded="false" aria-label="Menü">☰</button><a href="/blog/" class="brand">🎓 DijiMedu <b>Blog</b><small>İngilizce Öğretmenleri İçin<br>Kaynak ve Etkinlik Blogu</small></a><form role="search"><input type="search" placeholder="⌕  Kaynak ara" aria-label="Kaynak ara"></form><a class="open" href="https://app.dijimedu.com/">🚀 Uygulamayı aç</a></header>
 <aside><a href="/blog/"><i aria-hidden="true">🧭</i><span>Keşfet</span></a>
 <a href="/blog/akilli-tahta-sunumlari/"><i aria-hidden="true">📽️</i><span>Akıllı Tahta Sunumları</span></a>
 <details id="exams"><summary><i aria-hidden="true">📋</i>Yazılılar</summary>
@@ -112,11 +119,31 @@ const panel=document.querySelector('#explore'),archive=document.querySelector('#
 const formats='karisik-calisma-kagidi kelime-quizi turkceden-ingilizceye-test gorselli-kelime-testi kelime-anlam-eslestirme resimli-eslestirme eksik-harf-tamamlama karisik-harflerden-kelime-bulma cumle-ceviri-testi cumlede-bosluk-doldurma'.split(' ');
 const titles=['Karışık çalışma kâğıdı','Kelime quizi','Türkçeden İngilizceye test','Görselli kelime testi','Kelime ve anlam eşleştirme','Resimli eşleştirme','Eksik harf tamamlama','Karışık harflerden kelime bulma','Cümle çeviri testi','Cümlede boşluk doldurma'];
 const colors=['#3de1e7','#d4a9fc','#ffdb46','#ff9785','#76efad','#6fcfff'];
-const icons='👋 😊 🎨 🔢 🏫 👪 🐶 🏃 🏫 📚 🎧 👪 🏠 🚌 🏫 📚 🎧 👪 🏠 🚌 📏 🌍 🦸 🎸 ⏰ 🔬 👩‍🚒 👕 🤝 🍔 🏫 📚 🎧 👪 🏠 🌍 🌳 🚀 🏫 📚 🎧 👪 🏠 🌍 🌳 🚀 🪞 ⚽ 📖 🦁 📺 🎉 💭 🏛️ 🌳 🪐 🤝 🎧 🍳 ☎️ 💻 🧗 ✈️ 🧹 🔬 🌋 🏫 📚 🎧 👪 🏠 🚌 🌍 🚀 🏫 📚 🎧 👪 🏠 🌍 🌳 🚀 💼 🎸 ⛈️ 📖 ⏳ 💌 🇹🇷 ⚽ 🤝 ⚖️ 🎵 🤝 ⚖️ 🎬 🧠 🤲 📰 ☀️ 💻 🙏 🏫 📚 🎧 👪 🏠 🌍 🌳 🚀 🏫 📚 🎧 👪 🏠 🌍 🌳 🚀'.split(' ');
 function href(t){return '#sinif='+t.g+'&tema='+t.n+(t.cy?'&cyd=1':'')}
+// Negative values use the original six folder illustrations. Other IDs are 4×4 atlas cells.
+const artByGrade={
+ 1:[0,1,2,3,-1,62,4,5],
+ 2:[-1,-2,-3,-4,-5,-6],
+ 3:[-1,-2,-3,-4,-5,-6],
+ 4:[6,7,8,9,10,11,12,13,14,15],
+ 5:[-1,-2,-3,-4,-5,16,17,18],
+ 6:[-1,-2,-3,-4,-5,16,60,18],
+ 7:[19,20,21,22,23,24,25,26,27,28],
+ 8:[45,29,30,31,32,33,34,35,11,36],
+ 9:[-1,-2,19,-4,-5,-6,27,18],
+ 10:[56,57,58,59,54,16,60,61],
+ 11:[37,9,38,39,40,41,42,20,14,43],
+ 12:[44,45,53,46,47,48,49,50,51,52],
+ cyd:[56,57,58,59,54,16,60,61]
+};
 function folder(t){
- const icon=icons[themes.indexOf(t)],i=['🏫','📚','🎧','👪','🏠','🚌'].indexOf(icon),color=colors[i<0?(t.n-1)%6:i];
- return `<a class="folder" href="${href(t)}" style="--color:${color};--x:${[23.85,59.75,96.08][i%3]||0}%;--y:${i<3?52.4:94.2}%" aria-label="${t.n}. Tema · ${t.title}${t.cy?' ÇYD':''}"><span aria-hidden="true" class="picture ${i<0?'symbol':''}">${i<0?icon:''}</span><b lang="en" class="${t.title.length>25?'xl':t.title.length>16?'long':''}">${t.title}</b></a>`
+ const id=artByGrade[t.cy?'cyd':t.g][t.n-1],i=-id-1;
+ const color=colors[id<0?i:(t.n-1)%6];
+ const art=id<0
+  ?'--x:'+ [23.85,59.75,96.08][i%3]+'%;--y:'+(i<3?52.4:94.2)+'%'
+  :'--sheet:var(--sheet'+Math.floor(id/16)+');--col:'+(id%4)+';--row:'+Math.floor(id%16/4);
+ const size=t.title.length>33?'xl':t.title.length>16?'long':t.title.length>12?'medium':'';
+ return `<a class="folder" href="${href(t)}" style="--color:${color};${art}" aria-label="${t.n}. Tema · ${t.title}${t.cy?' ÇYD':''}"><span aria-hidden="true" class="${id<0?'picture':'illustrated'}"></span><b lang="en" class="${size}"><span>${t.n}.&nbsp;${t.title}</span></b></a>`
 }
 const links=rows=>'<div class="links">'+rows.map(([u,t])=>`<a href="${u}">${t}</a>`).join('')+'</div>';
 const sheets=([p,ids])=>links([...ids].map(i=>[p+formats[i]+'/',titles[i]]));
@@ -144,7 +171,7 @@ function searchTopics(){
  archive.hidden=false;setGrade(0);panel.hidden=false;
  const words=norm(input.value).trim().split(/\s+/);
  const matches=themes.filter(t=>words.every(w=>norm(t.g+'. sınıf '+t.title+' '+t.hint+(t.cy?' ÇYD':'')).includes(w)));
- panel.innerHTML=matches.length?'<h2>Temalar</h2>'+links(matches.map(t=>[href(t),t.g+'. sınıf · '+t.title+(t.cy?' (ÇYD)':'')])):'';
+ panel.innerHTML=matches.length?'<h2>Temalar</h2>'+links(matches.map(t=>[href(t),t.g+'. sınıf · '+t.n+'. '+t.title+(t.cy?' (ÇYD)':'')])):'';
 }
 document.querySelectorAll('[data-grade]').forEach(b=>b.onclick=()=>{const h='#sinif='+b.dataset.grade;if(location.hash===h)render();else location.hash=h});
 window.addEventListener('hashchange',()=>route());
