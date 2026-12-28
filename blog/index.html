@@ -64,11 +64,92 @@ aside>a:nth-child(1) i{--y:11.3%}aside>a:nth-child(2) i{--y:20.8%}#exams summary
 .folder b span{overflow-wrap:anywhere}
 @media(max-width:540px){.folder:has(.long,.xl){margin-bottom:3.5cqw}.folder b.long,.folder b.xl{height:39%;bottom:-9%;font-size:6.3cqw}.folder b.xl{font-size:5.7cqw}.folders{row-gap:13px}#explore{container-type:inline-size}}
 @media(max-width:365px){.folders{grid-template-columns:1fr}.folder b.xl{font-size:5.2cqw}}
+/* Compact blog layout: fixed reference sizes let browser zoom behave normally. */
+:root{--nav-width:192px;--layout-width:1360px;--panel-shadow:0 3px 12px #33226810}
+html{background:linear-gradient(180deg,#e6faff 0,#d3f7fc 45%,#f1faff 100%) fixed}
+body{width:100%;max-width:var(--layout-width);margin:0 auto;padding:0 16px 12px;background:transparent;font-size:14px}
+header{height:60px;padding:0;gap:12px;background:transparent}
+.brand{flex:0 0 322px;width:322px;height:38px;border-radius:9px;background-size:275.1% auto;background-position:1.5% 0}
+header form{margin-left:auto;flex:0 1 270px;width:auto;min-width:0}
+header input{width:100%;min-width:0;height:36px;font-size:14px;padding:8px 14px;box-shadow:var(--panel-shadow)}
+.open{font-size:13px;white-space:nowrap;padding:10px 16px;box-shadow:var(--panel-shadow)}
+aside{position:sticky;top:12px;float:left;width:var(--nav-width);margin:0;padding:8px;gap:0;max-height:none;overflow:visible;border-radius:16px;box-shadow:var(--panel-shadow);z-index:20}
+aside>*{min-height:54px;font-size:14px;font-weight:750;letter-spacing:-.02em;gap:10px;padding:4px;color:inherit}
+aside>a i,#exams summary i{width:38px;flex:none;filter:none;border-radius:8px;aspect-ratio:1}
+aside>a:hover,aside>a:first-child{border-radius:10px}
+aside>a:last-child{border-bottom:0}
+main{margin:0 0 0 calc(var(--nav-width) + 14px);min-width:0}
+.banner{margin:0 0 10px;border-radius:14px;aspect-ratio:1238/110;background-size:122.21% auto;background-position:95.64% 6.99%}
+.bar{margin:0 0 8px;padding:7px 10px;gap:6px;min-height:44px;border-radius:12px;box-shadow:var(--panel-shadow);font-size:12px}
+.bar strong{width:132px;flex:0 0 132px;white-space:nowrap;font-size:13px}
+.bar>*:not(strong){font-size:12px;min-height:30px;display:flex;align-items:center;justify-content:center;padding:5px 5px;white-space:nowrap;border-radius:8px;box-shadow:0 1px 3px #27195915}
+.bar span{display:inline}
+main>.bar:last-of-type a{font-size:13px}
+#explore{margin:12px 0 24px;scroll-margin:12px}
+#explore h1{font-size:clamp(20px,1.2em + 7px,27px);letter-spacing:-.035em;line-height:1.25;margin:0 0 11px;padding-left:2px}
+#explore h1:after{font-size:.66em;vertical-align:middle}
+#explore h2{font-size:17px;margin:20px 0 10px}
+.folders{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px 12px;align-items:start}
+.folder{max-width:260px;width:100%;justify-self:start;filter:drop-shadow(0 3px 3px #14559726);margin:0!important;min-width:0}
+.folder b{font-size:clamp(13px,8.2cqw,20px);padding:0 15% 0 3%;letter-spacing:-.035em;line-height:1.09;height:33%;bottom:0}
+.folder b.medium{font-size:clamp(12px,7.1cqw,18px)}
+.folder b.long{font-size:clamp(12px,6.2cqw,16px);height:35%;bottom:0}
+.folder b.xl{font-size:clamp(11px,5.6cqw,14px);height:36%;bottom:0}
+.folder b:after{width:11cqw;line-height:11cqw;font-size:6.6cqw}
+.links{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px}
+.links a,#explore summary,.back{font-size:13px;border-radius:10px;padding:11px;min-height:42px;box-shadow:var(--panel-shadow)}
+.cards{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}article{padding:12px;box-shadow:var(--panel-shadow);border-radius:12px}article h3{font-size:15px}article p{font-size:13px;line-height:1.5}
+.results-head,.group,#hits{margin:0 0 10px}.results-head h2,.group h2{font-size:17px}footer{font-size:12px;padding:16px 0;justify-content:center;gap:12px}
+#exams{position:relative;padding:0;min-height:54px}
+#exams summary{padding:4px;min-height:54px;gap:10px;font-size:14px;letter-spacing:-.02em;border-radius:10px}
+#exams summary:after{content:'›';font-size:21px;line-height:1;margin-right:3px;transform:none}
+#exams[open] summary:after{transform:none;color:#7632d5}
+#exams>div{position:absolute;z-index:30;top:0;left:calc(100% + 8px);width:240px;max-height:min(410px,calc(100vh - 30px));overflow:auto;overscroll-behavior:contain;border:1px solid #ebe5fa;border-radius:13px;padding:5px;background:#fff;box-shadow:0 10px 30px #1b125329;margin:0;animation:exams-in .14s ease-out}
+#exams[open]:before{content:'';position:absolute;top:0;left:100%;width:10px;height:54px}
+#exams a{padding:9px;min-height:39px;gap:8px;font-size:13px;font-weight:650;letter-spacing:0;border-radius:8px}
+#exams a i{font-size:16px;width:22px;filter:none}#exams a:last-child{margin-top:3px}
+.exams-back{display:none}
+@keyframes exams-in{from{opacity:0;transform:translateX(-5px)}to{opacity:1;transform:translateX(0)}}
+@media(min-width:951px){.folders{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:951px) and (max-width:1170px){.folders{grid-template-columns:repeat(4,minmax(0,1fr))}.bar strong{width:112px;flex-basis:112px}.bar{gap:4px;padding:6px}.bar>*:not(strong){padding:4px 2px;font-size:11px}.bar span{display:none}}
+@media(max-width:950px){
+ body{padding:0 12px 12px}
+ header{height:auto;min-height:54px;display:flex;flex-wrap:wrap;padding:7px 0;gap:7px}
+ .brand{flex:0 0 174px;width:174px;height:35px;background-size:320px auto;background-position:1.5% 0}
+ header form{order:3;flex:1 0 100%;margin:0}header input{height:34px}
+ #menu{display:block;padding:7px 10px;border-radius:8px;font-size:16px;box-shadow:var(--panel-shadow)}
+ .open{margin-left:auto;padding:8px 11px;font-size:12px}
+ aside{display:none;position:absolute;top:100px;left:12px;z-index:30;width:192px;max-height:none;overflow:visible}
+ aside.show{display:block}main{margin:0}
+ .banner{border-radius:10px;margin:0 0 8px}
+ .bar{flex-wrap:wrap;padding:7px;gap:5px;margin:0 0 7px}
+ .bar strong{width:100%;flex:1 0 100%;font-size:13px}
+ .bar>*:not(strong){flex:1 0 15%;font-size:12px;min-height:32px;padding:5px}
+ .bar span{display:none}
+ main>.bar:last-of-type a{flex:1 0 20%}
+ .folders{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px 10px}
+ .folder{max-width:240px}
+ #explore h1{font-size:22px;margin:10px 0 11px}
+ .links{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+}
+@media(max-width:520px){
+ header{gap:6px}.brand{flex-basis:145px;width:145px;height:30px;background-size:270px auto}.open{padding:8px;font-size:11px}
+ .banner{aspect-ratio:8;background-size:122.21% auto;background-position:95.64% 6.99%}
+ .folders{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .folder b.xl{font-size:11px}.folder b.long{font-size:12px}
+ .links{grid-template-columns:1fr}
+ #exams>div{position:fixed;top:100px;left:12px;width:min(290px,calc(100vw - 24px));max-height:calc(100dvh - 116px);animation:exams-in .14s ease-out}
+ #exams[open]:before{display:none}
+ .exams-back{display:flex;align-items:center;gap:8px;width:100%;text-align:left;color:#5524ad;background:#eee8ff;border:0;border-radius:8px;padding:10px;font-weight:750;margin-bottom:4px;cursor:pointer}
+}
+@media(prefers-reduced-motion:reduce){#exams>div{animation:none}.folder,.links a{transition:none}}
+@media(min-width:521px){#exams>div{max-height:min(410px,max(130px,calc(100dvh - 200px)))}}
+@media(max-width:350px){.brand{flex-basis:126px;width:126px;background-size:238px auto}.open{font-size:10px;padding:7px}}
 </style><link rel="stylesheet" href="/blog/tema-resimleri-0.css"><link rel="stylesheet" href="/blog/tema-resimleri-1.css"><link rel="stylesheet" href="/blog/tema-resimleri-2.css"><link rel="stylesheet" href="/blog/tema-resimleri-3.css"></head><body><header><button id="menu" aria-expanded="false" aria-label="Menü">☰</button><a href="/blog/" class="brand">🎓 DijiMedu <b>Blog</b><small>İngilizce Öğretmenleri İçin<br>Kaynak ve Etkinlik Blogu</small></a><form role="search"><input type="search" placeholder="⌕  Kaynak ara" aria-label="Kaynak ara"></form><a class="open" href="https://app.dijimedu.com/">🚀 Uygulamayı aç</a></header>
 <aside><a href="/blog/"><i aria-hidden="true">🧭</i><span>Keşfet</span></a>
 <a href="/blog/akilli-tahta-sunumlari/"><i aria-hidden="true">📽️</i><span>Akıllı Tahta Sunumları</span></a>
 <details id="exams"><summary><i aria-hidden="true">📋</i>Yazılılar</summary>
-<div><a href="/blog/ingilizce-sinavlari/?tur=dinleme"><i aria-hidden="true">🎧</i><span>Dinleme Sınavları</span></a>
+<div><button type="button" class="exams-back">← Yazılılar menüsünden dön</button><a href="/blog/ingilizce-sinavlari/?tur=dinleme"><i aria-hidden="true">🎧</i><span>Dinleme Sınavları</span></a>
 <a href="/blog/ingilizce-sinavlari/?tur=konusma"><i aria-hidden="true">🎤</i><span>Konuşma Sınavları</span></a>
 <a href="/blog/hazir-ingilizce-yazililari/?program=bep"><i aria-hidden="true">📘</i><span>BEP Yazılıları</span></a>
 <a href="/blog/hazir-ingilizce-yazililari/?program=cyd"><i aria-hidden="true">🌍</i><span>Çoklu Yabancı Dil</span></a>
@@ -96,7 +177,7 @@ function filter(){
 function choose(value){cat=value;buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===cat));reset.setAttribute('aria-pressed',cat==='Tümü');filter()}
 document.addEventListener('play',e=>document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()}),true);
 
-function setGrade(n){grade=n;document.querySelectorAll('[data-grade]').forEach(b=>{b.classList.toggle('on',+b.dataset.grade===n);b.setAttribute('aria-pressed',+b.dataset.grade===n)});filter()}const toggle=document.querySelector('#menu');toggle.onclick=()=>toggle.setAttribute('aria-expanded',document.querySelector('aside').classList.toggle('show'));
+function setGrade(n){grade=n;document.querySelectorAll('[data-grade]').forEach(b=>{b.classList.toggle('on',+b.dataset.grade===n);b.setAttribute('aria-pressed',+b.dataset.grade===n)});filter()}const toggle=document.querySelector('#menu'),side=document.querySelector('aside');toggle.onclick=()=>{const show=side.classList.toggle('show');toggle.setAttribute('aria-expanded',show);if(!show)closeExams()};
 
 const exams=document.getElementById('exams'), summary=exams.querySelector('summary');
 let hoverOnly=false;
@@ -111,6 +192,9 @@ summary.addEventListener('click',e=>{
  hoverOnly=false;
 });
 function closeExams(){exams.open=false;hoverOnly=false}
+exams.querySelector('.exams-back').addEventListener('click',()=>{closeExams();summary.focus()});
+document.addEventListener('pointerdown',e=>{if(side.classList.contains('show')&&!side.contains(e.target)&&!toggle.contains(e.target)){side.classList.remove('show');toggle.setAttribute('aria-expanded','false')}});
+
 document.addEventListener('pointerdown',e=>{if(!exams.contains(e.target))closeExams()});
 document.addEventListener('focusin',e=>{if(!exams.contains(e.target))closeExams()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&exams.open){if(exams.contains(document.activeElement))summary.focus();closeExams()}});
