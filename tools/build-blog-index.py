@@ -24,6 +24,7 @@ CATEGORIES = [
     ("veli", "Veliler ve Öğretmenler"),
     ("unite", "Sınıf ve Ünite Rehberleri"),
     ("akilli-tahta", "Akıllı Tahta Sunumları"),
+    ("hazir-yazililar", "Hazır İngilizce Yazılıları"),
 ]
 GRAMMAR = ("tense", "fiiller", "comparatives", "there-is", "edatlari", "much-many", "can-cant", "soru-kelimeleri",
            "a-an-the", "was-were", "and-but", "sayilabilen", "will-going", "simple-present")
@@ -33,6 +34,7 @@ DAILY = ("saatler", "gunler", "sayilar", "kelime", "hava-durumu", "duygular", "m
 TEACH = ("cocuklara", "veli", "sinifta", "farkli-seviyelere", "ekransiz")
 
 def category(slug):
+    if slug == "hazir-ingilizce-yazililari" or "-yazili-hazir-" in slug: return "hazir-yazililar"
     if re.match(r"ingilizce-\d-sinif-\d+-unite", slug): return "unite"
     if slug.startswith("lgs-") or slug.startswith("8-sinif"): return "lgs"
     if slug.startswith("ortaokul-") or re.match(r"[5-7]-sinif", slug) or slug.startswith("meb-"): return "ortaokul"
