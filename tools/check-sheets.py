@@ -5,17 +5,6 @@ from docx import Document
 import fitz,zipfile
 with sync_playwright() as pw:
  b=pw.chromium.launch(args=['--no-sandbox'])
- import json
- covers=Path('assets/sheet-covers')
- covers.mkdir(exist_ok=True)
- cover=b.new_page(viewport={'width':960,'height':540})
- cover.goto(Path('tools/sheet-covers.html').resolve().as_uri())
- cover.evaluate("document.images[0].decode()")
- for catalog in Path('assets').glob('sheets-*.json'):
-  for d in json.loads(catalog.read_text()):
-   cover.evaluate('d=>update(d)',{k:d[k] for k in ('grade','book','unit','title')})
-   cover.screenshot(path=covers/(d['book']+'-'+str(d['unit'])+'.jpg'),quality=89)
- cover.close()
  page=b.new_page(viewport={'width':390,'height':844})
  def serve(route):
   if urlparse(route.request.url).hostname!='dijimedu.com':return route.continue_()
@@ -26,15 +15,18 @@ with sync_playwright() as pw:
  page.route('**/*',serve)
  page.on('pageerror',lambda x:print('error',x))
  page.set_default_timeout(45000)
- for i,path in enumerate(['2-sinif-ingilizce/1-tema-school-life-gorselli-kelime-testi','2-sinif-ingilizce/1-tema-school-life-kelime-quizi','5-sinif-ingilizce/1-tema-school-life-cumlede-bosluk-doldurma']):
+ for i,path in enumerate(['2-sinif-ingilizce/1-tema-school-life-gorselli-kelime-testi','2-sinif-ingilizce/1-tema-school-life-kelime-quizi','5-sinif-ingilizce/1-tema-school-life-cumlede-bosluk-doldurma','6-sinif-cyd-ingilizce/2-tema-classroom-life-learning-kelime-quizi']):
   page.goto('https://dijimedu.com/blog/ingilizce-calisma-kagitlari/'+path+'/',wait_until='domcontentloaded')
   page.wait_for_selector('#pdf:enabled')
   assert page.evaluate('document.body.scrollWidth')<=390
+  status=page.inner_text('#state')
+  print(path,status)
+  assert status.startswith('50 soru · ') and int(status.split(' · ')[1].split()[0])>=4
   if i==1:
    page.locator('#sheet summary').click()
    page.check('input[name=unit][value="3"]')
    page.check('input[name=kind][value="picture"]')
-   page.fill('#count','15')
+   page.check('input[name=kind][value="enTr"]')
    page.click('#make')
    page.wait_for_selector('#pdf:enabled')
    print(page.inner_text('#state'))
@@ -43,6 +35,10 @@ with sync_playwright() as pw:
    dl.value.save_as('/tmp/test.'+id)
   doc=Document('/tmp/test.doc')
   pdf=fitz.open('/tmp/test.pdf')
+  import re
+  questions=[int(m.group(1)) for p in doc.paragraphs[3:] if (m:=re.match(r'^(\d+)\. ',p.text))][:50]
+  assert questions==list(range(1,51)),questions
+  assert len(re.findall(r'\d+\. [A-D]\b',' '.join(p.text for p in doc.paragraphs[-10:])))==50
   print(len(doc.inline_shapes),len(doc.paragraphs),len(pdf),pdf.is_repaired)
   assert not zipfile.ZipFile('/tmp/test.doc').testzip() and not pdf.is_repaired
   for j,p in enumerate(pdf):p.get_pixmap()

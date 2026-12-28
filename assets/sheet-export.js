@@ -99,9 +99,9 @@ function download(blob,ext){
 }
 async function main(){
  const {book,units,type}=$('sheet').dataset;
- const res=await fetch('/assets/sheets-'+book+'.json');if(!res.ok)throw Error();
+ const res=await fetch('/assets/sheets-'+book+'.json?v=50');if(!res.ok)throw Error();
  const ds=await res.json(),check=(n,v,t,on)=>'<label><input type="checkbox" name="'+n+'" value="'+v+'" '+(on?'checked':'')+'>'+esc(t)+'</label>';
- $('options').innerHTML='<h3>Konular</h3>'+ds.map(d=>check('unit',d.unit,d.unit+'. '+d.title,units.split(',').includes(String(d.unit)))).join('')+'<h3>Soru türleri</h3>'+Object.entries(kinds).map(([id,[t]])=>check('kind',id,t,type===id)).join('')+'<p><label>Soru sayısı <input type="number" id="count" min="1" max="60" value="10"></label><button id="make">Ön izlemeyi yenile</button></p>';
+ $('options').innerHTML='<h3>Konular</h3>'+ds.map(d=>check('unit',d.unit,d.unit+'. '+d.title,units.split(',').includes(String(d.unit)))).join('')+'<h3>Soru türleri</h3>'+Object.entries(kinds).map(([id,[t]])=>check('kind',id,t,id==='mixed')).join('')+'<p><label>Soru sayısı <input type="number" id="count" min="1" max="60" value="50"></label><button id="make">Ön izlemeyi yenile</button></p>';
  const values=n=>Array.from(document.querySelectorAll('input[name='+n+']:checked'),i=>i.value);
  let run=0;
  function clear(){run++;$('doc').disabled=$('pdf').disabled=true;$('proof').replaceChildren();$('state').textContent='Seçimlerin için ön izlemeyi yenile.'}
@@ -110,13 +110,23 @@ async function main(){
   clear();const current=run,selected=ds.filter(d=>values('unit').includes(String(d.unit))),types=values('kind'),count=Number($('count').value),state=$('state');
   if(!selected.length||!types.length||!Number.isInteger(count)||count<1||count>60){state.textContent='Konu, soru türü ve 1–60 arasında bir soru sayısı seç.';return}
   state.textContent='Sayfalar hazırlanıyor…';
-  const p=pool(selected),qs=choose(p,selected,count,types);
+  const p=pool(selected,type),qs=choose(p,selected,count,types);
   if(qs.length&&qs.some(q=>!q.choices.includes(q.answer)))throw Error('Cevap eksik');
   if(!qs.length||selected.some(d=>!qs.some(q=>q.unit===d.unit))||!types.includes('mixed')&&types.some(t=>!qs.some(q=>q.type===t))){state.textContent='Bu seçimle tüm konular ve soru türleri temsil edilemiyor. Soru sayısını artır veya türü değiştir.';return}
-  const title=selected[0].grade+'. Sınıf '+(book.endsWith('c')?'ÇYD ':'')+'İngilizce · '+types.map(t=>kinds[t][0]).join(' + ');
+  const title=qs.length+' Soru  /  '+selected[0].grade+'. Sınıf '+(book.endsWith('c')?'ÇYD ':'')+'İngilizce · '+types.map(t=>kinds[t][0]).join(' + ');
   const rows=[{s:title,big:true},{s:selected.map(d=>d.unit+'. '+d.title).join(' • ')},{s:'Ad Soyad: _____________________    Tarih: __________'}],key=[{s:'Cevap anahtarı · '+title,big:true}];
   try{
-   const pictures=await Promise.all(qs.map(q=>q.src?image(q.src):null));
+   const cache=new Map();
+   async function load(q){
+    if(!q.src)return null;
+    if(!cache.has(q.src))cache.set(q.src,image(q.src).catch(()=>null));
+    return cache.get(q.src)
+   }
+   const pictures=await Promise.all(qs.map(load));
+   // Preserve the question even if its illustration is temporarily offline.
+   qs.forEach((q,i)=>{if(q.src&&!pictures[i]){
+    q.src='';q.prompt=q.tr;q.instruction='İngilizce karşılığını seç.';q.textFallback=true
+   }});
    if(current!==run)return;
    const first=selected.flatMap(d=>d.words).find(w=>w[2]&&!/[.!?]$/.test(w[0])&&!qs.some(q=>q.en===w[0]));
    if(!pictures.some(Boolean)){
@@ -125,14 +135,16 @@ async function main(){
    }
    if(current!==run)return;
    qs.forEach((q,i)=>{
+    if(i===0||qs[i-1].type!==q.type)rows.push({s:kinds[q.type][0],big:true,reserve:q.type.startsWith('match')?1020:275});
     const match=q.type==='matchText'||q.type==='matchImage';
     const opts=q.choices.map((v,j)=>'ABCD'[j]+') '+v).join('     ');
     if(match&&q.choices!==qs[i-1]?.choices)rows.push({s:'Eşleştir   •   '+opts,big:true,reserve:q.choices.length*195});
-    rows.push({s:(i+1)+'. '+(match?(q.src?'Görsel':q.en)+'    (     )':lines(q)+'     '+opts),img:pictures[i]});
-    key.push({s:(i+1)+'.   '+'ABCD'[q.choices.indexOf(q.answer)]+'  •  '+q.answer})
+    rows.push({s:(i+1)+'. '+(match?(q.src?'Görsel':q.textFallback?q.tr:q.en)+'    (     )':lines(q)+'     '+opts),img:pictures[i]});
+    const answer=(i+1)+'. '+'ABCD'[q.choices.indexOf(q.answer)];
+    if(i%5===0)key.push({s:answer});else key.at(-1).s+='       '+answer
    });
    const groups=[rows,key],pages=render(groups);$('proof').replaceChildren(...pages);
-   state.textContent=qs.length+' soru · '+pages.length+' sayfa · Son bölüm cevap anahtarı. Sayfaları yana kaydır.'+(qs.length<count?' Bu seçimde '+qs.length+' farklı soru bulunuyor.':'');
+   state.textContent=qs.length+' soru · '+new Set(qs.map(q=>q.type)).size+' soru türü · '+pages.length+' sayfa · Son bölüm cevap anahtarı. Sayfaları yana kaydır.'+(qs.length<count?' Bu seçimde '+qs.length+' farklı soru bulunuyor.':'');
    $('doc').disabled=$('pdf').disabled=false;$('doc').onclick=()=>download(word(groups),'docx');$('pdf').onclick=()=>download(pdf(pages),'pdf')
   }catch(err){if(current===run)state.textContent='Görseller yüklenemedi. Bağlantını kontrol edip ön izlemeyi yenile.'}
  }

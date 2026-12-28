@@ -1,8 +1,8 @@
 name: Prepare worksheet articles
 on:
   push:
-    branches: [content/visual-worksheets]
-    paths: ['tools/build-sheets.cjs', 'tools/sheet-images.json', 'assets/sheet*.js', 'assets/sheets.css', '.github/workflows/worksheet-blog.yml', 'tools/check-sheets.py', 'tools/sheet-covers.html']
+    branches: [content/worksheets-50]
+    paths: ['tools/build-sheets.cjs', 'tools/sheet-images.json', 'assets/sheet*.js', 'assets/sheets.css', '.github/workflows/worksheet-blog.yml', 'tools/check-sheets.py', 'tools/sheet-lessons.cjs']
 permissions:
   contents: write
 jobs:
@@ -21,4 +21,4 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Generate illustrated worksheet posts, search index and sitemap'
-          git push origin HEAD:content/visual-worksheets
+          git push origin HEAD:content/worksheets-50
