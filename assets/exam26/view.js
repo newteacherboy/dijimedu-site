@@ -42,3 +42,5 @@ document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{
 });
 window.addEventListener('pagehide',()=>window.speechSynthesis?.cancel());
 })();
+
+(()=>{if(window.dmSiteAnalytics||document.querySelector('script[data-dm-site-analytics]'))return;const s=document.createElement('script');s.dataset.dmSiteAnalytics='1';s.src='/assets/site-analytics.js?v=1';document.head.append(s);})();

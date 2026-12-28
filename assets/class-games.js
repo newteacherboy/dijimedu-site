@@ -23,3 +23,6 @@ for(const img of document.images){
  img.addEventListener('error',fallback);if(img.complete&&!img.naturalWidth)fallback()
 }
 })();
+
+/* Shared public-page analytics loader (consent is managed by site-analytics.js). */
+(()=>{if(window.dmSiteAnalytics||document.querySelector('script[data-dm-site-analytics]'))return;const s=document.createElement('script');s.dataset.dmSiteAnalytics='1';s.src='/assets/site-analytics.js?v=1';document.head.append(s);})();

@@ -45,3 +45,6 @@ function card(q,i){
 if(typeof module==='object')module.exports={kinds,pool,choose,esc,card,lines};
 else window.Sheets={kinds,pool,choose,esc,card,lines};
 })(typeof module==='object'?require('./sheet-engine.js'):window.DMTeacherWorksheetQuestions)
+
+/* Shared public-page analytics loader (consent is managed by site-analytics.js). */
+(()=>{if(window.dmSiteAnalytics||document.querySelector('script[data-dm-site-analytics]'))return;const s=document.createElement('script');s.dataset.dmSiteAnalytics='1';s.src='/assets/site-analytics.js?v=1';document.head.append(s);})();

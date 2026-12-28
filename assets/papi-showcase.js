@@ -72,3 +72,6 @@ root.querySelectorAll('[data-open-game]').forEach(b=>b.addEventListener('click',
 render();
 const phone=document.querySelector('#phone-lesson .pl-phone-display'),demo=document.getElementById('papi-stage');if(phone&&demo){phone.appendChild(demo);const lesson=document.getElementById('phone-body'),top=document.querySelector('#phone-lesson .pl-phone-top'),bar=document.querySelector('#phone-lesson .pl-progress'),heading=document.querySelector('#phone-lesson .pl-screen-title');const toggle=gameMode=>{demo.hidden=!gameMode;for(const x of [lesson,top,bar,heading])if(x)x.hidden=gameMode;};toggle(false);document.querySelectorAll('[data-open-game]').forEach(b=>b.addEventListener('click',()=>{toggle(true);phone.scrollIntoView({block:'center',behavior:'smooth'});}));document.getElementById('phone-modules')?.addEventListener('click',e=>{if(e.target.closest('[data-mode]'))toggle(false);});}
 })();
+
+/* Shared public-page analytics loader (consent is managed by site-analytics.js). */
+(()=>{if(window.dmSiteAnalytics||document.querySelector('script[data-dm-site-analytics]'))return;const s=document.createElement('script');s.dataset.dmSiteAnalytics='1';s.src='/assets/site-analytics.js?v=1';document.head.append(s);})();

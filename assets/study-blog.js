@@ -88,3 +88,6 @@ for(const section of document.querySelectorAll('[data-set]')){
  blocks.forEach(setup);update();$('[data-reset]',section).onclick=()=>{blocks.forEach(setup);update();section.scrollIntoView({block:'start'})};
 }
 })();
+
+/* Shared public-page analytics loader (consent is managed by site-analytics.js). */
+(()=>{if(window.dmSiteAnalytics||document.querySelector('script[data-dm-site-analytics]'))return;const s=document.createElement('script');s.dataset.dmSiteAnalytics='1';s.src='/assets/site-analytics.js?v=1';document.head.append(s);})();

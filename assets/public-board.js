@@ -16,3 +16,6 @@ for(const img of document.querySelectorAll('.dm-card img,.cover')){
 const search=document.querySelector('[data-board-search]');
 if(search){const cards=Array.from(document.querySelectorAll('[data-board-card]'));const normalize=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/\p{M}/gu,'').replace(/ı/g,'i');search.addEventListener('input',()=>{let count=0;const s=normalize(search.value).trim();for(const c of cards){const show=!s||s.split(/\s+/).every(w=>normalize(c.textContent).includes(w));c.hidden=!show;if(show)count++;}const output=document.querySelector('[data-search-status]');if(output)output.textContent=count+' sonuç';});}
 })();
+
+/* Shared public-page analytics loader (consent is managed by site-analytics.js). */
+(()=>{if(window.dmSiteAnalytics||document.querySelector('script[data-dm-site-analytics]'))return;const s=document.createElement('script');s.dataset.dmSiteAnalytics='1';s.src='/assets/site-analytics.js?v=1';document.head.append(s);})();

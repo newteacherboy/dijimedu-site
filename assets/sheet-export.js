@@ -100,6 +100,7 @@ function render(groups){
  return pages
 }
 function download(blob,ext){
+ window.dmSiteAnalytics?.download?.();
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='DijiMedu-'+location.pathname.split('/').slice(-3,-1).join('-')+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
 async function main(){
@@ -179,3 +180,6 @@ async function main(){
  $('make').onclick=build;await build()
 }
 main().catch(()=>{$('state').textContent='Çalışma yüklenemedi. Sayfayı yenile.'});
+
+/* Shared public-page analytics loader (consent is managed by site-analytics.js). */
+(()=>{if(window.dmSiteAnalytics||document.querySelector('script[data-dm-site-analytics]'))return;const s=document.createElement('script');s.dataset.dmSiteAnalytics='1';s.src='/assets/site-analytics.js?v=1';document.head.append(s);})();
