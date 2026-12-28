@@ -12,9 +12,9 @@ const kinds={
  blank:['Cümlede Boşluk Doldurma','Türkçe ipucunu oku. Boşluğun iki yanındaki kelimelere bakarak uygun sözcüğü bul. Tamamladığın cümleyi sesli oku.']
 };
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-function pool(ds){
+function pool(ds,focus=''){
  const words=[],seen=new Set(),blanks=[];
- let seed=ds.reduce((n,d)=>n*31+d.unit,73);
+ let seed=ds.reduce((n,d)=>n*31+d.unit,[...focus].reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,73));
  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
  for(const d of ds)for(const [en,tr,src] of d.words){
   const id=en.toLowerCase().replace(/[.?!]+$/,'');
@@ -33,7 +33,14 @@ function pool(ds){
 }
 function choose(p,ds,n,types){
  const ts=types.includes('mixed')?Q.types.map(t=>t.id):types;
- const set=Q.takeTyped(p,ds.map(d=>d.unit),n,ts).map(q=>({...q,hint:['missing','scramble'].includes(q.type)?q.tr:q.hint}));
+ const units=ds.map(d=>d.unit),out=[],used=new Set();
+ // Revisit a term in a different exercise only after a full pass through the vocabulary.
+ while(out.length<n){
+  const next=Q.takeTyped(p.filter(q=>!used.has(q.id)),units,n-out.length,ts);
+  if(!next.length)break;
+  for(const q of next){used.add(q.id);out.push(q)}
+ }
+ const set=out.sort((a,b)=>ts.indexOf(a.type)-ts.indexOf(b.type)).map(q=>({...q,hint:['missing','scramble'].includes(q.type)?q.tr:q.hint}));
  return Q.printable(set).blocks.flatMap(b=>b.kind==='match'?b.questions.map(q=>({...q,choices:b.choices})):b);
 }
 function lines(q){
