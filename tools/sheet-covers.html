@@ -1,0 +1,16 @@
+<!doctype html><html lang="tr"><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}body{margin:0;font:700 24px Arial;color:#142849;background:radial-gradient(circle at 84% 34%,#fff9 0 27%,transparent 27.2%),linear-gradient(135deg,#fff, var(--tone));width:960px;height:540px;overflow:hidden}
+main{position:absolute;inset:0;padding:48px;width:580px}small{display:inline-block;background:#183458;color:#fff;padding:13px 24px;border-radius:50px;font-size:23px}h1{letter-spacing:-2px;line-height:1.04;margin:30px 0 18px;font-size:61px}p{color:#ba2144;font-size:28px;margin:8px 0}
+img{position:absolute;right:-40px;top:50px;width:510px;transform:rotate(-5deg)}
+footer{position:absolute;bottom:34px;left:48px;font-size:23px}span{background:white;border-radius:12px;padding:10px 14px;margin-left:16px;color:#244487;font-size:20px}
+</style><img src="../assets/papi-launch.webp" alt=""><main><small></small><h1></h1><p>İngilizce Çalışma Kâğıtları</p></main><footer>DijiMedu<span>PDF + WORD</span></footer>
+<script>
+function update({grade,book,unit,title}) {
+ const kind=['4','7','8','11','12'].includes(book)?'Ünite':grade===1?'Konu':'Tema';
+ document.body.style.setProperty('--tone',['#a1eeeb','#ffcfaa','#bbddff','#e5c2ff','#ffb7c6'][unit%5]);
+ document.querySelector('small').textContent=grade+'. Sınıf '+(book.endsWith('c')?'ÇYD ':'')+' • '+unit+'. '+kind;
+ const h=document.querySelector('h1');h.textContent=title;h.style.fontSize='61px';
+ for(let n=60;n>=30&&(h.offsetHeight>195||h.scrollWidth>485);n--)h.style.fontSize=n+'px'
+}
+</script></html>
