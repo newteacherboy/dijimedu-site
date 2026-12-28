@@ -2,7 +2,7 @@
    Veri: /assets/blog-index.json (tools/build-blog-index.py üretir). */
 (function () {
   "use strict";
-  var DATA_URL = "/assets/blog-index.json?v=20261215";
+  var DATA_URL = "/assets/blog-index.json?v=20261228-ready";
   var data = null, loading = null;
 
   function load() {
