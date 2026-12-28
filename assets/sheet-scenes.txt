@@ -1,0 +1,132 @@
+8
+Friends’ picnic|post office=send an invitation;concert=go to a concert;football=play football;bike=go cycling;juice=bring a drink|Are you free on Friday?=Yes, after school.;How about a film at six?=Sorry, I have a piano lesson at six.;Shall we meet at eight instead?=Great! I can make it then.;Where shall we meet?=Outside the cinema.
+Teen festival|music art bike book phone|What do you do after class?=I play guitar.;How often do you practise?=Every evening.;Who do you play with?=My cousin.;Why rock music?=I love the energy.
+Cooking class|soup sandwich juice apple plate|What are we making?=Tomato soup.;What do I do first?=Wash the tomatoes.;How many do we need?=Six large ones.;How long do we cook them?=For twenty minutes.
+Call centre visit|phone message post clock computer|May I speak to Mr Park?=Sorry, he is out.;When will he return?=At five.;Can I leave a message?=Of course. What shall I tell him?;Could he call me at home?=Certainly. May I have your number?
+Internet safety workshop|computer phone message camera post|How do I join?=Create an account.;What if I forget my password?=Use the reset link.;Who can see my profile?=Only your contacts.;How do I leave safely?=Click sign out.
+Outdoor challenge|bike forest weather bag camera|Which sport would you rather try?=Rafting.;Why choose that?=I love fast rivers.;What should I wear?=A life jacket.;Who is coming with us?=A local guide.
+City tour|bus camera museum bag forest|How long will you stay?=Three nights.;What kind of room?=A double, please.;Does the price include meals?=Only breakfast.;How can I pay?=By card.
+Family work day|house basket plate recycle clock|Whose turn is it to cook?=Mine tonight.;What can I do?=Please set the table.;How many plates?=Four, please.;When do we eat?=At seven.
+Science fair|robot computer solar space book|What are you testing?=A solar car.;Who designed it?=Our science team.;Why did it stop?=A cloud blocked the sun.;What will you change?=We will add a battery.
+Disaster relief day|weather house clinic bus bag|What happened?=A flood hit the town.;When did it start?=Last night.;Where did people go?=To the sports hall.;What do they need?=Dry clothes.
+1
+Welcome day|morning=good morning;afternoon=good afternoon;evening=good evening;message=say hello;post office=letter|Hello!=Hi!;How are you?=Fine, thanks.;Your name?=Ada.;See you!=Bye!
+Meet a friend|person heart school message home|What is your name?=Leo.;How old are you?=Six.;Are you sad?=No, I am happy.;Bye!=See you!
+Colour day|art apple banana bag book|What colour is milk?=White.;And grass?=Green.;A lemon?=Yellow.;The sky?=Blue.
+Number games|08:00=eight;02:00=two;05:00=five;03:00=three;06:00=six|One and one?=Two.;Two and two?=Four.;Three and three?=Six.;Four and four?=Eight.
+School day|bag school book board art|What is this?=A bag.;What colour is it?=Blue.;How many books?=Two.;Can I look?=Yes, please.
+Family day|home person heart camera book|Who is he?=My dad.;Who is she?=My mum.;Where are they?=At home.;How many sisters?=Two.
+Animal day|elephant bird fish turtle deer|What says moo?=A cow.;What says woof?=A dog.;What says meow?=A cat.;What says quack?=A duck.
+Action games|book=read;juice=drink;bike=ride;music=listen;sandwich=eat|Are you hungry?=I want to eat.;Thirsty?=Water, please.;Sleepy?=Time for bed.;Ready?=Let’s go!
+2
+School tour|school book bag person bus|Who is she?=My teacher.;Where is she?=In class.;What is her name?=Mrs Lee.;Is she nice?=Yes, she is.
+Art lesson|art book board bag school|What is in your bag?=A book.;What colour is it?=Red.;How many pages?=Ten.;Can I see it?=Here you are.
+Dress up|bag person heart camera clock|Where is my hat?=On your head!;What colour is it?=Yellow.;How many shoes?=Two.;Whose bag is this?=Mine.
+Family visit|house person camera bus heart|Who is she?=My aunt.;What is her name?=Amy.;How old is she?=Thirty.;Where is she?=In the kitchen.
+Pet show|home bird fish turtle basket|What is your pet?=A cat.;What colour is it?=White.;Where is it?=On the sofa.;Is it big?=No, small.
+Market day|apple banana juice sandwich soup|Can I help you?=Apples, please.;How many?=Three.;Red or green?=Red.;Anything else?=No, thanks.
+3
+School open day|art school book music football|What is your favourite room?=The library.;Where is it?=Next to the lab.;When do you go?=On Fridays.;What do you read?=Comics.
+Class tidy-up|book bag board basket art|Where is my book?=On the shelf.;Whose pen is this?=Ali’s.;What colour is my pencil?=Pink.;How many rulers?=Three.
+Portrait day|person glasses curly art camera|Who is this?=My sister.;How old is she?=Nine.;What colour are her eyes?=Brown.;Is her hair long?=No, short.
+Family breakfast|home clock sandwich juice person|Who cooks?=My uncle.;What does he make?=Eggs.;When do you eat?=At eight.;Where do you sit?=In the garden.
+Farm trip|forest bird house basket apple|Where are we?=On a farm.;What is in the barn?=A horse.;How many hens?=Five.;Who feeds them?=Grandpa.
+Café day|soup sandwich juice plate banana|What would you like?=Soup, please.;Anything to drink?=Water.;How much is it?=Five pounds.;Can I pay now?=Yes, of course.
+4
+Class meeting|board book bag clock school|May I come in?=Yes, take a seat.;Which page?=Page ten.;Can I borrow a pen?=Here you are.;What do I do now?=Read the text.
+World day|flag city bus camera post|Where are you from?=Italy.;What nationality are you?=Italian.;Where do you live?=In Rome.;Do you like it?=Yes, very much.
+Hero day|bird=fly;fish=swim;bike=ride;book=read;football=play ball|Can your hero fly?=No, he can jump.;How high?=Over a tree.;What is his name?=Zip.;Where does he live?=In a forest.
+Hobby fair|art music football bike book|What do you like?=Dancing.;Where do you dance?=At school.;When?=On Mondays.;With whom?=My friends.
+My timetable|07:00=seven;09:00=nine;12:00=twelve;03:00=three;06:00=six|When do you wake up?=At six.;What do you eat?=Eggs.;How do you go to school?=By bus.;Who goes with you?=My brother.
+Science club|apple juice plate solar robot|What do we need?=A glass.;Where is it?=On the desk.;What goes in first?=Some water.;How many drops?=Five.
+Job fair|clinic school bus camera art|What is your job?=I am a nurse.;Where do you work?=At a hospital.;When do you start?=At nine.;Do you like it?=Yes, I do.
+Weather day|weather bag forest home clock|What is the weather like?=Rainy.;What do you wear?=A coat.;Where are your boots?=By the door.;Whose scarf is this?=Mine.
+Friends’ gallery|glasses person curly camera art|Who is he?=My friend Ali.;Is he tall?=No, short.;What is his hair like?=Curly.;What colour are his eyes?=Blue.
+Lunch club|soup sandwich apple banana juice|Are you hungry?=Yes, very.;What would you like?=Rice, please.;Any drinks?=Milk.;How many glasses?=One.
+5
+Club day|school music football art book|Which club interests you?=Chess.;When does it meet?=Every Tuesday.;Where?=In the library.;What do I need?=A chess set.
+Class project|board book clock bag computer|What lesson is next?=English.;When does it start?=At ten.;Which room?=Room five.;What should I bring?=Your dictionary.
+Hobby week|camera book bike music football|What is your hobby?=Taking photos.;Who taught you?=My dad.;How often do you practise?=Twice a week.;Where?=In the park.
+Family picnic|basket forest sandwich juice bike|Where are we going?=To the beach.;How will we get there?=By bus.;Who is bringing lunch?=Mum.;What can I bring?=A ball.
+Town walk|museum bus clinic house school|Excuse me, is the museum far?=No, five minutes on foot.;Which way do I go?=Turn left here.;What is opposite it?=A bank.;When does it close?=At six.
+Food festival|basket soup juice sandwich banana|What shall we make?=Fruit salad.;How many apples?=Two.;How much honey?=A spoonful.;Where is the bowl?=In the cupboard.
+Wildlife walk|elephant turtle bird fish deer|What animal is that?=An eagle.;Where does it live?=High in the mountains.;What does it eat?=Small animals.;Can it fly fast?=Yes, very fast.
+Holiday fair|bag bus camera space planet|Where will you go?=To the space museum.;When?=Next week.;How will you travel?=By train.;Who will join you?=My aunt.
+6
+Student council|school book message board clock|Who is speaking today?=The principal.;When is assembly?=At eight.;Where do we meet?=In the hall.;What is my duty?=Welcome the guests.
+Learning fair|computer board book clock bag|Which lesson comes first?=Maths.;What time does it end?=At nine.;Who teaches it?=Mr Kaya.;What do we need?=A ruler.
+Kindness day|glasses curly person heart message|Who is your partner?=Ada.;What does she look like?=She has curly hair.;What is she like?=Very patient.;How did she help?=She explained the task.
+Family careers fair|house clinic school computer city|What does your aunt do?=She is an architect.;Where does she work?=In an office.;How does she travel?=By tram.;What does she design?=Houses.
+Theatre trip|bus tram city clock bike|Where is the theatre?=Opposite the park.;Which bus goes there?=Number twelve.;How long does it take?=Twenty minutes.;How much is a ticket?=Ten liras.
+Culture week|flag soup plate music post|Where is strudel from?=Austria.;What is inside?=Apples.;When do you serve it?=After dinner.;Would you like some?=Yes, please.
+Forest camp|forest bag recycle bird weather|What are we doing?=Camping.;Where will we sleep?=In tents.;How long will we stay?=Two nights.;What about our rubbish?=Take it home.
+Sky watch|planet space robot weather computer|What can you see?=The Moon.;Which tool are you using?=A telescope.;When can I try?=After sunset.;What if it rains?=We will go indoors.
+7
+Meet the team|curly glasses person camera heart|Which one is Ece?=The girl near the door.;What is her hair like?=Long and straight.;What is she like?=Kind but shy.;How do you know her?=We are classmates.
+Sports day|football bike clock juice heart|Which sport do you do?=Swimming.;How often?=Three times a week.;What equipment do you need?=Goggles.;Who trains you?=My uncle.
+Biography workshop|book camera art post clock|Where was she born?=In Bursa.;When did she move?=In 1995.;What did she study?=Art.;Why was she famous?=She painted unusual portraits.
+Wildlife day|bird turtle elephant fish deer|What did you see?=A deer.;Where was it?=Near the river.;What was it eating?=Grass.;Why did it run away?=It heard a noise.
+Media club|phone camera computer music message|What is on tonight?=A documentary.;Which channel?=Channel Four.;When does it start?=At nine.;Why watch it?=I want to learn about whales.
+Birthday party|post music juice sandwich camera|Whose party is it?=My sister’s.;Where is it?=In our garden.;When should I come?=Around six.;What shall I bring?=Some drinks.
+Future fair|robot space computer city solar|What will you be?=An engineer.;Where will you live?=In a small town.;What will you build?=Solar cars.;Why?=To reduce pollution.
+Town tour|clinic school post museum bus|Why are you going out?=To return a book.;Where is the library?=Behind the bank.;How will you get there?=On foot.;When does it close?=At five.
+Clean city day|recycle solar wind forest bike|What is the problem?=Plastic waste.;Where shall we meet?=At the beach.;When do we start?=At ten.;What should I bring?=Gloves.
+Space week|planet space station robot computer|Which planet are you studying?=Mars.;What colour is it?=Red.;How many moons does it have?=Two.;Which is larger, Earth or Mars?=Earth.
+7c
+Drama festival|school music art camera message|Which role did you get?=The captain.;How did you prepare?=I recorded my lines.;When is the final rehearsal?=On Friday.;Where can I get tickets?=At the school office.
+Digital project|computer phone board message book|How can we edit together?=Use a shared file.;Who checks the facts?=Our team leader.;When is it due?=By Thursday.;Where should we submit it?=On the class platform.
+Well-being day|heart bike apple clock football|How are you feeling?=Exhausted.;What kept you up?=A late project.;What could you change?=My bedtime routine.;Who could help?=My study partner.
+Family forum|home music book heart message|What caused the argument?=Loud music.;Who needed silence?=My sister.;How did you solve it?=I used headphones.;When can you practise aloud?=After her test.
+Volunteer day|bus bike city house forest|Who needs help?=Our older neighbours.;What is missing?=A place to rest.;Where can we put a bench?=Beside the market.;How can I contribute?=Bring some paint.
+Culture festival|flag music football camera plate|Where is the festival held?=In the capital.;Who opens it?=A local athlete.;What follows the ceremony?=A dance show.;How much is admission?=It is free.
+Climate workshop|recycle wind solar bike forest|What did you measure?=Car journeys.;How did you collect data?=With a survey.;Who took part?=Forty families.;What do you suggest?=Walking to school.
+Future lab|robot planet space computer station|What failed?=The camera.;Why?=Dust covered it.;How did you fix it?=We activated a brush.;What did you see next?=A rock formation.
+9
+Exchange meeting|flag school camera book museum|Where are you from?=Poland.;How long will you stay?=One term.;What are you interested in?=Local history.;Which place shall we visit?=The archaeology museum.
+Study skills lab|book clock computer board message|What is your main difficulty?=Remembering dates.;How do you revise?=With flashcards.;How often?=Every other day.;What changed?=My scores improved.
+Character workshop|curly glasses person camera heart|How will I recognise her?=Look for round glasses.;What is she like?=Quite determined.;How do you know?=She never gives up.;How long have you known her?=Since primary school.
+Career visit|clinic school computer city home|What is your occupation?=I design buildings.;Where are you based?=In Ankara.;Who do you work with?=Engineers.;What do you enjoy most?=Solving design problems.
+Community day|house city recycle basket bike|What can we borrow?=Household tools.;Where are they kept?=Near the entrance.;How do we register?=Write your flat number.;When must we return them?=Within a week.
+Local food walk|city forest basket soup plate|Where do you buy herbs?=At the village market.;How do you preserve them?=I dry them.;Which dish uses mint?=Lentil soup.;Who taught you?=My grandfather.
+Wildlife forum|turtle forest bird recycle solar|Which species is at risk?=Sea turtles.;What attracts them inland?=Bright signs.;When should cafés switch them off?=After sunset.;How can we check progress?=Count tracks on the sand.
+Film festival|camera computer phone robot music|What is your film about?=A future city.;Who plays the hero?=My classmate.;How did you create the voice?=With software.;What will you change?=The ending.
+10
+Education forum|school forest book computer board|What do you propose?=An outdoor laboratory.;Which subjects will it combine?=Biology and maths.;How will you record growth?=With weekly graphs.;Who will supervise?=The science teacher.
+Research seminar|computer phone book board message|What was inaccurate?=The reference.;How did you notice?=I checked the article.;Who wrote it?=A local historian.;What should we do next?=Correct the slide.
+Health workshop|heart bike apple clock juice|What goal did you set?=Walking regularly.;How often?=Twice a week.;Where do you walk?=Along the river.;What difference has it made?=I sleep better.
+Design exhibition|house art book computer city|What is the main constraint?=Limited space.;Who shares the room?=Three generations.;How can we divide it?=Use a movable shelf.;When do we need more space?=During family gatherings.
+Transport forum|tram bus bike city clock|Which route is accessible?=The riverside route.;How much is the fare?=Twenty liras.;How long is the journey?=Half an hour.;Where should we get off?=At the theatre.
+Heritage evening|flag plate post camera music|Which tradition did you choose?=Sunday lunch.;Who shared the recipe?=My grandmother.;Why has it changed?=Some ingredients are unavailable.;What stayed the same?=The family gathering.
+Sustainability fair|solar wind forest recycle bike|What did you compare?=Surface temperatures.;Where was it coolest?=Under trees.;When were readings taken?=At midday.;What is your recommendation?=Plant drought-resistant trees.
+Space research day|station space planet robot solar|What is the robot for?=Repairing satellites.;What went wrong?=It lost stability.;How did you adapt it?=We added a second arm.;What will you measure next?=Energy consumption.
+11
+Career interviews|computer clinic school solar city|Which position interests you?=The engineering internship.;What qualifies you?=A degree in physics.;When could you start?=In June.;Who could provide a reference?=My tutor.
+Skills showcase|camera music art bike book|What have you taken up?=Photography.;How did you learn?=Through workshops.;What was hardest?=Working in low light.;Whose advice helped most?=My tutor’s.
+Community support|house clinic weather post heart|What happened to your shop?=It flooded.;Where are you working now?=At the market.;How soon can you return?=In a month.;What could I do?=Help sort the books.
+Life stories|book camera music clock message|When did you retire?=Last spring.;What inspired your podcast?=Old recordings.;Who edits it?=My granddaughter.;How often do you publish?=Monthly.
+Memory walk|bus house camera clock city|How did you use to travel?=By ferry.;What replaced it?=A bridge.;What did you miss?=Talking to passengers.;How did you reconnect?=We organised breakfasts.
+Peer support|heart message post phone person|Why were you upset?=I felt left out.;Who did you talk to?=My closest friend.;What did she suggest?=Explaining my feelings.;How did that go?=We made peace.
+Heritage tour|flag house museum camera basket|Which town are we visiting?=Safranbolu.;Why is it famous?=Its historic houses.;How will we get there?=By coach.;What should we pack?=Comfortable shoes.
+Athletics meet|football bike clock heart juice|Which event did you enter?=The relay.;How long did you train?=Six months.;Who ran last?=Our captain.;What was the result?=We came second.
+Friendship forum|message heart post phone camera|Who do you turn to?=My friend Eda.;What makes her special?=Her honesty.;How did you meet?=We shared a desk.;When did you last talk?=This morning.
+Community forum|school message recycle heart book|Which rule changed?=The cleaning duty.;Why was it unfair?=Only newcomers cleaned.;Who proposed a change?=A volunteer.;How does it work now?=We rotate shifts.
+12
+Live music day|music phone camera computer message|Which genre do you prefer?=Jazz.;What appeals to you?=Improvisation.;Where do you hear it live?=At a local café.;How often?=Once a month.
+Trust workshop|heart message phone camera post|Why did you remove it?=I lacked permission.;Whose picture was it?=My friend’s.;How did she respond?=She accepted my apology.;What will you do differently?=Ask before posting.
+Access forum|school book board computer message|What prevented participation?=Missing captions.;Who raised the issue?=The council.;How did you respond?=We arranged live text.;What was the outcome?=More students joined.
+Film premiere|camera music phone post clock|What is being released?=A documentary.;When is the premiere?=Friday.;Where is the discussion?=Online.;How do we join?=Use the emailed link.
+Psychology seminar|heart phone book clock computer|What did you test?=The effect of notifications.;How many rounds?=Two.;Where were the phones later?=In a drawer.;What else might explain the result?=Practice.
+Help exchange|message phone house bike basket|Could you lend me a bike?=For how long?;Would two days be possible?=Sorry, I need it tomorrow.;How about this afternoon?=That would work.;Where can I collect it?=At my office.
+News desk|camera phone computer message post|What did the photo show?=A flood.;Who shared it?=An anonymous user.;How did you verify it?=I searched the archive.;When was it taken?=Five years ago.
+Energy forum|solar wind house computer recycle|Which option did you choose?=Solar power.;Why did you reject wind?=It peaks too late.;When is demand highest?=At noon.;How will you monitor savings?=By comparing bills.
+Innovation fair|robot computer phone camera solar|What does the device do?=It translates speech.;Where was it tested?=In a museum.;What went wrong?=It missed cultural meaning.;Who helped improve it?=Local speakers.
+Guest evening|post clock house plate juice|When should I arrive?=Around seven.;What should I bring?=A small dessert.;How formal is it?=Casual clothes are fine.;Where shall I leave my coat?=By the door.
+6c
+Welcome committee|school board message book clock|What did you miss?=The morning announcement.;Why was it unclear?=The hall was too noisy.;Where can I read it?=On the noticeboard.;Who updates the board?=Our school club.
+Group project day|computer book board school clock|When is our assignment due?=On the eleventh.;Which task comes first?=Planning the model.;What materials shall I bring?=Paper and glue.;Who will present it?=Our group leader.
+Team spirit day|football heart clinic person message|What happened at practice?=I hurt my ankle.;Who stayed with you?=My teammate.;How did you get home?=My father picked me up.;What did you do afterwards?=I sent a thank-you note.
+Home design challenge|house computer art book city|Why do we need a desk?=Dad works from home.;Where could it fit?=In the hall.;What can we reuse?=The old door.;How much will it cost?=Very little.
+Street arts festival|city bike music bus camera|Where are the actors now?=In the square.;Why did they move?=They were blocking the path.;How can we get there?=Take the tram.;When is the next show?=At four.
+International supper|plate flag soup juice basket|Which dish shall we serve first?=Lentil soup.;Who is making dessert?=Our Austrian guest.;What does she need?=Flour and eggs.;Why are you writing labels?=To list the ingredients.
+Eco camp|bag forest recycle bird weather|Why are we moving camp?=A bird is nesting nearby.;Where can we put our tents?=In the field.;What should we use to watch birds?=Binoculars.;When do we leave?=Before sunset.
+Weather lab|weather planet station computer space|What are you tracking?=A snowstorm.;Where did it begin?=Over the sea.;How often do you receive images?=Every six hours.;Who sends the forecast?=Our weather team.

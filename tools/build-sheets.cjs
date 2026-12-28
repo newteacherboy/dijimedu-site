@@ -44,7 +44,7 @@ for(const book of new Set(decks.map(d=>d.book))){
   grid+=tile(entries[0].u,label,cover(a));
   for(const {id,t,u,name,tip,qs} of entries){
    const words=group.flatMap(d=>d.words.filter(w=>w[2]&&!/[.!?]$/.test(w[0])).slice(0,single?5:2)).slice(0,6);
-   const desc=t+' için '+qs.length+' soruluk cevap anahtarlı örneği inceleyin. '+(single?'Odak noktası: '+a.topic+'.':group.map(d=>d.title).join(' • ')+'.')+' PDF veya düzenlenebilir Word dosyasını ücretsiz indirin.';
+   const desc=t+' için '+(id==='mixed'?'50':qs.length)+' soruluk cevap anahtarlı örneği inceleyin. '+(single?'Odak noktası: '+a.topic+'.':group.map(d=>d.title).join(' • ')+'.')+' PDF veya düzenlenebilir Word dosyasını ücretsiz indirin.';
    const q=qs[0],wrong=q.choices.find(x=>x!==q.answer);
    const lesson={
     enTr:'“'+q.en+'” sözcüğünü bir kartın önüne yaz. Arkasına “'+q.tr+'” yazıp kartı ters çevir. Bir dakika sonra İngilizcesini hatırlıyor musun?',
@@ -63,7 +63,7 @@ for(const book of new Set(decks.map(d=>d.book))){
    ${group.map(d=>`<section class="example"><b>${e(d.title)} · ${e(d.topic)}</b><p>${e(d.example||d.words[0][0])} <span>→ ${e(d.translation||d.words[0][1])}</span></p>${e(d.prompt||'Kelimeyi önce dinle, sonra tekrar et.')}</section>`).join('')}
    ${model?'<p><a href="https://tymm.meb.gov.tr/">Türkiye Yüzyılı Maarif Modeli</a> kapsamında '+e(a.title)+' temasını işlerken öğrencilerden “'+e(a.words[0][0])+'” ve “'+e(a.words[1][0])+'” ifadelerini kendi çevrelerinden bir örnekle anlatmalarını isteyin. Bu materyal DijiMedu tarafından ek çalışma için hazırlanmıştır.</p>':''}
    <h2>Kelime kartları</h2><div class="grid">${(words.length?words:a.words.slice(0,4)).map(([en,tr,src])=>`<figure>${src?'<img loading="lazy" src="'+src+'" alt="'+e(en+' – '+tr)+'">':''}<b>${e(en)}</b><span>${e(tr)}</span></figure>`).join('')}</div>
-   <h2>${e(name)} nasıl çözülür?</h2><p>${tip}</p><div class="grid">${qs.slice(0,3).map(card).join('')}</div>
+   <h2>${e(name)} nasıl çözülür?</h2><p>${id==="mixed"?"12 bölümde görsel eşleştirme, kelime, yazım, boşluk doldurma, test, çeviri, diyalog, okuma, doğru-yanlış, tablo ve yazma etkinlikleri. Aşağıdaki üç alıştırma ısınma içindir.":tip}</p><div class="grid">${qs.slice(0,3).map(card).join('')}</div>
    <details class="example"><summary>İlk sorunun çözümü ve kısa sınıf etkinliği</summary><p>${e(lesson)}</p></details>
    <section id="sheet" data-book="${book}" data-units="${nums}" data-type="${id}"><h2>Çalışma kâğıdını incele ve indir</h2><details><summary>Konuları ve soru türlerini değiştir</summary><div id="options"></div></details><p id="state" role="status">Ön izleme hazırlanıyor…</p><div id="proof"></div><div class="actions"><button id="pdf" disabled>PDF indir</button><button id="doc" disabled>Word indir</button></div></section>
    <aside><img src="/papi-head.png" alt="Papi"><h2>Kendi çalışma kâğıdını hazırla</h2><p>DijiMedu öğretmen panelinde İçerik Oluştur bölümünden temaları birleştir, soru türlerini seç ve yeni bir ödev hazırla.</p><a id="app" href="https://app.dijimedu.com/ingilizce/">Öğretmen panelini aç →</a></aside>

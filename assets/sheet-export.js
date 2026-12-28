@@ -40,21 +40,26 @@ function zip(files){
  const n=Object.keys(files).length;
  return new Blob([...body,...dir,long(0x06054b50),long(0),short(n),short(n),long(new Blob(dir).size),long(pos),short(0)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})
 }
-function word(groups){
+function word(groups,mixed=false){
  const ns='http://schemas.openxmlformats.org/',rel=ns+'officeDocument/2006/relationships',rels=s=>'<Relationships xmlns="'+ns+'package/2006/relationships">'+s+'</Relationships>';
  const f={'[Content_Types].xml':'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>','_rels/.rels':rels('<Relationship Id="main" Type="'+rel+'/officeDocument" Target="word/document.xml"/>')};
  let xml='',links='',id=0;
  for(const [i,rows] of groups.entries()){
-  if(i)xml+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
-  for(const {s,img,big} of rows){
+  if(i&&!mixed)xml+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+  for(const {s,img,big,icons} of rows){
    let drawing='';
-   if(img){
+   for(const icon of icons||(img?[{img}]:[])){
+    const img=icon.img;
+    if(icons)drawing+='<w:r><w:t xml:space="preserve">  '+icon.n+'. (    ) </w:t></w:r>';
     id++;f['word/media/'+id+'.jpg']=jpg(img);links+='<Relationship Id="r'+id+'" Type="'+rel+'/image" Target="media/'+id+'.jpg"/>';
-    drawing=`<w:r><w:drawing><wp:inline><wp:extent cx="730000" cy="730000"/><wp:docPr id="${id}" name="Resim ${id}"/><a:graphic><a:graphicData uri="${ns}drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${id}" name="Resim"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="r${id}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="730000" cy="730000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+    drawing+=`<w:r><w:drawing><wp:inline><wp:extent cx="730000" cy="730000"/><wp:docPr id="${id}" name="Resim ${id}"/><a:graphic><a:graphicData uri="${ns}drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${id}" name="Resim"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="r${id}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="730000" cy="730000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
    }
-   xml+='<w:p><w:pPr><w:keepLines/><w:spacing w:after="120"/></w:pPr>'+drawing+'<w:r><w:rPr>'+(big?'<w:b/><w:color w:val="BC2644"/><w:sz w:val="26"/>':'<w:sz w:val="22"/>')+'</w:rPr><w:t xml:space="preserve">'+esc(s)+'</w:t></w:r></w:p>';
+   if(icons)drawing=drawing.replaceAll('730000','520000');
+   const next=mixed&&big&&rows[0].s===s&&i?'<w:pageBreakBefore/>':'';
+   xml+='<w:p><w:pPr>'+(mixed&&big?'<w:keepNext/>':'')+'<w:keepLines/>'+next+'<w:spacing w:after="'+(mixed?[210,175,295,255,150][i]:120)+'"/></w:pPr>' +drawing+'<w:r><w:rPr>'+(big?'<w:b/><w:color w:val="BC2644"/><w:sz w:val="26"/>':'<w:sz w:val="22"/>')+'</w:rPr><w:t xml:space="preserve">'+esc(s)+'</w:t></w:r></w:p>';
   }
  }
+ if(mixed)xml=xml.replaceAll('BC2644','12645E').replaceAll('w:val="26"','w:val="24"');
  f['word/_rels/document.xml.rels']=rels(links);
  f['word/document.xml']=`<w:document xmlns:w="${ns}wordprocessingml/2006/main" xmlns:r="${rel}" xmlns:wp="${ns}drawingml/2006/wordprocessingDrawing" xmlns:a="${ns}drawingml/2006/main" xmlns:pic="${ns}drawingml/2006/picture"><w:body>${xml}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:right="800" w:bottom="720" w:left="800"/></w:sectPr></w:body></w:document>`;
  return zip(f)
@@ -101,15 +106,50 @@ async function main(){
  const {book,units,type}=$('sheet').dataset;
  const res=await fetch('/assets/sheets-'+book+'.json');if(!res.ok)throw Error();
  const ds=await res.json(),check=(n,v,t,on)=>'<label><input type="checkbox" name="'+n+'" value="'+v+'" '+(on?'checked':'')+'>'+esc(t)+'</label>';
- $('options').innerHTML='<h3>Konular</h3>'+ds.map(d=>check('unit',d.unit,d.unit+'. '+d.title,units.split(',').includes(String(d.unit)))).join('')+'<h3>Soru türleri</h3>'+Object.entries(kinds).map(([id,[t]])=>check('kind',id,t,type===id)).join('')+'<p><label>Soru sayısı <input type="number" id="count" min="1" max="60" value="10"></label><button id="make">Ön izlemeyi yenile</button></p>';
+ $('options').innerHTML='<h3>Konular</h3>'+ds.map(d=>check('unit',d.unit,d.unit+'. '+d.title,units.split(',').includes(String(d.unit)))).join('')+'<h3>Soru türleri</h3>'+Object.entries(kinds).map(([id,[t]])=>check('kind',id,t,type===id)).join('')+'<p><label>Soru sayısı <input type="number" id="count" min="1" max="60" value="'+(type==='mixed'?50:10)+'"></label><button id="make">Ön izlemeyi yenile</button></p>';
  const values=n=>Array.from(document.querySelectorAll('input[name='+n+']:checked'),i=>i.value);
- let run=0;
+ let run=0,resources;
+ async function loadMixed(){
+  async function asset(path,json=false){
+   const response=await fetch('/assets/'+path);
+   if(!response.ok)throw Error(path);
+   return json?response.json():response.text();
+  }
+  const [m,a,b,base]=await Promise.all([import('./sheet-mixed.mjs'),asset('sheet-stories.txt'),asset('sheet-scenes.txt'),book==='6c'?asset('sheets-6.json',true):null]);
+  return {m,stories:m.parse(a),scenes:m.parse(b),base};
+ }
  function clear(){run++;$('doc').disabled=$('pdf').disabled=true;$('proof').replaceChildren();$('state').textContent='Seçimlerin için ön izlemeyi yenile.'}
- $('options').oninput=ev=>{clear();const el=ev.target;if(el.name==='kind'&&el.checked)document.querySelectorAll('input[name=kind]').forEach(i=>{if(i!==el&&(el.value==='mixed'||i.value==='mixed'))i.checked=false})};
+ $('options').oninput=ev=>{
+  clear();
+  const el=ev.target;
+  if(el.name!=='kind'||!el.checked)return;
+  const mixed=el.value==='mixed';
+  if(mixed)$('count').value=50;
+  else if(values('kind').includes('mixed')&&$('count').value==='50')$('count').value=10;
+  document.querySelectorAll('input[name=kind]').forEach(i=>{
+   if(i!==el&&(mixed||i.value==='mixed'))i.checked=false;
+  });
+ };
  async function build(){
   clear();const current=run,selected=ds.filter(d=>values('unit').includes(String(d.unit))),types=values('kind'),count=Number($('count').value),state=$('state');
   if(!selected.length||!types.length||!Number.isInteger(count)||count<1||count>60){state.textContent='Konu, soru türü ve 1–60 arasında bir soru sayısı seç.';return}
   state.textContent='Sayfalar hazırlanıyor…';
+  if(types.includes('mixed')&&count===50){
+   try{
+    const {m,stories,scenes,base}=await(resources??=loadMixed());
+    if(current!==run)return;
+    const {canvases,groups}=m.renderMixed(m.make(selected,stories,scenes,base));
+    $('proof').replaceChildren(...canvases);
+    state.textContent='50 soru · 12 etkinlik · 4 öğrenci sayfası + ayrı cevap anahtarı. Sayfaları yana kaydır.';
+    $('pdf').onclick=()=>download(pdf(canvases),'pdf');
+    $('doc').onclick=()=>download(word(groups,true),'docx');
+    $('doc').disabled=$('pdf').disabled=false;
+   }catch(err){
+    resources=null;console.error(err);
+    if(current===run)state.textContent='50 soruluk çalışma yüklenemedi. Ön izlemeyi yenile.';
+   }
+   return;
+  }
   const p=pool(selected),qs=choose(p,selected,count,types);
   if(qs.length&&qs.some(q=>!q.choices.includes(q.answer)))throw Error('Cevap eksik');
   if(!qs.length||selected.some(d=>!qs.some(q=>q.unit===d.unit))||!types.includes('mixed')&&types.some(t=>!qs.some(q=>q.type===t))){state.textContent='Bu seçimle tüm konular ve soru türleri temsil edilemiyor. Soru sayısını artır veya türü değiştir.';return}
