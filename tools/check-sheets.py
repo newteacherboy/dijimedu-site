@@ -5,6 +5,17 @@ from docx import Document
 import fitz,zipfile
 with sync_playwright() as pw:
  b=pw.chromium.launch(args=['--no-sandbox'])
+ import json
+ covers=Path('assets/sheet-covers')
+ covers.mkdir(exist_ok=True)
+ cover=b.new_page(viewport={'width':960,'height':540})
+ cover.goto(Path('tools/sheet-covers.html').resolve().as_uri())
+ cover.evaluate("document.images[0].decode()")
+ for catalog in Path('assets').glob('sheets-*.json'):
+  for d in json.loads(catalog.read_text()):
+   cover.evaluate('d=>update(d)',{k:d[k] for k in ('grade','book','unit','title')})
+   cover.screenshot(path=covers/(d['book']+'-'+str(d['unit'])+'.jpg'),quality=89)
+ cover.close()
  page=b.new_page(viewport={'width':390,'height':844})
  def serve(route):
   if urlparse(route.request.url).hostname!='dijimedu.com':return route.continue_()

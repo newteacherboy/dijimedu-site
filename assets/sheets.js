@@ -33,7 +33,8 @@ function pool(ds){
 }
 function choose(p,ds,n,types){
  const ts=types.includes('mixed')?Q.types.map(t=>t.id):types;
- return Q.takeTyped(p,ds.map(d=>d.unit),n,ts).map(q=>({...q,hint:['missing','scramble'].includes(q.type)?q.tr:q.hint}));
+ const set=Q.takeTyped(p,ds.map(d=>d.unit),n,ts).map(q=>({...q,hint:['missing','scramble'].includes(q.type)?q.tr:q.hint}));
+ return Q.printable(set).blocks.flatMap(b=>b.kind==='match'?b.questions.map(q=>({...q,choices:b.choices})):b);
 }
 function lines(q){
  return [q.instruction,q.prompt,q.hint].filter(Boolean).join(' · ')

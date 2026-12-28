@@ -19,7 +19,7 @@ function publish(u,t,d,img,body,article=false){
 let home='';
 for(const book of new Set(decks.map(d=>d.book))){
  const ds=decks.filter(d=>d.book===book),g=ds[0].grade,grade=g+'. Sınıf'+(book.endsWith('c')?' ÇYD':'')+' İngilizce',kind=['4','7','8','11','12'].includes(book)?'Ünite':g===1?'Konu':'Tema';
- const hub=base+slug(grade)+'/',cover=d=>'/assets/topic-art/game-'+(book==='6c'?'6':book)+'-'+d.unit+'.webp';
+ const hub=base+slug(grade)+'/',cover=d=>'/assets/sheet-covers/'+book+'-'+d.unit+'.jpg';
  const model=['2','3','5','6','9','10'].includes(book);
  for(const d of ds){
   const rows=[...d.words,...(bank[book+'-'+d.unit]||[])];
@@ -32,7 +32,7 @@ for(const book of new Set(decks.map(d=>d.book))){
  const half=Math.ceil(ds.length/2);
  const groups=[...ds.map(d=>[d]),...ds.slice(1).map((d,i)=>[ds[i],d]),ds.slice(0,half),ds.slice(half),ds];
  for(const group of groups){
-  const a=group[0],single=group.length===1,nums=group.map(d=>d.unit),label=single?a.unit+'. '+kind+' '+a.title:nums.join(', ')+'. '+kind+' Genel Tekrar';
+  const a=group[0],single=group.length===1,nums=group.map(d=>d.unit),label=single?a.unit+'. '+kind+' '+a.title:(nums.length===2?nums.join('. ve '):nums[0]+'–'+nums.at(-1))+'. '+kind+' Genel Tekrar';
   const p=pool(group),entries=[];
   for(const [id,[name,tip]] of Object.entries(kinds)){
    const qs=choose(p,group,Math.max(10,group.length),[id]);
@@ -45,12 +45,26 @@ for(const book of new Set(decks.map(d=>d.book))){
   for(const {id,t,u,name,tip,qs} of entries){
    const words=group.flatMap(d=>d.words.filter(w=>w[2]&&!/[.!?]$/.test(w[0])).slice(0,single?5:2)).slice(0,6);
    const desc=t+' için '+qs.length+' soruluk cevap anahtarlı örneği inceleyin. '+(single?'Odak noktası: '+a.topic+'.':group.map(d=>d.title).join(' • ')+'.')+' PDF veya düzenlenebilir Word dosyasını ücretsiz indirin.';
+   const q=qs[0],wrong=q.choices.find(x=>x!==q.answer);
+   const lesson={
+    enTr:'“'+q.en+'” sözcüğünü bir kartın önüne yaz. Arkasına “'+q.tr+'” yazıp kartı ters çevir. Bir dakika sonra İngilizcesini hatırlıyor musun?',
+    trEn:'“'+q.tr+'” ifadesini İngilizce söyle. Bir arkadaşından “'+q.en+'” ile “'+wrong+'” sözcüklerini karışık sırayla okumasını iste. Doğru olanı duyduğunda elini kaldır.',
+    missing:'“'+q.prompt+'” içinde boş bırakılan yere “'+q.answer+'” gelir. “'+q.en+'” kelimesini başka bir harfini gizleyerek tekrar yaz ve arkadaşına sor.',
+    scramble:'“'+q.prompt+'” harflerini küçük kâğıtlara yaz. “'+q.tr+'” anlamını veren “'+q.en+'” kelimesini oluştur. Kullanmadığın harf kaldı mı?',
+    picture:'İlk görselin karşılığı “'+q.en+'” ('+q.tr+'). “'+wrong+'” seçeneğini anlatan yeni bir görsel çiz. İki resmin hangi ayrıntılarda farklı olduğunu söyle.',
+    matchImage:'İlk iki resim için “'+q.en+'” ve “'+(qs[1]||q).en+'” etiketlerini hazırla. Etiketlerin yerini değiştirip arkadaşından doğru resimlere taşımasını iste.',
+    matchText:'“'+q.en+'” ile “'+(qs[1]||q).en+'” için iki ayrı kart hazırla. “'+(qs[1]||q).tr+'” ve “'+q.tr+'” anlamlarını başka kartlara yazıp doğru çiftleri bul.',
+    sentence:'“'+q.en+'” cümlesinin Türkçesi “'+q.tr+'” şeklindedir. İngilizcesini kapatıp yalnızca Türkçe karşılığına bakarak cümleyi yeniden kur.',
+    blank:'“'+q.prompt+'” cümlesinde “'+q.answer+'” sözcüğünü yerine koy. Tam cümleyi “'+q.tr+'” anlamıyla karşılaştır.',
+    mixed:'İlk sorudaki “'+q.en+'” ifadesini bir arkadaşına anlat. Arkadaşın “'+q.tr+'” karşılığını bulunca rolleri değiştirin.'
+   }[id];
    const body=`<p>${link(hub,grade+' arşivi')}</p><div class="links">${entries.filter(x=>x.id!==id).map(x=>link(x.u,x.name)).join('')}</div>
    <h2>${e(a.title)}${single?'':' ve diğer konular'} için derse hazırlık</h2>
    ${group.map(d=>`<section class="example"><b>${e(d.title)} · ${e(d.topic)}</b><p>${e(d.example||d.words[0][0])} <span>→ ${e(d.translation||d.words[0][1])}</span></p>${e(d.prompt||'Kelimeyi önce dinle, sonra tekrar et.')}</section>`).join('')}
    ${model?'<p><a href="https://tymm.meb.gov.tr/">Türkiye Yüzyılı Maarif Modeli</a> kapsamında '+e(a.title)+' temasını işlerken öğrencilerden “'+e(a.words[0][0])+'” ve “'+e(a.words[1][0])+'” ifadelerini kendi çevrelerinden bir örnekle anlatmalarını isteyin. Bu materyal DijiMedu tarafından ek çalışma için hazırlanmıştır.</p>':''}
    <h2>Kelime kartları</h2><div class="grid">${(words.length?words:a.words.slice(0,4)).map(([en,tr,src])=>`<figure>${src?'<img loading="lazy" src="'+src+'" alt="'+e(en+' – '+tr)+'">':''}<b>${e(en)}</b><span>${e(tr)}</span></figure>`).join('')}</div>
    <h2>${e(name)} nasıl çözülür?</h2><p>${tip}</p><div class="grid">${qs.slice(0,3).map(card).join('')}</div>
+   <details class="example"><summary>İlk sorunun çözümü ve kısa sınıf etkinliği</summary><p>${e(lesson)}</p></details>
    <section id="sheet" data-book="${book}" data-units="${nums}" data-type="${id}"><h2>Çalışma kâğıdını incele ve indir</h2><details><summary>Konuları ve soru türlerini değiştir</summary><div id="options"></div></details><p id="state" role="status">Ön izleme hazırlanıyor…</p><div id="proof"></div><div class="actions"><button id="pdf" disabled>PDF indir</button><button id="doc" disabled>Word indir</button></div></section>
    <aside><img src="/papi-head.png" alt="Papi"><h2>Kendi çalışma kâğıdını hazırla</h2><p>DijiMedu öğretmen panelinde İçerik Oluştur bölümünden temaları birleştir, soru türlerini seç ve yeni bir ödev hazırla.</p><a id="app" href="https://app.dijimedu.com/ingilizce/">Öğretmen panelini aç →</a></aside>
    <script defer src="/assets/sheet-engine.js"></script><script defer src="/assets/sheets.js"></script><script defer src="/assets/sheet-export.js"></script>`;
@@ -60,8 +74,17 @@ for(const book of new Set(decks.map(d=>d.book))){
  home+=tile(hub,grade,cover(ds[0]));
  publish(hub,grade+' Çalışma Kâğıtları',ds.map(d=>d.title).join(' · '),cover(ds[0]),'<h2>Tek konu ve genel tekrar</h2><div class="grid">'+grid+'</div>');
 }
-publish(base,'İngilizce Çalışma Kâğıtları','Sınıfınızı seçin. Kelime quizi, görselli test ve eşleştirme etkinliklerini cevap anahtarıyla indirin.', '/assets/topic-art/game-2-1.webp','<div class="grid">'+home+'</div>');
+publish(base,'İngilizce Çalışma Kâğıtları','Sınıfınızı seçin. Kelime quizi, görselli test ve eşleştirme etkinliklerini cevap anahtarıyla indirin.', '/assets/sheet-covers/2-1.jpg','<div class="grid">'+home+'</div>');
 save('assets/blog-index.json',JSON.stringify(index));
+for(const old of fs.readdirSync('.'+base)){
+ const dir='.'+base+old;
+ if(!fs.statSync(dir).isDirectory())continue;
+ for(const item of fs.readdirSync(dir)){
+  const u=base+old+'/'+item+'/';
+  const file='.'+u+'index.html';
+  if(!urls.has(u)&&fs.existsSync(file)&&read(file).includes('/assets/sheet-export.js'))fs.unlinkSync(file);
+ }
+}
 const sm=read('sitemap.xml').replace(/<url>\s*<loc>https:\/\/dijimedu\.com\/blog\/ingilizce-calisma-kagitlari\/[^<]*<\/loc>\s*<\/url>/g,'');
 save('sitemap.xml',sm.replace('</urlset>',[...urls].map(u=>'<url><loc>'+host+u+'</loc></url>').join('')+'</urlset>'));
 const blog=read('blog/index.html');

@@ -2,7 +2,7 @@ name: Prepare worksheet articles
 on:
   push:
     branches: [content/visual-worksheets]
-    paths: ['tools/build-sheets.cjs', 'tools/sheet-images.json', 'assets/sheet*.js', 'assets/sheets.css', '.github/workflows/worksheet-blog.yml', 'tools/check-sheets.py']
+    paths: ['tools/build-sheets.cjs', 'tools/sheet-images.json', 'assets/sheet*.js', 'assets/sheets.css', '.github/workflows/worksheet-blog.yml', 'tools/check-sheets.py', 'tools/sheet-covers.html']
 permissions:
   contents: write
 jobs:
@@ -16,7 +16,7 @@ jobs:
           python -m playwright install chromium
           python tools/check-sheets.py
       - run: |
-          git add blog/ingilizce-calisma-kagitlari blog/index.html assets/blog-index.json assets/sheets-*.json sitemap.xml
+          git add assets/sheet-covers blog/ingilizce-calisma-kagitlari blog/index.html assets/blog-index.json assets/sheets-*.json sitemap.xml
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

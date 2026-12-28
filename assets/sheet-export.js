@@ -61,7 +61,10 @@ function word(groups){
 }
 async function image(src){
  const img=new Image();img.crossOrigin='anonymous';img.src=src;
- await img.decode();
+ try{await img.decode()}catch(err){
+  if(!src.includes('/256/'))throw err;
+  img.src=src.replace('/256/','/512/');await img.decode()
+ }
  const c=document.createElement('canvas');c.width=c.height=256;
  const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,256,256);
  const k=256/Math.max(img.width,img.height),w=img.width*k,h=img.height*k;
@@ -76,14 +79,14 @@ function render(groups){
    ctx.fillStyle='#192949';ctx.fillRect(0,0,1240,95);ctx.fillStyle='#fff';ctx.font='bold 40px Arial';ctx.fillText('DijiMedu',62,62);ctx.font='26px Arial';ctx.fillText('İNGİLİZCE     /     '+pages.length,946,60);ctx.fillStyle='#455981';ctx.fillText('dijimedu.com   •   İngilizce çalışma kâğıtları',62,1700);y=125
   }
   page();
-  for(const {s,big,img} of rows){
+  for(const {s,big,img,reserve} of rows){
    const font=big?'bold 34px Arial':'30px Arial';ctx.font=font;
    const text=[''];for(const token of s.split(' ')){
     if(ctx.measureText(text.at(-1)+token).width>(img?910:1060))text.push('');
     text[text.length-1]+=token+' ';
    }
    const h=Math.max(img?175:0,42*text.length+36);
-   if(y+h>1650)page();
+   if(y+h+(reserve||0)>1650)page();
    ctx.fillStyle=big?'#ffeff1':'#f3f6fc';ctx.beginPath();ctx.roundRect(55,y,1130,h,18);ctx.fill();
    if(img)ctx.drawImage(img,70,y+10,155,155);
    ctx.fillStyle=big?'#ad1d3a':'#16254a';ctx.font=font;text.forEach((l,i)=>ctx.fillText(l,img?245:83,y+28+(h-42*text.length)/2+42*i));y+=h+15
@@ -108,6 +111,7 @@ async function main(){
   if(!selected.length||!types.length||!Number.isInteger(count)||count<1||count>60){state.textContent='Konu, soru türü ve 1–60 arasında bir soru sayısı seç.';return}
   state.textContent='Sayfalar hazırlanıyor…';
   const p=pool(selected),qs=choose(p,selected,count,types);
+  if(qs.length&&qs.some(q=>!q.choices.includes(q.answer)))throw Error('Cevap eksik');
   if(!qs.length||selected.some(d=>!qs.some(q=>q.unit===d.unit))||!types.includes('mixed')&&types.some(t=>!qs.some(q=>q.type===t))){state.textContent='Bu seçimle tüm konular ve soru türleri temsil edilemiyor. Soru sayısını artır veya türü değiştir.';return}
   const title=selected[0].grade+'. Sınıf '+(book.endsWith('c')?'ÇYD ':'')+'İngilizce · '+types.map(t=>kinds[t][0]).join(' + ');
   const rows=[{s:title,big:true},{s:selected.map(d=>d.unit+'. '+d.title).join(' • ')},{s:'Ad Soyad: _____________________    Tarih: __________'}],key=[{s:'Cevap anahtarı · '+title,big:true}];
@@ -116,13 +120,15 @@ async function main(){
    if(current!==run)return;
    const first=selected.flatMap(d=>d.words).find(w=>w[2]&&!/[.!?]$/.test(w[0])&&!qs.some(q=>q.en===w[0]));
    if(!pictures.some(Boolean)){
-    const icon=await image(first?.[2]||'/papi-head.png').catch(()=>image('/papi-head.png'));
-    rows.push({s:first?'Isınma   •   '+first[0]+'  →  '+first[1]:'Papi ile tekrar   •   '+selected[0].title,img:icon})
+    const icon=first?await image(first[2]).catch(()=>null):null;
+    rows.push({s:icon?'Isınma   •   '+first[0]+'  →  '+first[1]:'Papi ile tekrar   •   '+selected[0].title,img:icon||await image('/papi-head.png')})
    }
    if(current!==run)return;
    qs.forEach((q,i)=>{
+    const match=q.type==='matchText'||q.type==='matchImage';
     const opts=q.choices.map((v,j)=>'ABCD'[j]+') '+v).join('     ');
-    rows.push({s:(i+1)+'. '+lines(q)+'     '+opts,img:pictures[i]});
+    if(match&&q.choices!==qs[i-1]?.choices)rows.push({s:'Eşleştir   •   '+opts,big:true,reserve:q.choices.length*195});
+    rows.push({s:(i+1)+'. '+(match?(q.src?'Görsel':q.en)+'    (     )':lines(q)+'     '+opts),img:pictures[i]});
     key.push({s:(i+1)+'.   '+'ABCD'[q.choices.indexOf(q.answer)]+'  •  '+q.answer})
    });
    const groups=[rows,key],pages=render(groups);$('proof').replaceChildren(...pages);
