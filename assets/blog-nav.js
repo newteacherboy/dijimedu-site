@@ -2,7 +2,7 @@
    Veri: /assets/blog-index.json (tools/build-blog-index.py üretir). */
 (function () {
   "use strict";
-  var DATA_URL = "/assets/blog-index.json?v=20261228-ready";
+  var DATA_URL = "/assets/blog-index.json?v=20261229-exam-guides";
   var data = null, loading = null;
 
   function load() {
@@ -73,7 +73,7 @@
     panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "Tüm blog yazıları");
     panel.innerHTML = '<div class="bn-panel-inner"><div class="bn-panel-head"><strong>Tüm yazılar</strong><button type="button" class="bn-close" aria-label="Menüyü kapat">✕</button></div>' +
       '<label class="bn-field"><span class="bn-sr">Blogda ara</span><input type="search" placeholder="Konu ara: past simple, saatler, LGS…" autocomplete="off"></label><div class="bn-panel-results" aria-live="polite"></div>' +
-      '<div class="bn-cats"><p class="bn-loading">Yazılar yükleniyor…</p></div><a class="bn-all" href="/blog/">Blog ana sayfası →</a></div>';
+      '<div class="bn-cats"><p class="bn-loading">Yazılar yükleniyor…</p></div><a class="bn-all" href="/blog/">Blog ana sayfası →</a><a class="bn-all" href="https://app.dijimedu.com/yardim/">Yardım →</a></div>';
     document.body.appendChild(panel);
     var input = panel.querySelector("input"), out = panel.querySelector(".bn-panel-results");
     input.addEventListener("input", function () { load().then(function () { out.innerHTML = resultsHtml(search(input.value, 8), input.value); }); });
