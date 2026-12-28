@@ -1,0 +1,33 @@
+.grade-picker{box-sizing:border-box;margin:16px 0;padding:clamp(12px,2vw,20px);background:#fff;color:#192d53;border:1px solid #d9e2f6;border-radius:20px;box-shadow:0 5px 18px #193b7409;font:600 16px/1.4 system-ui,sans-serif}
+.grade-picker strong{display:block;margin-bottom:10px;font-size:18px}
+.grade-picker .grade-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:8px}
+.grade-picker .grade-row>*{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;margin:0;padding:6px;border:1px solid #d2defb;background:#f1f5ff;color:#294790;border-radius:12px;font:700 15px/1.3 system-ui,sans-serif;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.grade-picker .grade-row .cyd{background:#effbf8;color:#096659;border-color:#ade7db}
+.grade-picker .grade-row :is([aria-pressed=true],[aria-current=page]){background:#2949af;color:#fff;border-color:#2949af}
+.grade-picker :focus-visible{outline:3px solid #d54b12;outline-offset:2px}
+.grade-picker .grade-results:not(:empty){margin-top:16px;padding-top:12px;border-top:1px solid #d9e2f6}
+.grade-picker .grade-results .grade-row{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.grade-picker .sheet-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.grade-picker .sheet-tools>*{flex:1 1 185px;min-width:0;max-width:100%;font:inherit}
+.grade-picker .sheet-tools :is(select,input){background:white;border:1px solid #afbedb;border-radius:10px;padding:10px;color:inherit;height:46px}
+.grade-picker .sheet-tools button{background:#2949af;color:white;padding:10px;border:none;border-radius:10px;min-height:44px;cursor:pointer}
+.grade-picker [role=status]{display:block;margin-top:10px;color:#425477;font-size:14px}
+main [hidden]{display:none!important}
+main :is(section[id^="sinif-"],section.archive[id^="g"]){scroll-margin-top:90px}
+@media(max-width:640px){
+.grade-picker .grade-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.grade-picker .grade-row>*{font-size:14px;padding:4px 1px}
+main:has(.sheet-tools) header img,main:has(.grade-picker) header img[src*="sheet-covers"]{display:none}
+}
+main :is(.grade-links,#siniflar.archive,#sinif nav) a[aria-current=true]{background:#2546aa;color:white;outline:2px solid #9ab7ff}
+@media(max-width:640px){
+main:has(.sheet-tools) header p{display:none}
+main:has(.sheet-tools) header h1{margin:6px 0;font-size:24px}
+.grade-picker .sheet-tools input,.grade-picker .sheet-tools select:first-of-type{flex:1 1 45%;font-size:16px}
+.grade-picker .sheet-tools input{flex-grow:2}
+}
+@media(min-width:370px) and (max-width:640px){
+.grade-picker > .grade-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grade-picker .grade-row .cyd{grid-column:span 2}
+}
+@media(hover:hover){.grade-picker .grade-row :is(a,button):hover{outline:2px solid #637fcf;outline-offset:1px}}

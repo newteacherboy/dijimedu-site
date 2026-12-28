@@ -47,7 +47,19 @@
           return '<details class="bn-sub"><summary>' + g + ". Sınıf <span>" + grades[g].length + "</span></summary><ul>" + grades[g].map(function (p) { return '<li><a href="' + esc(p.u) + '"' + (p.u === here ? ' aria-current="page"' : "") + ">" + p.n + ". Ünite · " + esc(p.t.replace(/^İngilizce\s*\d\.\s*Sınıf\s*\d+\.\s*Ünite\s*/i, "").replace(/\s*Kelime Listesi$/i, "")) + "</a></li>"; }).join("") + "</ul></details>";
         }).join("");
       } else {
-        body = "<ul>" + posts.map(function (p) { return '<li><a href="' + esc(p.u) + '"' + (p.u === here ? ' aria-current="page"' : "") + ">" + esc(p.t) + "</a></li>"; }).join("") + "</ul>";
+        // Keep the category landing page accessible above its grade groups.
+        var groups = {};
+        posts.forEach(function (p) {
+          var grade = p.u.match(/(?:^|[/-])(1[0-2]|[1-9])-sinif(?:[/-]|$)/);
+          var level = p.u.match(/konu-anlatimi\/([ab][12])\//);
+          var key = grade ? grade[1] + ". sınıf" + (/-cyd[-/]/.test(p.u) ? " ÇYD" : "") : level ? level[1].toUpperCase() : "";
+          if (posts.length < 20) key = "";
+          (groups[key] = groups[key] || []).push(p);
+        });
+        body = Object.keys(groups).sort(function (a,b) { return a.localeCompare(b, "tr", {numeric:true}); }).map(function (key) {
+          var list = "<ul>" + groups[key].map(function (p) { return '<li><a href="' + esc(p.u) + '"' + (p.u === here ? ' aria-current="page"' : "") + ">" + esc(p.t) + "</a></li>"; }).join("") + "</ul>";
+          return key ? '<details class="bn-sub"><summary>' + esc(key) + ' <span>' + groups[key].length + '</span></summary>' + list + '</details>' : list;
+        }).join("");
       }
       return '<details class="bn-cat" data-cat="' + c.id + '"><summary>' + esc(c.name) + " <span>" + posts.length + "</span></summary>" + body + "</details>";
     }).join("");
