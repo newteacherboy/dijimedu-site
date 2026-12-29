@@ -43,3 +43,5 @@
  function ready(){document.querySelectorAll('[data-dm-analytics-preferences]').forEach(b=>b.addEventListener('click',preferences));if(permitted())start();else if(!option&&!privacy())preferences();}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 })();
+/* Shared blog navigation (not dependent on analytics consent). */
+(function(){if(typeof document==='undefined'||typeof location==='undefined'||!/^\/blog\/(?!$|index\.html$)/.test(location.pathname)||document.querySelector('script[data-dm-blog-shell]'))return;var s=document.createElement('script');s.setAttribute('data-dm-blog-shell','1');s.src='/assets/blog-shell.js?v=20261229-1';document.head.appendChild(s);})();
