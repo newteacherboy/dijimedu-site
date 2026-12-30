@@ -18,6 +18,7 @@
       more:['Diğer','','more']
     };
     const examLinks=[
+      ['Okuma-Yazma Yazılıları','/blog/hazir-ingilizce-yazililari/?program=standart'],
       ['Dinleme Sınavları','/blog/ingilizce-sinavlari/?tur=dinleme'],
       ['Konuşma Sınavları','/blog/ingilizce-sinavlari/?tur=konusma'],
       ['BEP Yazılıları','/blog/hazir-ingilizce-yazililari/?program=bep'],

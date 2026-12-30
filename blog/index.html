@@ -238,7 +238,7 @@ header .brand{background-size:800px auto;background-position:1.5% 0}
 <aside><a href="/blog/"><i aria-hidden="true">🧭</i><span>Keşfet</span></a>
 <a href="/blog/akilli-tahta-sunumlari/"><i aria-hidden="true">📽️</i><span>Akıllı Tahta Sunumları</span></a>
 <details id="exams"><summary><i aria-hidden="true">📋</i>Yazılılar</summary>
-<div><button type="button" class="exams-back">← Yazılılar menüsünden dön</button><a href="/blog/ingilizce-sinavlari/?tur=dinleme"><i aria-hidden="true">🎧</i><span>Dinleme Sınavları</span></a>
+<div><button type="button" class="exams-back">← Yazılılar menüsünden dön</button><a href="/blog/hazir-ingilizce-yazililari/?program=standart"><i aria-hidden="true">📖</i><span>Okuma-Yazma Yazılıları</span></a><a href="/blog/ingilizce-sinavlari/?tur=dinleme"><i aria-hidden="true">🎧</i><span>Dinleme Sınavları</span></a>
 <a href="/blog/ingilizce-sinavlari/?tur=konusma"><i aria-hidden="true">🎤</i><span>Konuşma Sınavları</span></a>
 <a href="/blog/hazir-ingilizce-yazililari/?program=bep"><i aria-hidden="true">📘</i><span>BEP Yazılıları</span></a>
 <a href="/blog/hazir-ingilizce-yazililari/?program=cyd"><i aria-hidden="true">🌍</i><span>Çoklu Yabancı Dil</span></a>
@@ -376,7 +376,8 @@ function openSheet(name,trigger){
   content=(themes.some(t=>t.g===grade&&t.board)?menuRow(root+'akilli-tahta-sunumlari/'+grade+'-sinif/',grade+'. sınıf sunumları','board','Seçili sınıfın temaları',grade):'')+menuRow(root+'akilli-tahta-sunumlari/','Tüm sınıfların sunumları','board');
  }else if(name==='exams'){
   title='İngilizce Yazılıları';
-  content=menuRow(root+'hazir-ingilizce-yazililari/','Hazır yazılılar','exams','PDF ve Word dosyaları')+
+  content=menuRow(root+'hazir-ingilizce-yazililari/?program=standart','Okuma-Yazma Yazılıları','exams','PDF ve Word dosyaları')+
+  menuRow(root+'hazir-ingilizce-yazililari/','Hazır yazılılar','exams','PDF ve Word dosyaları')+
   menuRow(root+'ingilizce-sinavlari/?tur=dinleme','Yeni Sistem Dinleme Sınavları','exams','','🎧')+
   menuRow(root+'ingilizce-sinavlari/?tur=konusma','Yeni Sistem Konuşma Sınavları','exams','','🎙')+
   menuRow(root+'hazir-ingilizce-yazililari/?program=bep','BEP Yazılıları','exams','','BEP')+
