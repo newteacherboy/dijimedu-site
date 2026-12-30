@@ -64,6 +64,58 @@ function word(groups,mixed=false){
  f['word/document.xml']=`<w:document xmlns:w="${ns}wordprocessingml/2006/main" xmlns:r="${rel}" xmlns:wp="${ns}drawingml/2006/wordprocessingDrawing" xmlns:a="${ns}drawingml/2006/main" xmlns:pic="${ns}drawingml/2006/picture"><w:body>${xml}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:right="800" w:bottom="720" w:left="800"/></w:sectPr></w:body></w:document>`;
  return zip(f)
 }
+function mixedWord(data,papi){
+ const ns='http://schemas.openxmlformats.org/',rel=ns+'officeDocument/2006/relationships',rels=s=>'<Relationships xmlns="'+ns+'package/2006/relationships">'+s+'</Relationships>';
+ const f={'[Content_Types].xml':'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>','_rels/.rels':rels('<Relationship Id="main" Type="'+rel+'/officeDocument" Target="word/document.xml"/><Relationship Id="core" Type="'+ns+'package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>')}; 
+ let links='<Relationship Id="header" Type="'+rel+'/header" Target="header1.xml"/><Relationship Id="footer" Type="'+rel+'/footer" Target="footer1.xml"/>',id=1;
+ const attrs='xmlns:w="'+ns+'wordprocessingml/2006/main" xmlns:r="'+rel+'" xmlns:wp="'+ns+'drawingml/2006/wordprocessingDrawing" xmlns:a="'+ns+'drawingml/2006/main" xmlns:pic="'+ns+'drawingml/2006/picture"';
+ const font=(s,size=23,bold=false,color='202D43')=>'<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>'+ (bold?'<w:b/>':'')+'<w:color w:val="'+color+'"/><w:sz w:val="'+size+'"/></w:rPr><w:t xml:space="preserve">'+esc(s)+'</w:t></w:r>';
+ const paragraph=(content,after=65,extra='')=>'<w:p><w:pPr><w:spacing w:after="'+after+'" w:line="255" w:lineRule="auto"/>'+extra+'</w:pPr>'+content+'</w:p>';
+ const draw=(rid,n,size)=>'<w:r><w:drawing><wp:inline><wp:extent cx="'+size+'" cy="'+size+'"/><wp:docPr id="'+n+'" name="Görsel '+n+'"/><a:graphic><a:graphicData uri="'+ns+'drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="'+n+'" name="Görsel"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="'+rid+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+size+'" cy="'+size+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+ const picture=(img,size=640000)=>{let n=++id;f['word/media/'+n+'.jpg']=jpg(img);links+='<Relationship Id="r'+n+'" Type="'+rel+'/image" Target="media/'+n+'.jpg"/>';return draw('r'+n,n,size)};
+ const tab=(cells,cols=2,shade='',heights=0)=>{
+  const width=Math.floor(10220/cols);let x='<w:tbl><w:tblPr><w:tblW w:w="10220" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders><w:insideH w:val="single" w:sz="5" w:color="C6D0D8"/><w:insideV w:val="single" w:sz="5" w:color="C6D0D8"/></w:tblBorders><w:tblCellMar><w:top w:w="70" w:type="dxa"/><w:left w:w="95" w:type="dxa"/><w:bottom w:w="70" w:type="dxa"/><w:right w:w="95" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+Array.from({length:cols},()=>'<w:gridCol w:w="'+width+'"/>').join('')+'</w:tblGrid>';
+  for(let i=0;i<cells.length;i+=cols){x+='<w:tr><w:trPr><w:cantSplit/>'+(heights?'<w:trHeight w:val="'+heights+'" w:hRule="atLeast"/>':'')+'</w:trPr>';for(let j=0;j<cols;j++)x+='<w:tc><w:tcPr><w:tcW w:w="'+width+'" w:type="dxa"/><w:vAlign w:val="center"/>'+(shade?'<w:shd w:fill="'+shade+'"/>':'')+'</w:tcPr>'+(cells[i+j]||paragraph(''))+'</w:tc>';x+='</w:tr>'}
+  return x+'</w:tbl>';
+ };
+ f['word/media/papi.jpg']=jpg(papi);const pr=rels('<Relationship Id="papi" Type="'+rel+'/image" Target="media/papi.jpg"/>');
+ f['word/_rels/header1.xml.rels']=pr;f['word/_rels/footer1.xml.rels']=pr;
+ const border='<w:pBdr><w:bottom w:val="single" w:sz="5" w:color="C6D0D8"/></w:pBdr>';
+ f['word/header1.xml']='<w:hdr '+attrs+'>'+paragraph(draw('papi',901,360000)+font(' DİJİ-MEDU  /  ENGLISH',22,true,'A32920')+font('     dijimedu.com  •  app.dijimedu.com',17,false,'475B70')+font('     '+data.grade+'. SINIF • 50 SORU',18,true,'475B70'),70,border)+'</w:hdr>';
+ f['word/footer1.xml']='<w:ftr '+attrs+'>'+paragraph(draw('papi',902,290000)+font(' Diji-Medu',18,true,'A32920')+font('     dijimedu.com  •  app.dijimedu.com                     Sayfa ',17,false,'475B70')+'<w:fldSimple w:instr="PAGE"/>',0,'<w:pBdr><w:top w:val="single" w:sz="5" w:color="D5AAA5"/></w:pBdr>')+'</w:ftr>';
+ let xml='';
+ for(let i=0;i<data.pages.length;i++){
+  xml+=paragraph(font(data.title,i===0?36:31,true),65,i?'<w:pageBreakBefore/>':'');
+  xml+=paragraph(font(data.subtitle,21,false,'475B70'),145);
+  if(i===0)xml+=paragraph(font('Ad Soyad: ________________________ Sınıf: ______ Tarih: __________',21,true,'475B70'),150);
+  for(const g of data.pages[i]){
+   xml+=paragraph(font(g.letter+'    ',26,true,'A32920')+font(g.heading,24,true),70,'<w:shd w:fill="F0F3F5"/><w:keepNext/>');
+   if(g.text)xml+=tab([paragraph(font(g.text,data.grade<=4?25:23,data.grade<=4),95)],1,'F7F8FA');
+   if(g.bank)xml+=paragraph(font(g.bank.join('    •    '),22,true,'475B70'),95);
+   const cells=g.items.map(q=>{
+    let x='',stem=q.img?q.stem:(q.fallback||q.stem);
+    if(q.img)x+=paragraph(picture(q.img,g.columns===4?650000:550000),20,'<w:jc w:val="center"/>');
+    const chunks=stem.split('\n');x+=paragraph(font(q.n+'. ',23,true,'A32920')+font(chunks[0],23,true),35);
+    for(const chunk of chunks.slice(1))x+=paragraph(font(chunk,23),40);
+    if(q.hint)x+=paragraph(font(q.hint,18,false,'475B70'),30);
+    if(q.options)x+=paragraph(font(q.options.map((v,j)=>'ABCD'[j]+') '+v).join('    '),21),35);
+    if(q.write)x+=paragraph(font('________________________________________________',21),40);
+    return x;
+   });
+   xml+=tab(cells,g.columns,'',i===0?880:i===1&&g.letter==='C'?1160:0);
+   xml+=paragraph(font(' ',3),80);
+  }
+ }
+ xml+=paragraph(font('Cevap Anahtarı',36,true),100,'<w:pageBreakBefore/>')+paragraph(font(data.subtitle,22,false,'475B70'),140);
+ const cells=[];for(let r=0;r<10;r++)for(let c=0;c<5;c++){const k=data.key[c*10+r];cells.push(k&&k.n<=47?paragraph(font(k.n+'.  '+k.a.split(' · ')[0],23,true),60):paragraph(''))}
+ xml+=tab(cells,5,'',430)+paragraph(font('L  •  Yazma cevapları',25,true,'A32920'),100);
+ for(const k of data.key.slice(47))xml+=paragraph(font(k.n+'.  '+k.a,22,true),100);
+ xml+=paragraph(font('Kişisel ve açık uçlu sorularda anlamlı, temaya uygun farklı cevaplar kabul edilir.',20,false,'475B70'),100)+paragraph(font('Kapsam: '+data.coverage,20,false,'475B70'));
+ f['word/_rels/document.xml.rels']=rels(links);
+ f['word/document.xml']='<w:document '+attrs+'><w:body>'+xml+'<w:sectPr><w:headerReference w:type="default" r:id="header"/><w:footerReference w:type="default" r:id="footer"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1120" w:right="843" w:bottom="1000" w:left="843" w:header="350" w:footer="350"/></w:sectPr></w:body></w:document>';
+ f['docProps/core.xml']='<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>'+esc(data.title)+'</dc:title><dc:creator>Diji-Medu</dc:creator><cp:lastModifiedBy>Diji-Medu</cp:lastModifiedBy></cp:coreProperties>';
+ return zip(f);
+}
 async function image(src){
  const img=new Image();img.crossOrigin='anonymous';img.src=src;
  try{await img.decode()}catch(err){
@@ -116,7 +168,7 @@ async function main(){
    if(!response.ok)throw Error(path);
    return json?response.json():response.text();
   }
-  const [m,a,b,base]=await Promise.all([import('./sheet-mixed.mjs'),asset('sheet-stories.txt'),asset('sheet-scenes.txt'),book==='6c'?asset('sheets-6.json',true):null]);
+  const [m,a,b,base]=await Promise.all([import('./sheet-mixed.mjs?v=20261230-3'),asset('sheet-stories.txt'),asset('sheet-scenes.txt'),book==='6c'?asset('sheets-6.json',true):null]);
   return {m,stories:m.parse(a),scenes:m.parse(b),base};
  }
  function clear(){run++;$('doc').disabled=$('pdf').disabled=true;$('proof').replaceChildren();$('state').textContent='Seçimlerin için ön izlemeyi yenile.'}
@@ -139,11 +191,12 @@ async function main(){
    try{
     const {m,stories,scenes,base}=await(resources??=loadMixed());
     if(current!==run)return;
-    const {canvases,groups}=m.renderMixed(m.make(selected,stories,scenes,base));
+    const {canvases,data,papi}=await m.renderMixed(m.make(selected,stories,scenes,base));
+    if(current!==run)return;
     $('proof').replaceChildren(...canvases);
-    state.textContent='50 soru · 12 etkinlik · 4 öğrenci sayfası + ayrı cevap anahtarı. Sayfaları yana kaydır.';
+    state.textContent='50 soru · 12 etkinlik · 5 öğrenci sayfası + ayrı cevap anahtarı. Sayfaları yana kaydır.';
     $('pdf').onclick=()=>download(pdf(canvases),'pdf');
-    $('doc').onclick=()=>download(word(groups,true),'docx');
+    $('doc').onclick=()=>download(mixedWord(data,papi),'docx');
     $('doc').disabled=$('pdf').disabled=false;
    }catch(err){
     resources=null;console.error(err);
@@ -183,3 +236,4 @@ main().catch(()=>{$('state').textContent='Çalışma yüklenemedi. Sayfayı yeni
 
 /* Shared public-page analytics loader (consent is managed by site-analytics.js). */
 (()=>{if(window.dmSiteAnalytics||document.querySelector('script[data-dm-site-analytics]'))return;const s=document.createElement('script');s.dataset.dmSiteAnalytics='1';s.src='/assets/site-analytics.js?v=1';document.head.append(s);})();
+
