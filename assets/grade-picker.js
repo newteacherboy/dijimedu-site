@@ -85,6 +85,10 @@
   const all = links[0].cloneNode(false);
   all.textContent = 'Tümü';
   all.removeAttribute('aria-label');
+  if (all.classList.contains('dm-grade-button')) {
+    all.className = 'dm-grade-all';
+    all.removeAttribute('data-grade');
+  }
   all.href = '#' + (links[0].closest('.grade-links') ? 'programlar' : links[0].closest('section,article').id);
   if (all.hash === '#programlar') links[0].parentElement.id = 'programlar';
   links[0].before(all);

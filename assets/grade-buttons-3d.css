@@ -1,0 +1,50 @@
+/* Shared DijiMedu archive grade buttons. Scoped to the four grade selectors. */
+.dm-grade-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:21px 17px;margin:0 0 15px;padding:0 0 9px;container-type:inline-size}
+.dm-grade-heading{font-size:20px;font-weight:800;letter-spacing:-.35px;margin:23px 0 15px}
+.dm-grade-grid a.dm-grade-button,#sinif nav.dm-grade-grid a.dm-grade-button{box-sizing:border-box;position:relative;isolation:isolate;min-width:0;height:100px;display:flex;align-items:center;justify-content:flex-start;gap:9px;padding:12px 15px 13px 16px;margin:0;border-radius:21px;background:linear-gradient(160deg,var(--top) 0%,var(--bottom) 88%);border:1px solid #ffffff66;box-shadow:0 8px 0 var(--edge),0 11px 15px #26314924,inset 0 2px 1px #ffffff89,inset 0 -5px 8px #0000000d;color:white;text-decoration:none;text-align:left;font-family:system-ui,sans-serif;line-height:1.2;transition:transform .17s ease,box-shadow .17s ease;overflow:hidden;outline-offset:5px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.dm-grade-button:before{content:"";position:absolute;inset:5px 5px auto;height:48%;border-radius:15px 15px 60% 60%;background:linear-gradient(180deg,#ffffff41,#ffffff00);z-index:-1}
+.dm-grade-button:after{content:"";position:absolute;width:125px;height:125px;background:#ffffff12;right:-65px;top:-67px;border-radius:50%;z-index:-1}
+.dm-grade-grid .dm-grade-button span{color:inherit}
+.dm-grade-number{font-size:56px;font-weight:950;line-height:1;letter-spacing:-3.8px;text-shadow:0 3px 0 #00000019;white-space:nowrap}
+.dm-grade-dot{font-size:.5em;margin-left:1px;letter-spacing:0}
+.dm-grade-label{font-size:15px;font-weight:850;letter-spacing:.2px;text-shadow:0 1px 0 #00000016;white-space:nowrap}
+.dm-grade-arrow{margin-left:auto;display:grid;place-items:center;width:28px;height:28px;flex:none;border:1px solid #ffffff65;border-radius:50%;background:#ffffff28;font-size:27px;line-height:1;padding-bottom:3px}
+@media(hover:hover){.dm-grade-grid a.dm-grade-button:hover,#sinif nav.dm-grade-grid a.dm-grade-button:hover{transform:translateY(-4px);box-shadow:0 12px 0 var(--edge),0 16px 20px #26314925,inset 0 2px 1px #ffffff89;text-decoration:none}}
+.dm-grade-grid a.dm-grade-button:active,#sinif nav.dm-grade-grid a.dm-grade-button:active{transform:translateY(7px);box-shadow:0 1px 0 var(--edge),0 4px 6px #26314915,inset 0 2px 1px #ffffff89}
+.dm-grade-grid a:focus-visible{outline:3px solid #5847b4;outline-offset:4px}
+.dm-grade-button[data-grade="1"]{--top:#FF9569;--bottom:#ED663C;--edge:#CC4C29}
+.dm-grade-button[data-grade="2"]{--top:#F9C849;--bottom:#E5A318;--edge:#C1850D}
+.dm-grade-button[data-grade="3"]{--top:#6DD7A2;--bottom:#27B975;--edge:#178B54}
+.dm-grade-button[data-grade="4"]{--top:#61C8FA;--bottom:#2596D7;--edge:#1975B2}
+.dm-grade-button[data-grade="5"]{--top:#A993FF;--bottom:#7B5EE7;--edge:#5740BC}
+.dm-grade-button[data-grade="6"]{--top:#F59CC8;--bottom:#DF65A2;--edge:#B5487E}
+.dm-grade-button[data-grade="7"]{--top:#55D5D6;--bottom:#1AACB3;--edge:#0C808B}
+.dm-grade-button[data-grade="8"]{--top:#FFAD6C;--bottom:#ED863E;--edge:#C86224}
+.dm-grade-button[data-grade="9"]{--top:#8FA7FF;--bottom:#5D77E4;--edge:#4056B9}
+.dm-grade-button[data-grade="10"]{--top:#CD9BFF;--bottom:#A46BE2;--edge:#8351BC}
+.dm-grade-button[data-grade="11"]{--top:#53C8AD;--bottom:#23A68C;--edge:#177E6C}
+.dm-grade-button[data-grade="12"]{--top:#EF8FAB;--bottom:#D65D83;--edge:#AC3F64}
+.dm-grade-grid.dm-grade-specials{grid-template-columns:repeat(2,minmax(0,1fr));max-width:540px}
+.dm-grade-grid a.dm-grade-special{--top:#d6d5ff;--bottom:#a9a2fa;--edge:#7b70d5;height:71px;border-radius:17px;gap:10px;box-shadow:0 6px 0 var(--edge),0 9px 12px #26314913,inset 0 2px 1px #ffffffb0;color:#373160}
+.dm-grade-special .dm-grade-number{font-size:34px;letter-spacing:-1.5px;text-shadow:none}
+.dm-grade-special .dm-grade-label{font-size:13px;text-shadow:none}
+.dm-grade-special .dm-grade-arrow{background:#ffffff60;border-color:#ffffff70}
+.dm-grade-archive main{width:min(100%,1160px);padding:22px clamp(14px,3vw,36px) 60px}
+.dm-grade-archive header.dm-grade-hero{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:0 0 26px;background:white;color:#263149;border:1px solid #e9eaf4;border-radius:24px;padding:25px 28px;box-shadow:0 6px 22px #352d7020}
+.dm-grade-hero h1{font-size:clamp(26px,3vw,40px);letter-spacing:-1.2px;line-height:1.12;margin:0 0 10px}
+.dm-grade-hero p{margin:0;color:#69748c;font-size:15px;line-height:1.5}
+.dm-grade-archive header.dm-grade-hero img{height:88px;width:80px;object-fit:contain;border-radius:0}
+#sinif.dm-grade-plan{background:#fff;color:#263149;border:1px solid #e9eaf4;box-shadow:0 6px 22px #352d7012}
+#sinif.dm-grade-plan small{color:#6653b7}#sinif.dm-grade-plan p{color:#69748c}
+#sinif nav.dm-grade-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;gap:21px 17px}
+#sinif nav.dm-grade-grid a.dm-grade-button[aria-current=true]{outline:3px solid #5847b4;outline-offset:4px}
+#sinif nav.dm-grade-grid .dm-grade-all{grid-column:1/-1;justify-self:start;min-width:98px;padding:0 17px;background:#efecff;color:#5740bc;border:1px solid #ded5ff;border-radius:13px;font-weight:800;line-height:40px}
+#sinif nav.dm-grade-grid .dm-grade-all[aria-current=true]{background:#5847b4;color:white;outline:0}
+@media(max-width:1100px) and (min-width:761px){.dm-grade-grid,#sinif nav.dm-grade-grid{gap:18px 12px}.dm-grade-grid a.dm-grade-button,#sinif nav.dm-grade-grid a.dm-grade-button{height:90px;padding:10px;gap:5px}.dm-grade-number{font-size:43px;letter-spacing:-2.6px}.dm-grade-label{font-size:12px}.dm-grade-arrow{width:23px;height:23px;font-size:24px}}
+@media(max-width:970px) and (min-width:761px){.dm-grade-grid,#sinif nav.dm-grade-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.dm-grade-grid,#sinif nav.dm-grade-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 13px}.dm-grade-grid a.dm-grade-button,#sinif nav.dm-grade-grid a.dm-grade-button{height:82px;padding:11px 12px;gap:6px;border-radius:18px;box-shadow:0 6px 0 var(--edge),0 9px 10px #26314920,inset 0 2px 1px #ffffff89}.dm-grade-number{font-size:43px;letter-spacing:-2.6px}.dm-grade-label{font-size:12px}.dm-grade-arrow{width:25px;height:25px;font-size:24px}.dm-grade-grid a.dm-grade-special{height:68px;padding:9px}.dm-grade-special .dm-grade-number{font-size:29px}.dm-grade-special .dm-grade-label{font-size:10px}.dm-grade-special .dm-grade-arrow{width:19px;height:19px;font-size:20px}.dm-grade-archive header.dm-grade-hero{padding:18px 16px}.dm-grade-archive header.dm-grade-hero img{width:65px;height:65px}.dm-grade-hero p{font-size:13px}.dm-grade-archive main{padding:16px 14px 40px}}
+/* Fit two-digit grades in narrow grids, including fixed desktop navigation. */
+@container(max-width:630px){.dm-grade-grid a.dm-grade-button,#sinif nav.dm-grade-grid a.dm-grade-button{padding-inline:9px;gap:5px}.dm-grade-number{font-size:42px;letter-spacing:-2.5px}.dm-grade-label{font-size:12px}.dm-grade-arrow{width:22px;height:22px;font-size:23px}}
+@container(max-width:355px){.dm-grade-grid a.dm-grade-button,#sinif nav.dm-grade-grid a.dm-grade-button{padding-inline:8px;gap:4px}.dm-grade-number{font-size:35px;letter-spacing:-2px}.dm-grade-label{font-size:11px}.dm-grade-arrow{width:18px;height:18px;font-size:19px}.dm-grade-special .dm-grade-label{font-size:10px}}
+@container(max-width:280px){.dm-grade-arrow{display:none}}
+@media(prefers-reduced-motion:reduce){.dm-grade-grid a.dm-grade-button{transition:none}}
